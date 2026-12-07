@@ -1,0 +1,68 @@
+table FactMarginCalls
+	lineageTag: 6d2d4289-45ca-561c-a65f-98ffb3b245e5
+
+	column call_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 98c41db9-455e-5630-93ce-b4bd837c1fd7
+		summarizeBy: none
+		sourceColumn: call_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpty
+		dataType: string
+		lineageTag: 9ee74f64-04e4-5439-bce4-ed26cda1ff88
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: string
+		lineageTag: 5970df2e-5ffb-5c9c-8adf-23dfbe7fc91a
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_chf_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 20a5a731-8fa4-519a-a5c3-776b910bb95e
+		summarizeBy: sum
+		sourceColumn: amount_chf_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time
+		dataType: boolean
+		lineageTag: 96c7d9e2-5408-5116-8ce6-626b1e9ac930
+		summarizeBy: none
+		sourceColumn: on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column disputed
+		dataType: boolean
+		lineageTag: 4f39ebc6-0f10-5829-b448-9f20ac94d195
+		summarizeBy: none
+		sourceColumn: disputed
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Margin Calls On Time %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactMarginCalls ), FactMarginCalls[on_time] = TRUE () ), COUNTROWS ( FactMarginCalls ) )
+		formatString: 0.0%
+		lineageTag: 62272037-7ee1-505c-a5b3-a0d58049cc91
+
+	partition FactMarginCalls = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactMarginCalls.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"call_date", type date}, {"cpty", type text}, {"direction", type text}, {"amount_chf_m", type number}, {"on_time", type logical}, {"disputed", type logical}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

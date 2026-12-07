@@ -1,0 +1,92 @@
+table FactDisputes
+	lineageTag: d669148b-c407-51c8-8684-816dcc6a277d
+
+	column dispute_id
+		dataType: string
+		lineageTag: b9955493-d06a-5956-bad8-08b502c95f04
+		summarizeBy: none
+		sourceColumn: dispute_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpty
+		dataType: string
+		lineageTag: de674c1d-7e3b-5be7-b86e-04689d814b4d
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 78f018d0-4e98-587c-83b1-3afe02779e98
+		summarizeBy: none
+		sourceColumn: opened
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		formatString: #,0
+		lineageTag: 5ee6c82b-59db-510c-b4b3-e7d69627bf78
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver
+		dataType: string
+		lineageTag: 20d19f7b-e2db-5563-8497-878a14c271e5
+		summarizeBy: none
+		sourceColumn: driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_bd
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec9363c-f497-5378-afba-38e94c301154
+		summarizeBy: sum
+		sourceColumn: age_bd
+
+		annotation SummarizationSetBy = Automatic
+
+	column escalate
+		dataType: boolean
+		lineageTag: 1f27017c-8ce1-588d-97a6-8d67cbd9285c
+		summarizeBy: none
+		sourceColumn: escalate
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Open Disputes' = COUNTROWS ( FactDisputes )
+		formatString: 0
+		lineageTag: 6d5261b9-8148-568b-b8cc-741e5fea9271
+
+	measure 'Open Dispute Value' = SUM ( FactDisputes[amount] )
+		formatString: #,0
+		lineageTag: 09b16bd7-ff78-526b-9f55-e44c7646962e
+
+	measure 'Disputes 5bd Plus' = CALCULATE ( COUNTROWS ( FactDisputes ), FactDisputes[age_bd] >= 5 )
+		formatString: 0
+		lineageTag: 3133c780-9ce4-58c1-a378-f49c41a217b3
+
+	measure 'Disputes 5bd Plus Value' = CALCULATE ( SUM ( FactDisputes[amount] ), FactDisputes[age_bd] >= 5 )
+		formatString: #,0
+		lineageTag: 11858328-a599-5234-b505-9e12d06334b5
+
+	measure 'Title Collateral' = [Disputes 5bd Plus] & " disputes open 5+ business days, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated (FinfraV Art. 97) · Dealer D call CHF 580k: CHF 300k received, CHF 280k disputed"
+		lineageTag: ecde475c-2362-55c1-956b-94d17b88380a
+
+	partition FactDisputes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactDisputes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"dispute_id", type text}, {"cpty", type text}, {"opened", type date}, {"amount", type number}, {"driver", type text}, {"age_bd", Int64.Type}, {"escalate", type logical}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

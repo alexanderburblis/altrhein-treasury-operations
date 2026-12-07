@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f467ee03b25654c6afeb",
+  "position": {
+    "x": 16,
+    "y": 184,
+    "z": 8000,
+    "height": 258,
+    "width": 420,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCash"
+                    }
+                  },
+                  "Property": "ccy"
+                }
+              },
+              "queryRef": "FactCash.ccy",
+              "nativeQueryRef": "ccy",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCash"
+                    }
+                  },
+                  "Property": "Forecast EOD m FX"
+                }
+              },
+              "queryRef": "FactCash.Forecast EOD m FX",
+              "nativeQueryRef": "Forecast EOD m FX"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCash"
+                    }
+                  },
+                  "Property": "Actual EOD m FX"
+                }
+              },
+              "queryRef": "FactCash.Actual EOD m FX",
+              "nativeQueryRef": "Actual EOD m FX"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Foreign-currency nostros: end of day vs forecast, m'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

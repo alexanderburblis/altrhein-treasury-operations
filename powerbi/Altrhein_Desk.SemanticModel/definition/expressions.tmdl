@@ -1,0 +1,5 @@
+/// Folder holding the CSV files (data/ in this repository).
+expression DataFolder = "C:\path\to\altrhein-treasury-operations\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cca42dac-9975-5285-8e0e-aa45da22194b
+
+	annotation PBI_ResultType = Text

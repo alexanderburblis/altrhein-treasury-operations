@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Altrhein_Desk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "69c0ecd0-6d77-5f66-86a4-172561d64c72"
+  }
+}

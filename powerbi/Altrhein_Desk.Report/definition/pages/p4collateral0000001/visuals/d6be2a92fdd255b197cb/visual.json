@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d6be2a92fdd255b197cb",
+  "position": {
+    "x": 1024,
+    "y": 106,
+    "z": 7000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginCalls"
+                    }
+                  },
+                  "Property": "Margin Calls On Time %"
+                }
+              },
+              "queryRef": "FactMarginCalls.Margin Calls On Time %",
+              "nativeQueryRef": "Margin Calls On Time %",
+              "displayName": "Calls on time Jul\u2013Nov"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

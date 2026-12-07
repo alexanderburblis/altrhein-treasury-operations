@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table DimCSA
+ref table FactMarginToday
+ref table FactCollateral
+ref table FactDisputes
+ref table FactRecTrades
+ref table FactRecBreaks
+ref table FactRecFrequency
+ref table FactLifecycle
+ref table FactCash
+ref table FactControlStatus
+ref table FactExceptions
+ref table FactConfirmations
+ref table FactSettlements
+ref table FactMarginCalls
+
+ref cultureInfo en-US

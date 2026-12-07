@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "adb3b9a8c9245349837a",
+  "position": {
+    "x": 772,
+    "y": 106,
+    "z": 6000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDisputes"
+                    }
+                  },
+                  "Property": "Disputes 5bd Plus"
+                }
+              },
+              "queryRef": "FactDisputes.Disputes 5bd Plus",
+              "nativeQueryRef": "Disputes 5bd Plus",
+              "displayName": "Disputes 5+ business days"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

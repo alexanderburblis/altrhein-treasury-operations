@@ -1,0 +1,6 @@
+exception,owner,due,order
+Fund USD 40.0m for C-0007 final exchange,Treasury desk,Today 15:00,1
+"Dealer G dispute, 7 bd: move trade G-9001 to the right counterparty",Ops + front office,Today,2
+"Dealer E and H disputes, 5-6 bd: escalate to the dealers' collateral heads",Department Head,Today,3
+"Dealer F: unconfirmed trades past deadline, raise at relationship level",Department Head,This week,4
+Dealer A: book the half-yearly compression assessment,Treasury operations,December,5

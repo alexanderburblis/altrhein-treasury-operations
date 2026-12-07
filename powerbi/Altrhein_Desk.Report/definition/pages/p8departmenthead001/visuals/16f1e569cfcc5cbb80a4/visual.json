@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "16f1e569cfcc5cbb80a4",
+  "position": {
+    "x": 16,
+    "y": 106,
+    "z": 3000,
+    "height": 66,
+    "width": 303,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactControlStatus"
+                    }
+                  },
+                  "Property": "Controls On Track"
+                }
+              },
+              "queryRef": "FactControlStatus.Controls On Track",
+              "nativeQueryRef": "Controls On Track",
+              "displayName": "Controls on track (of 8)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "677c4555b2e75adfb431",
+  "position": {
+    "x": 1024,
+    "y": 106,
+    "z": 7000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCash"
+                    }
+                  },
+                  "Property": "CHF at SNB EOD m"
+                }
+              },
+              "queryRef": "FactCash.CHF at SNB EOD m",
+              "nativeQueryRef": "CHF at SNB EOD m",
+              "displayName": "CHF at SNB, end of day"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

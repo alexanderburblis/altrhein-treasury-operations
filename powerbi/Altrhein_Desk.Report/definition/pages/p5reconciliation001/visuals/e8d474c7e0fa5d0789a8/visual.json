@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e8d474c7e0fa5d0789a8",
+  "position": {
+    "x": 628,
+    "y": 184,
+    "z": 9000,
+    "height": 528,
+    "width": 636,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "trade_id"
+                }
+              },
+              "queryRef": "FactRecBreaks.trade_id",
+              "nativeQueryRef": "trade_id",
+              "displayName": "Trade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactRecBreaks.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Dealer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "FactRecBreaks.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "field"
+                }
+              },
+              "queryRef": "FactRecBreaks.field",
+              "nativeQueryRef": "field",
+              "displayName": "Field"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "mtm_diff"
+                }
+              },
+              "queryRef": "FactRecBreaks.mtm_diff",
+              "nativeQueryRef": "mtm_diff",
+              "displayName": "MTM difference"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "age_bd"
+                }
+              },
+              "queryRef": "FactRecBreaks.age_bd",
+              "nativeQueryRef": "age_bd",
+              "displayName": "Age (bd)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactRecBreaks"
+                  }
+                },
+                "Property": "age_bd"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open breaks, oldest first'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

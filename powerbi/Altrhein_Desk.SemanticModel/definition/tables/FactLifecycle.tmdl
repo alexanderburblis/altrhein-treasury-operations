@@ -1,0 +1,103 @@
+table FactLifecycle
+	lineageTag: c10dab80-6514-5c61-8498-8187c2a04bb3
+
+	column value_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 556e56ed-47e7-5586-930c-b56889f977fc
+		summarizeBy: none
+		sourceColumn: value_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_id
+		dataType: string
+		lineageTag: 1c0a5f97-15a4-5bb4-9b4d-b1c8f831c90e
+		summarizeBy: none
+		sourceColumn: trade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpty
+		dataType: string
+		lineageTag: 413f8d67-5379-597e-909f-518303ded687
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 58ba40dd-cc57-56b3-8948-aead51479d62
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccy
+		dataType: string
+		lineageTag: 05d49018-55df-5287-8b54-149b573a0d36
+		summarizeBy: none
+		sourceColumn: ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column event
+		dataType: string
+		lineageTag: c09edcc5-66e9-5e6e-bae6-ca3a2c371e81
+		summarizeBy: none
+		sourceColumn: event
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_ccy
+		dataType: double
+		formatString: #,0
+		lineageTag: 30419b83-9f0f-519c-974b-6f3bd2a306f9
+		summarizeBy: sum
+		sourceColumn: amount_ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column confirmed
+		dataType: boolean
+		lineageTag: c262be80-b770-5c9e-87a2-530ba773406a
+		summarizeBy: none
+		sourceColumn: confirmed
+
+		annotation SummarizationSetBy = Automatic
+
+	column funded
+		dataType: boolean
+		lineageTag: b9481f00-d21b-5840-92bf-207b24efcefd
+		summarizeBy: none
+		sourceColumn: funded
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: dcc3ab8e-2b20-5438-855a-2e06d4abf37a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Events Not Ready' = CALCULATE ( COUNTROWS ( FactLifecycle ), FactLifecycle[status] <> "Ready" )
+		formatString: 0
+		lineageTag: 1fb87d03-abae-5b50-8893-f06bb438eb32
+
+	measure 'Title Morning' = "USD 40.0m CCS final exchange tomorrow is not funded · " & [Events Not Ready] & " of " & COUNTROWS ( FactLifecycle ) & " lifecycle events need action · " & [Statements Received] & " of " & COUNTROWS ( FactCash ) & " statements in at 07:30"
+		lineageTag: 373a17af-b775-5072-af17-023637e9df06
+
+	partition FactLifecycle = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactLifecycle.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"value_date", type date}, {"trade_id", type text}, {"cpty", type text}, {"product", type text}, {"ccy", type text}, {"event", type text}, {"amount_ccy", type number}, {"confirmed", type logical}, {"funded", type logical}, {"status", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

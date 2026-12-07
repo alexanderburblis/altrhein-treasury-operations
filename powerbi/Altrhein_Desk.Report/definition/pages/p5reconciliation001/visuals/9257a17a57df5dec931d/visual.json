@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9257a17a57df5dec931d",
+  "position": {
+    "x": 646,
+    "y": 106,
+    "z": 5000,
+    "height": 66,
+    "width": 303,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "Open Breaks"
+                }
+              },
+              "queryRef": "FactRecBreaks.Open Breaks",
+              "nativeQueryRef": "Open Breaks",
+              "displayName": "Open breaks"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

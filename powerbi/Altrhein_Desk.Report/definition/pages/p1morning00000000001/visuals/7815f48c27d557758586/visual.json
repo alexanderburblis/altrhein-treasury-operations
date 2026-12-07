@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7815f48c27d557758586",
+  "position": {
+    "x": 448,
+    "y": 184,
+    "z": 10000,
+    "height": 528,
+    "width": 816,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "value_date"
+                }
+              },
+              "queryRef": "FactLifecycle.value_date",
+              "nativeQueryRef": "value_date",
+              "displayName": "Value date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "trade_id"
+                }
+              },
+              "queryRef": "FactLifecycle.trade_id",
+              "nativeQueryRef": "trade_id",
+              "displayName": "Trade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactLifecycle.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Counterparty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "event"
+                }
+              },
+              "queryRef": "FactLifecycle.event",
+              "nativeQueryRef": "event",
+              "displayName": "Event"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "ccy"
+                }
+              },
+              "queryRef": "FactLifecycle.ccy",
+              "nativeQueryRef": "ccy",
+              "displayName": "Ccy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "amount_ccy"
+                }
+              },
+              "queryRef": "FactLifecycle.amount_ccy",
+              "nativeQueryRef": "amount_ccy",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "FactLifecycle.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactLifecycle"
+                  }
+                },
+                "Property": "value_date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lifecycle events today and tomorrow: confirmed and funded?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

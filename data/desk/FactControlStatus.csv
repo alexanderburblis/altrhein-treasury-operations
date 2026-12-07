@@ -1,0 +1,9 @@
+duty,source,today,status,order
+Timely confirmation,FinfraG 108a · FinfraV 95,Dealer F 26% within T+1; 1 unconfirmed event tomorrow,Action,1
+Portfolio reconciliation,FinfraG 108b · FinfraV 96,All 8 dealers daily (legal minimum met); 10 open breaks,On track,2
+Dispute resolution,FinfraG 108c · FinfraV 97,3 disputes at 5+ business days escalated,Action,3
+Portfolio compression,FinfraG 108d,Dealer A at 512 trades: assessment due this half-year,Action,4
+Daily valuation,FinfraG 109,MTM feed in at 09:52,On track,5
+Variation margin,FinfraG 110 · FinfraV 101a,2 of 3 calls before cut-off; Dealer E late,Action,6
+Initial margin,FinfraV 100,Below CHF 8bn: not applicable,On track,7
+Trade reporting,FinfraG 104,All T+1 reports accepted,On track,8

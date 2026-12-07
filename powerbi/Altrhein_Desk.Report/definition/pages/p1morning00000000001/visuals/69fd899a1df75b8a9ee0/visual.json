@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "69fd899a1df75b8a9ee0",
+  "position": {
+    "x": 268,
+    "y": 106,
+    "z": 4000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLifecycle"
+                    }
+                  },
+                  "Property": "Events Not Ready"
+                }
+              },
+              "queryRef": "FactLifecycle.Events Not Ready",
+              "nativeQueryRef": "Events Not Ready",
+              "displayName": "Events not ready"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

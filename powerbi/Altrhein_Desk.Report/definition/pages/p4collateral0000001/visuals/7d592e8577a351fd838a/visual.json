@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7d592e8577a351fd838a",
+  "position": {
+    "x": 16,
+    "y": 184,
+    "z": 8000,
+    "height": 320,
+    "width": 1248,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactMarginToday.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Counterparty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "mtm_altrhein"
+                }
+              },
+              "queryRef": "FactMarginToday.mtm_altrhein",
+              "nativeQueryRef": "mtm_altrhein",
+              "displayName": "MTM Altrhein"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "mtm_dealer"
+                }
+              },
+              "queryRef": "FactMarginToday.mtm_dealer",
+              "nativeQueryRef": "mtm_dealer",
+              "displayName": "MTM dealer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "collateral_held"
+                }
+              },
+              "queryRef": "FactMarginToday.collateral_held",
+              "nativeQueryRef": "collateral_held",
+              "displayName": "Collateral held"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "shortfall"
+                }
+              },
+              "queryRef": "FactMarginToday.shortfall",
+              "nativeQueryRef": "shortfall",
+              "displayName": "Shortfall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "action"
+                }
+              },
+              "queryRef": "FactMarginToday.action",
+              "nativeQueryRef": "action",
+              "displayName": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "call_amount"
+                }
+              },
+              "queryRef": "FactMarginToday.call_amount",
+              "nativeQueryRef": "call_amount",
+              "displayName": "Call"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "undisputed"
+                }
+              },
+              "queryRef": "FactMarginToday.undisputed",
+              "nativeQueryRef": "undisputed",
+              "displayName": "Undisputed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "disputed"
+                }
+              },
+              "queryRef": "FactMarginToday.disputed",
+              "nativeQueryRef": "disputed",
+              "displayName": "Disputed"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactMarginToday"
+                  }
+                },
+                "Property": "cpty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Today's margin run, CHF (CSA cut-off 13:00, MTA and rounding per CSA)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

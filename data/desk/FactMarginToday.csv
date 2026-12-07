@@ -1,0 +1,9 @@
+cpty,date,mtm_altrhein,mtm_dealer,collateral_held,credit_support_amount,shortfall,action,call_amount,undisputed,disputed,issued_by_cutoff,mta,rounding
+Dealer A,2026-12-01,6199931.0,6241186.0,5863400.0,6199931.0,336531.0,No call (below MTA),0.0,0.0,0.0,True,500000,100000
+Dealer B,2026-12-01,-3295580.0,-3986370.0,-2877080.0,-3295580.0,-418500.0,Counterparty calls: Altrhein delivers,-420000.0,-420000.0,0.0,True,250000,10000
+Dealer C,2026-12-01,2396732.0,2409198.0,2379520.0,2396732.0,17212.0,No call (below MTA),0.0,0.0,0.0,True,250000,10000
+Dealer D,2026-12-01,4372400.0,4098557.39,3800000.0,4372400.0,572400.0,Call: counterparty delivers,580000.0,300000.0,280000.0,True,250000,10000
+Dealer E,2026-12-01,1592310.0,1609166.0,1056600.0,1592310.0,535710.0,Call: counterparty delivers,550000.0,550000.0,0.0,False,500000,50000
+Dealer F,2026-12-01,1575494.0,1789098.0,1756120.0,1575494.0,-180626.0,No call (below MTA),0.0,0.0,0.0,True,250000,10000
+Dealer G,2026-12-01,-361526.0,-142365.0,-359040.0,-361526.0,-2486.0,No call (below MTA),0.0,0.0,0.0,True,250000,10000
+Dealer H,2026-12-01,-385845.0,-384626.0,-869280.0,-385845.0,483435.0,No call (below MTA),0.0,0.0,0.0,True,500000,100000

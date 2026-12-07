@@ -1,0 +1,5 @@
+ccy,account,statement,received,opening_m,forecast_eod_m,actual_eod_m
+CHF,SNB sight deposits (SIC),camt.053 received 06:12,True,1842.6,1806.1,1812.4
+USD,USD correspondent,camt.053 received 06:40,True,64.2,35.0,34.6
+EUR,EUR correspondent (TARGET2),camt.053 received 06:18,True,118.9,121.5,121.3
+GBP,GBP correspondent,"camt.053 missing at 07:30, received 08:10",False,9.7,9.7,9.6

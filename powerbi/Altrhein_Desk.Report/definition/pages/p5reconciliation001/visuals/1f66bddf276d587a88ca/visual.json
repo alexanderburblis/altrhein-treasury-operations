@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "1f66bddf276d587a88ca",
+  "position": {
+    "x": 961,
+    "y": 106,
+    "z": 6000,
+    "height": 66,
+    "width": 303,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecBreaks"
+                    }
+                  },
+                  "Property": "Breaks Over 5bd"
+                }
+              },
+              "queryRef": "FactRecBreaks.Breaks Over 5bd",
+              "nativeQueryRef": "Breaks Over 5bd",
+              "displayName": "Breaks over 5 business days"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

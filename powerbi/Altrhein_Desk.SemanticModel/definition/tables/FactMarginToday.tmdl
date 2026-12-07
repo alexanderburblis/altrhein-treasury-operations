@@ -1,0 +1,153 @@
+table FactMarginToday
+	lineageTag: 7398bf95-21c3-54e1-9f58-2c144f5922b5
+
+	column cpty
+		dataType: string
+		lineageTag: dd784fd6-e2c8-59a8-89b8-2f4b53bef6cc
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: dee6d873-18c6-5d8b-a3b0-238d13faf66a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column mtm_altrhein
+		dataType: double
+		formatString: #,0
+		lineageTag: 30a001e4-a5ec-5d5a-8721-4351c4ff004d
+		summarizeBy: sum
+		sourceColumn: mtm_altrhein
+
+		annotation SummarizationSetBy = Automatic
+
+	column mtm_dealer
+		dataType: double
+		formatString: #,0
+		lineageTag: df7fb217-8142-57fd-9e36-66959690cc51
+		summarizeBy: sum
+		sourceColumn: mtm_dealer
+
+		annotation SummarizationSetBy = Automatic
+
+	column collateral_held
+		dataType: double
+		formatString: #,0
+		lineageTag: 9f1ae5db-15c0-5eae-a1ab-a8b353b150e8
+		summarizeBy: sum
+		sourceColumn: collateral_held
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_support_amount
+		dataType: double
+		formatString: #,0
+		lineageTag: 06636703-efe2-5394-b7fd-69554739ef54
+		summarizeBy: sum
+		sourceColumn: credit_support_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortfall
+		dataType: double
+		formatString: #,0
+		lineageTag: 7e1c6451-c003-5a38-9090-db21d0513be6
+		summarizeBy: sum
+		sourceColumn: shortfall
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 0114ae5c-8c91-574a-8762-f7a37749d832
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column call_amount
+		dataType: double
+		formatString: #,0
+		lineageTag: bb21d059-b1f8-5143-ada7-22b1b2df75b3
+		summarizeBy: sum
+		sourceColumn: call_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column undisputed
+		dataType: double
+		formatString: #,0
+		lineageTag: 5f1445fc-1b36-58e8-a189-2e4ff5db85d8
+		summarizeBy: sum
+		sourceColumn: undisputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column disputed
+		dataType: double
+		formatString: #,0
+		lineageTag: 68233dbd-818e-5e7c-a147-c77c19b279a0
+		summarizeBy: sum
+		sourceColumn: disputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column issued_by_cutoff
+		dataType: boolean
+		lineageTag: 972096f6-2723-5b82-b315-c7c89b551564
+		summarizeBy: none
+		sourceColumn: issued_by_cutoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column mta
+		dataType: int64
+		formatString: #,0
+		lineageTag: f715ac90-059a-5e68-848e-cbe10cf49067
+		summarizeBy: sum
+		sourceColumn: mta
+
+		annotation SummarizationSetBy = Automatic
+
+	column rounding
+		dataType: int64
+		formatString: #,0
+		lineageTag: cf1f2e69-8128-54c9-b3b1-f93cbe8fdbe3
+		summarizeBy: sum
+		sourceColumn: rounding
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Calls Issued' = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] > 0 )
+		formatString: 0
+		lineageTag: 2b25c79d-e955-549a-89ae-9d198157b66c
+
+	measure 'Calls Received' = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] < 0 )
+		formatString: 0
+		lineageTag: 38a4fe55-bd30-5726-a764-388fa85e0f5e
+
+	measure 'Called Amount' = CALCULATE ( SUM ( FactMarginToday[call_amount] ), FactMarginToday[call_amount] > 0 )
+		formatString: #,0
+		lineageTag: a7d31daf-59f4-57b0-8528-5baa7872b8a5
+
+	measure 'Calls Before Cutoff %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0, FactMarginToday[issued_by_cutoff] = TRUE () ), CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0 ) )
+		formatString: 0%
+		lineageTag: b883f529-38ac-5cec-b752-e9cba6d7b41d
+
+	partition FactMarginToday = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactMarginToday.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"date", type date}, {"mtm_altrhein", type number}, {"mtm_dealer", type number}, {"collateral_held", type number}, {"credit_support_amount", type number}, {"shortfall", type number}, {"action", type text}, {"call_amount", type number}, {"undisputed", type number}, {"disputed", type number}, {"issued_by_cutoff", type logical}, {"mta", Int64.Type}, {"rounding", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,88 @@
+table FactCash
+	lineageTag: 2ae705bc-1245-56c6-b037-968cca9d8a3a
+
+	column ccy
+		dataType: string
+		lineageTag: 0cef733e-6440-5e3b-8d91-0db9140570f1
+		summarizeBy: none
+		sourceColumn: ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column account
+		dataType: string
+		lineageTag: 13180fba-6c92-5ac0-bb60-147a6162918f
+		summarizeBy: none
+		sourceColumn: account
+
+		annotation SummarizationSetBy = Automatic
+
+	column statement
+		dataType: string
+		lineageTag: 884bf4b7-4c0a-51b9-9e75-d041e153d8eb
+		summarizeBy: none
+		sourceColumn: statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column received
+		dataType: boolean
+		lineageTag: c2c32f0f-a72c-5f86-a9a5-22f9e5169472
+		summarizeBy: none
+		sourceColumn: received
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e5640a29-69d2-5e31-b963-0ab06a2fd2d5
+		summarizeBy: sum
+		sourceColumn: opening_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_eod_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: edbf6411-c67f-5689-8d72-6b8223a06a7c
+		summarizeBy: sum
+		sourceColumn: forecast_eod_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_eod_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 185ffa9f-d603-5bb0-971e-b02e7e0e27f9
+		summarizeBy: sum
+		sourceColumn: actual_eod_m
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Statements Received' = CALCULATE ( COUNTROWS ( FactCash ), FactCash[received] = TRUE () )
+		formatString: 0
+		lineageTag: 872ce2c1-fbae-596e-a6fc-47ec0691a4e7
+
+	measure 'Forecast EOD m FX' = CALCULATE ( SUM ( FactCash[forecast_eod_m] ), KEEPFILTERS ( FactCash[ccy] <> "CHF" ) )
+		formatString: #,0.0
+		lineageTag: 045f7d86-554a-514b-8174-677b2fd70f3a
+
+	measure 'Actual EOD m FX' = CALCULATE ( SUM ( FactCash[actual_eod_m] ), KEEPFILTERS ( FactCash[ccy] <> "CHF" ) )
+		formatString: #,0.0
+		lineageTag: 09bf9860-9395-516d-bcf5-244ca1254cc6
+
+	measure 'CHF at SNB EOD m' = "CHF " & FORMAT ( CALCULATE ( SUM ( FactCash[actual_eod_m] ), FactCash[ccy] = "CHF" ), "#,0.0" ) & "m"
+		lineageTag: e7b92a62-6093-5cdd-94d4-3b4ee5338a4b
+
+	partition FactCash = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactCash.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"ccy", type text}, {"account", type text}, {"statement", type text}, {"received", type logical}, {"opening_m", type number}, {"forecast_eod_m", type number}, {"actual_eod_m", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

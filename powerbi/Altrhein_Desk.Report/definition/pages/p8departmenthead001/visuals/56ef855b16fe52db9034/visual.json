@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "56ef855b16fe52db9034",
+  "position": {
+    "x": 16,
+    "y": 184,
+    "z": 7000,
+    "height": 316,
+    "width": 800,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactControlStatus"
+                    }
+                  },
+                  "Property": "duty"
+                }
+              },
+              "queryRef": "FactControlStatus.duty",
+              "nativeQueryRef": "duty",
+              "displayName": "Duty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactControlStatus"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "FactControlStatus.source",
+              "nativeQueryRef": "source",
+              "displayName": "Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactControlStatus"
+                    }
+                  },
+                  "Property": "today"
+                }
+              },
+              "queryRef": "FactControlStatus.today",
+              "nativeQueryRef": "today",
+              "displayName": "Today"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactControlStatus"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "FactControlStatus.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactControlStatus"
+                  }
+                },
+                "Property": "duty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FinfraG risk-mitigation duties: control status'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8d44011432655c338224",
+  "position": {
+    "x": 16,
+    "y": 106,
+    "z": 3000,
+    "height": 66,
+    "width": 303,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecTrades"
+                    }
+                  },
+                  "Property": "Trades Reconciled"
+                }
+              },
+              "queryRef": "FactRecTrades.Trades Reconciled",
+              "nativeQueryRef": "Trades Reconciled",
+              "displayName": "Trades reconciled"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

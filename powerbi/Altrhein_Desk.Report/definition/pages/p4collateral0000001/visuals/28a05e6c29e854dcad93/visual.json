@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "28a05e6c29e854dcad93",
+  "position": {
+    "x": 16,
+    "y": 106,
+    "z": 3000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "Calls Issued"
+                }
+              },
+              "queryRef": "FactMarginToday.Calls Issued",
+              "nativeQueryRef": "Calls Issued",
+              "displayName": "Calls issued"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

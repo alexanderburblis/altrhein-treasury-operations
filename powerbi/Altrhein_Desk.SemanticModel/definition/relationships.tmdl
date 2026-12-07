@@ -1,0 +1,36 @@
+relationship 81913239-f04f-50e3-91e6-fe3e25212cca
+	fromColumn: FactMarginToday.cpty
+	toColumn: DimCSA.cpty
+
+relationship fed6b306-57b2-5491-b18d-ae7e87a95fc0
+	fromColumn: FactCollateral.cpty
+	toColumn: DimCSA.cpty
+
+relationship 1a193fae-e054-51ef-bbcb-508f6eb6f540
+	fromColumn: FactDisputes.cpty
+	toColumn: DimCSA.cpty
+
+relationship 13f1d78a-6e83-5426-91d3-66f5ac33cf08
+	fromColumn: FactRecTrades.cpty
+	toColumn: DimCSA.cpty
+
+relationship b2b43631-c429-55d2-a8e6-c59f3a064262
+	fromColumn: FactRecBreaks.cpty
+	toColumn: DimCSA.cpty
+
+relationship cd356c3d-6e62-578e-996e-ba601ed48767
+	fromColumn: FactRecFrequency.cpty
+	toColumn: DimCSA.cpty
+
+relationship b6cc6d74-22c3-5547-9763-f7d544df8b44
+	fromColumn: FactLifecycle.cpty
+	toColumn: DimCSA.cpty
+
+relationship 0bb4778d-83d7-50ad-9efc-7a7e1c10e716
+	fromColumn: FactConfirmations.cpty
+	toColumn: DimCSA.cpty
+
+relationship 79cf5571-4fc8-563f-a3e6-887a29bc77f7
+	fromColumn: FactMarginCalls.cpty
+	toColumn: DimCSA.cpty
+

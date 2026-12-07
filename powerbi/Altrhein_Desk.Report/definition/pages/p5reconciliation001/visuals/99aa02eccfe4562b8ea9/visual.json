@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "99aa02eccfe4562b8ea9",
+  "position": {
+    "x": 16,
+    "y": 184,
+    "z": 7000,
+    "height": 320,
+    "width": 600,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecFrequency"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactRecFrequency.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Dealer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecFrequency"
+                    }
+                  },
+                  "Property": "outstanding"
+                }
+              },
+              "queryRef": "FactRecFrequency.outstanding",
+              "nativeQueryRef": "outstanding",
+              "displayName": "Outstanding"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecFrequency"
+                    }
+                  },
+                  "Property": "finfrag_minimum"
+                }
+              },
+              "queryRef": "FactRecFrequency.finfrag_minimum",
+              "nativeQueryRef": "finfrag_minimum",
+              "displayName": "FinfraV Art. 96 minimum"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecFrequency"
+                    }
+                  },
+                  "Property": "altrhein_policy"
+                }
+              },
+              "queryRef": "FactRecFrequency.altrhein_policy",
+              "nativeQueryRef": "altrhein_policy",
+              "displayName": "Altrhein policy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRecFrequency"
+                    }
+                  },
+                  "Property": "compression"
+                }
+              },
+              "queryRef": "FactRecFrequency.compression",
+              "nativeQueryRef": "compression",
+              "displayName": "Compression"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactRecFrequency"
+                  }
+                },
+                "Property": "cpty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reconciliation frequency: legal minimum vs policy'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

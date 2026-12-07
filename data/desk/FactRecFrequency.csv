@@ -1,0 +1,9 @@
+cpty,outstanding,finfrag_minimum,altrhein_policy,compression_check,compression,matched,breaks
+Dealer A,512,Every business day,Every business day,True,Due,509,3
+Dealer B,140,Weekly,Every business day,False,-,138,2
+Dealer C,88,Weekly,Every business day,False,-,88,0
+Dealer D,14,Quarterly,Every business day,False,-,13,1
+Dealer E,61,Weekly,Every business day,False,-,61,0
+Dealer F,44,Quarterly,Every business day,False,-,41,3
+Dealer G,37,Quarterly,Every business day,False,-,37,1
+Dealer H,26,Quarterly,Every business day,False,-,26,0

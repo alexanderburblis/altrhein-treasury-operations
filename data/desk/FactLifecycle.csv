@@ -1,0 +1,14 @@
+value_date,trade_id,cpty,product,ccy,event,amount_ccy,confirmed,funded,status
+2026-12-01,D-IRS-07,Dealer D,IRS,CHF,Coupon net (fixed 30/360 vs SARON compounded),256813.61,True,True,Ready
+2026-12-01,B-0031,Dealer B,IRS,EUR,"Floating reset, EUR STR compounded period roll",0.0,True,True,Ready
+2026-12-01,E-0012,Dealer E,CCS,USD,"Quarterly interest, USD SOFR leg",96400.0,True,True,Ready
+2026-12-01,E-0012,Dealer E,CCS,CHF,"Quarterly interest, CHF SARON leg",-1850.0,True,True,Ready
+2026-12-01,A-0102,Dealer A,FX swap,USD,Far leg: pay USD 30.0m,-30000000.0,True,True,Ready
+2026-12-01,A-0102,Dealer A,FX swap,CHF,Far leg: receive CHF,23910000.0,True,True,Ready
+2026-12-02,E-0044,Dealer E,CCS,USD,"Quarterly interest, USD SOFR leg",243232.13,True,True,Ready
+2026-12-02,E-0044,Dealer E,CCS,CHF,"Quarterly interest, CHF SARON + 10 bp leg",-3039.38,True,True,Ready
+2026-12-02,E-0044,Dealer E,CCS,USD,MTM notional reset: USD notional up at spot 0.8020,-246297.84,True,True,Ready
+2026-12-02,C-0007,Dealer C,CCS,USD,Final exchange: pay USD 40.0m,-40000000.0,True,False,Not funded
+2026-12-02,C-0007,Dealer C,CCS,CHF,Final exchange: receive CHF,35600000.0,True,True,Ready
+2026-12-02,F-0021,Dealer F,IRS,USD,Coupon net (fixed vs SOFR),-184300.0,False,True,Not confirmed
+2026-12-02,H-0005,Dealer H,FX forward,EUR,Settlement: receive EUR 12.0m,12000000.0,True,True,Ready

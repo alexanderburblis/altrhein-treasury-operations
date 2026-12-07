@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ee534c9ed86d553e9597",
+  "position": {
+    "x": 16,
+    "y": 106,
+    "z": 3000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCash"
+                    }
+                  },
+                  "Property": "Statements Received"
+                }
+              },
+              "queryRef": "FactCash.Statements Received",
+              "nativeQueryRef": "Statements Received",
+              "displayName": "Statements in by 07:30"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

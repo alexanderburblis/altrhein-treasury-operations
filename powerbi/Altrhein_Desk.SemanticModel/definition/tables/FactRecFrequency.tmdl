@@ -1,0 +1,81 @@
+table FactRecFrequency
+	lineageTag: a247c5e7-83d5-5a79-8847-311a659765ad
+
+	column cpty
+		dataType: string
+		lineageTag: 1471c64e-9ce5-54b7-ab62-715bd3f9e6a0
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column outstanding
+		dataType: int64
+		formatString: 0
+		lineageTag: a7cbfb63-983f-51d9-89c6-09804491cae1
+		summarizeBy: sum
+		sourceColumn: outstanding
+
+		annotation SummarizationSetBy = Automatic
+
+	column finfrag_minimum
+		dataType: string
+		lineageTag: c5bc463e-7e3b-5e50-b18e-1decc8d5ed1f
+		summarizeBy: none
+		sourceColumn: finfrag_minimum
+
+		annotation SummarizationSetBy = Automatic
+
+	column altrhein_policy
+		dataType: string
+		lineageTag: e8dcc56f-7b48-51a7-9e31-3c8d23474595
+		summarizeBy: none
+		sourceColumn: altrhein_policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column compression_check
+		dataType: boolean
+		lineageTag: bd7b7259-227b-5040-8177-b70bf69d1550
+		summarizeBy: none
+		sourceColumn: compression_check
+
+		annotation SummarizationSetBy = Automatic
+
+	column compression
+		dataType: string
+		lineageTag: c8b6d03e-b2ca-503c-9132-658650a5456d
+		summarizeBy: none
+		sourceColumn: compression
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8b2e4f46-3584-5195-b978-379fde740616
+		summarizeBy: sum
+		sourceColumn: matched
+
+		annotation SummarizationSetBy = Automatic
+
+	column breaks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69e2fb61-4915-5806-bb49-8beb3bdf86a3
+		summarizeBy: sum
+		sourceColumn: breaks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactRecFrequency = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactRecFrequency.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"outstanding", Int64.Type}, {"finfrag_minimum", type text}, {"altrhein_policy", type text}, {"compression_check", type logical}, {"compression", type text}, {"matched", Int64.Type}, {"breaks", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

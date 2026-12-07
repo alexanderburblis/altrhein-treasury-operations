@@ -1,0 +1,48 @@
+table FactExceptions
+	lineageTag: 029781a9-7f8f-524d-9202-f42355131590
+
+	column exception
+		dataType: string
+		sortByColumn: order
+		lineageTag: 49fb2a13-9808-5110-8abd-e82e731c8d0f
+		summarizeBy: none
+		sourceColumn: exception
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner
+		dataType: string
+		lineageTag: a65523a2-bb35-5673-9294-d192dca131c7
+		summarizeBy: none
+		sourceColumn: owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column due
+		dataType: string
+		lineageTag: adf8084b-1091-51ad-acaa-e90f9d3718b8
+		summarizeBy: none
+		sourceColumn: due
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: 30ae8909-47b8-56cb-ab06-9c27becaf002
+		summarizeBy: sum
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactExceptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactExceptions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"exception", type text}, {"owner", type text}, {"due", type text}, {"order", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

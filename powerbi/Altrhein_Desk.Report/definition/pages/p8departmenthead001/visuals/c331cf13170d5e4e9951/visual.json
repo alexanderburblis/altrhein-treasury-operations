@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c331cf13170d5e4e9951",
+  "position": {
+    "x": 331,
+    "y": 106,
+    "z": 4000,
+    "height": 66,
+    "width": 303,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDisputes"
+                    }
+                  },
+                  "Property": "Open Disputes"
+                }
+              },
+              "queryRef": "FactDisputes.Open Disputes",
+              "nativeQueryRef": "Open Disputes",
+              "displayName": "Open disputes"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

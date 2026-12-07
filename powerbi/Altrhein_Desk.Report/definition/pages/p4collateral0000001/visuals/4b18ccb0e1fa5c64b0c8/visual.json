@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4b18ccb0e1fa5c64b0c8",
+  "position": {
+    "x": 268,
+    "y": 106,
+    "z": 4000,
+    "height": 66,
+    "width": 240,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "Calls Before Cutoff %"
+                }
+              },
+              "queryRef": "FactMarginToday.Calls Before Cutoff %",
+              "nativeQueryRef": "Calls Before Cutoff %",
+              "displayName": "Issued before CSA cut-off"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
