@@ -58,6 +58,14 @@ def confirmed_within_t1(conf: pd.DataFrame) -> pd.Series:
     return (done["days_to_match"] <= 1).groupby(done["cpty"]).mean().mul(100).sort_values()
 
 
+def confirmed_within_deadline(conf: pd.DataFrame, days: int = 2) -> pd.Series:
+    """Share matched within the FinfraV Art. 95 deadline: two business days (three if concluded
+    after 16:00, one more for complex trades or small counterparties). Trade times are not in the
+    data, so the two-day deadline is applied to every trade."""
+    done = conf[conf["matched_date"].notna()]
+    return (done["days_to_match"] <= days).groupby(done["cpty"]).mean().mul(100).sort_values()
+
+
 def unconfirmed_over_t1(conf: pd.DataFrame, asof: pd.Timestamp = AS_OF) -> pd.DataFrame:
     open_ = conf[conf["matched_date"].isna() | (conf["matched_date"] > asof)]
     age = bday_age(open_["trade_date"], asof)

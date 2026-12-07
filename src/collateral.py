@@ -67,33 +67,45 @@ def credit_support_amount(mtm: float, csa: CSA) -> float:
 
 
 def variation_margin(mtm: float, held: float, csa: CSA) -> dict:
-    """Margin call for one valuation date.
+    """Margin call for one valuation date, from Altrhein's side.
 
     shortfall = credit support amount - collateral held (post-haircut).
-    Positive shortfall: Altrhein calls the counterparty (delivery, rounded up).
-    Negative: Altrhein returns or posts collateral (return rounded down, posting rounded up).
-    Below the minimum transfer amount nothing moves.
+    Four outcomes above the minimum transfer amount:
+      Call issued          counterparty delivers more collateral to Altrhein   (delivery: rounded up)
+      Return call issued   counterparty returns collateral Altrhein posted     (return: rounded down)
+      Call received        Altrhein delivers more collateral                    (delivery: rounded up)
+      Return call received Altrhein returns collateral it holds                 (return: rounded down)
+    Positive amount = collateral comes to Altrhein. Below the MTA nothing moves.
     """
     csa_amt = credit_support_amount(mtm, csa)
     shortfall = csa_amt - held
     if abs(shortfall) < csa.mta:
         return {"credit_support_amount": csa_amt, "shortfall": shortfall, "action": "No call (below MTA)", "amount": 0.0}
     if shortfall > 0:
-        action = "Call: counterparty delivers" if held >= 0 else "Counterparty returns our collateral"
-        amount = round_up(shortfall, csa.rounding) if held >= 0 else round_down(shortfall, csa.rounding)
+        if held >= 0:
+            action, amount = "Call issued", round_up(shortfall, csa.rounding)
+        else:
+            action, amount = "Return call issued", round_down(shortfall, csa.rounding)
     else:
-        action = "Return to counterparty" if held > 0 else "Counterparty calls: Altrhein delivers"
-        amount = -(round_down(-shortfall, csa.rounding) if held > 0 else round_up(-shortfall, csa.rounding))
+        if held > 0:
+            action, amount = "Return call received", -round_down(-shortfall, csa.rounding)
+        else:
+            action, amount = "Call received", -round_up(-shortfall, csa.rounding)
     return {"credit_support_amount": csa_amt, "shortfall": shortfall, "action": action, "amount": amount}
 
 
-def dispute_split(call: float, cpty_mtm: float, held: float, csa: CSA) -> dict:
-    """The counterparty pays what its own valuation supports; the rest is disputed.
+def dispute_split(call: float, other_mtm: float, held: float, csa: CSA) -> dict:
+    """The paying side settles what its own valuation supports; the rest is disputed.
 
-    The undisputed part settles the same day; the disputed part goes to reconciliation.
+    For a call Altrhein issues, `other_mtm` is the dealer's MTM and the dealer pays the
+    undisputed part. For a call Altrhein receives (computed on the dealer's MTM), `other_mtm`
+    is Altrhein's MTM and Altrhein pays the undisputed part. Undisputed settles the same day.
     """
-    theirs = variation_margin(cpty_mtm, held, csa)["amount"]
-    undisputed = min(max(theirs, 0.0), call)
+    theirs = variation_margin(other_mtm, held, csa)["amount"]
+    if call >= 0:
+        undisputed = min(max(theirs, 0.0), call)
+    else:
+        undisputed = max(min(theirs, 0.0), call)
     return {"called": call, "undisputed": undisputed, "disputed": call - undisputed}
 
 

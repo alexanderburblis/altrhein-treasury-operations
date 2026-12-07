@@ -3,6 +3,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import math
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +89,7 @@ def test_below_mta_nothing_moves_and_returns_round_down():
     csa = col.CSA("X", mta=250_000, rounding=10_000)
     assert col.variation_margin(1_200_000, 1_000_000, csa)["amount"] == 0
     ret = col.variation_margin(500_000, 1_000_000, csa)
-    assert ret["amount"] == -500_000 and ret["action"] == "Return to counterparty"
+    assert ret["amount"] == -500_000 and ret["action"] == "Return call received"
     assert col.variation_margin(495_001, 1_000_000, csa)["amount"] == -500_000
     assert col.variation_margin(4_372_400, 3_800_000, col.CSA("X", threshold_cpty=1_000_000))["amount"] == -420_000  # threshold 1m: return 427,600 rounded down
 
@@ -96,6 +98,55 @@ def test_standardised_im_formula():
     im = we.im_example()
     assert im["gross_im"] == 3_180_000
     assert im["net_im"] == pytest.approx(0.4 * im["gross_im"] + 0.6 * im["ngr"] * im["gross_im"])
+
+
+@pytest.mark.parametrize("cpty", list(dd.CSAS))
+def test_margin_row_matches_its_csa(desk, cpty):
+    """Each row of today's margin run checked against its own CSA terms."""
+    r = desk["FactMarginToday"].set_index("cpty").loc[cpty]
+    csa = dd.CSAS[cpty]
+    assert (r["threshold"], r["mta"], r["rounding"]) == (csa.threshold_cpty, csa.mta, csa.rounding)
+    mtm = r["mtm_altrhein"] if r["call_basis"] != "Dealer MTM" else r["mtm_dealer"]
+    owed = col.credit_support_amount(mtm, csa) - r["collateral_held"]     # + = to Altrhein
+    if abs(owed) < csa.mta:
+        assert r["action"] == "No call (below MTA)" and r["call_amount"] == 0
+        return
+    assert abs(r["call_amount"]) % csa.rounding == 0
+    delivery = (owed > 0 and r["collateral_held"] >= 0) or (owed < 0 and r["collateral_held"] <= 0)
+    expected = math.ceil(abs(owed) / csa.rounding) * csa.rounding if delivery else math.floor(abs(owed) / csa.rounding) * csa.rounding
+    assert abs(r["call_amount"]) == expected                         # deliveries rounded up, returns down
+    assert (r["call_amount"] > 0) == (owed > 0)
+    kind = ("Call" if delivery else "Return call") + (" issued" if owed > 0 else " received")
+    assert r["action"] == kind
+    assert r["undisputed"] + r["disputed"] == pytest.approx(r["call_amount"])
+
+
+def test_margin_run_has_every_action_type(desk):
+    acts = set(desk["FactMarginToday"]["action"])
+    assert {"Call issued", "Return call issued", "Call received", "No call (below MTA)"} <= acts
+
+
+def test_calls_before_cutoff_count_only_issued_calls(desk):
+    c = desk["FactMarginToday"]
+    issued = c[c["call_amount"] > 0]
+    assert c.loc[c["call_amount"] <= 0, "issued_by_cutoff"].isna().all()
+    assert (len(issued), int(issued["issued_by_cutoff"].astype(bool).sum())) == (3, 2)
+
+
+def test_dealer_b_dispute_explained_by_its_ccs_breaks(desk):
+    c = desk["FactMarginToday"].set_index("cpty").loc["Dealer B"]
+    br = desk["FactRecBreaks"].query("cpty == 'Dealer B'")
+    d = desk["FactDisputes"].query("cpty == 'Dealer B'")
+    assert c["action"] == "Call received" and c["call_basis"] == "Dealer MTM"
+    assert len(d) == 1 and d["amount"].iloc[0] == abs(c["disputed"])
+    assert abs(br["mtm_diff"].sum() - abs(c["disputed"])) < dd.CSAS["Dealer B"].mtm_tolerance
+
+
+def test_disputes_tie_to_margin_run(desk):
+    d, c = desk["FactDisputes"], desk["FactMarginToday"]
+    today = d[d["age_bd"] == 0].set_index("cpty")["amount"]
+    assert today.to_dict() == c.loc[c["disputed"] != 0].set_index("cpty")["disputed"].abs().to_dict()
+    assert d.loc[d["escalate"], "amount"].sum() == 1_230_000
 
 
 # Repo and SLB -------------------------------------------------------------------

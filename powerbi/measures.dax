@@ -7,10 +7,11 @@ Calls Issued        = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday
 Calls Received      = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] < 0 )
 Called Amount       = CALCULATE ( SUM ( FactMarginToday[call_amount] ), FactMarginToday[call_amount] > 0 )
 Disputed Amount     = SUM ( FactMarginToday[disputed] )
+// Cut-off applies to calls Altrhein issues (calls and return calls); calls received are the dealer's deadline
 Calls Before Cutoff % =
     DIVIDE (
-        CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0, FactMarginToday[issued_by_cutoff] = TRUE () ),
-        CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0 )
+        CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] > 0, FactMarginToday[issued_by_cutoff] = TRUE () ),
+        [Calls Issued]
     )
 Collateral Held     = CALCULATE ( SUM ( FactCollateral[collateral_value] ), FactCollateral[collateral_value] > 0 )
 Collateral Posted   = - CALCULATE ( SUM ( FactCollateral[collateral_value] ), FactCollateral[collateral_value] < 0 )
@@ -36,12 +37,19 @@ Statements Received = CALCULATE ( COUNTROWS ( FactCash ), FactCash[received] = T
 EOD vs Forecast (m) = SUM ( FactCash[actual_eod_m] ) - SUM ( FactCash[forecast_eod_m] )
 
 // ---- History (data/*.csv) --------------------------------------------------------
+// Legal deadline, FinfraV Art. 95: two business days (three after 16:00; trade times not in the data)
+Confirmed Within Deadline % =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( FactConfirmations ), FactConfirmations[days_to_match] <= 2, NOT ISBLANK ( FactConfirmations[matched_date] ) ),
+        CALCULATE ( COUNTROWS ( FactConfirmations ), NOT ISBLANK ( FactConfirmations[matched_date] ) )
+    )
+// Internal target, stricter than the law
 Confirmed Within T+1 % =
     DIVIDE (
         CALCULATE ( COUNTROWS ( FactConfirmations ), FactConfirmations[days_to_match] <= 1, NOT ISBLANK ( FactConfirmations[matched_date] ) ),
         CALCULATE ( COUNTROWS ( FactConfirmations ), NOT ISBLANK ( FactConfirmations[matched_date] ) )
     )
-Settlement Fail %   = DIVIDE ( CALCULATE ( COUNTROWS ( FactSettlements ), FactSettlements[failed] = TRUE () ), COUNTROWS ( FactSettlements ) )
+Settlement Fail %   = DIVIDE ( CALCULATE ( COUNTROWS ( FactSettlements ), FactSettlements[failed] = TRUE () ) + 0, COUNTROWS ( FactSettlements ) )
 
 // ---- Signal titles -------------------------------------------------------------------
 Title Collateral =

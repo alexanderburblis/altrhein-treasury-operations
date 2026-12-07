@@ -12,3 +12,12 @@ Power BI project (PBIP: TMDL semantic model and PBIR report) for the desk on 1 D
 | 4 Collateral and margin | Did every call go out on time, and what is disputed? | Margin run by counterparty, disputes by age and value, collateral by type |
 | 5 Portfolio reconciliation | Where do we disagree with dealers, and for how long? | Breaks by dealer and type, frequency vs FinfraV Art. 96, open breaks oldest first |
 | 8 Department Head pack | Which FinfraG controls need action today? | Control status, exceptions with owner, confirmation and fail-rate trends |
+
+## The pages in Power BI Desktop
+
+Captured after a refresh on the data in `data/` (desk day Tuesday 1 December 2026, margin run as of 11:00).
+
+![Morning desk overview](../charts/powerbi_1_morning.png)
+![Collateral and margin](../charts/powerbi_4_collateral.png)
+![Portfolio reconciliation](../charts/powerbi_5_reconciliation.png)
+![Department Head pack](../charts/powerbi_8_department_head.png)

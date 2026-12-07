@@ -78,7 +78,7 @@ def daily_control_pack(t):
     ax.axvline(95, color=GREY, ls="--", lw=1)
     ax.text(95, len(c) - 0.4, " target 95%", fontsize=8, color=GREY)
     ax.set_xlim(0, 112)
-    ax.set_title("OTC confirmations matched within T+1, by dealer")
+    ax.set_title("OTC confirmations matched within the internal T+1 target, by dealer")
     ax.grid(axis="x", color="#EDEDED", lw=0.8); ax.set_axisbelow(True)
 
     # Cash ladder
@@ -203,7 +203,7 @@ def portrait_page(t):
     for y, x in enumerate(c.values):
         ax.text(x + 1, y, f"{x:.0f}%", va="center", fontsize=7)
     ax.axvline(95, color=GREY, ls="--", lw=0.8); ax.set_xlim(0, 115)
-    ax.set_title("Confirmations matched within T+1\nsignal: one dealer far below target")
+    ax.set_title("Confirmations matched within internal T+1 target\nsignal: one dealer far below target")
     ax.grid(axis="x", color="#EDEDED"); ax.set_axisbelow(True)
 
     ax = fig.add_subplot(gs[1, 1])

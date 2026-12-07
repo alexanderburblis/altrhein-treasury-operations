@@ -110,10 +110,10 @@ def collateral_page(t, hist):
     old = disp[disp["escalate"]]
     d = calls[calls["cpty"] == dd.EXAMPLE_CPTY].iloc[0]
     sig = (f"{len(old)} disputes open 5+ business days, {mchf(old['amount'].sum())}, escalated (FinfraV Art. 97) · "
-           f"Dealer D call {mchf(d['call_amount'])}: {mchf(d['undisputed'])} received, {mchf(d['disputed'])} disputed")
+           f"Dealer D call {mchf(d['call_amount'])}: {mchf(d['undisputed'])} received, {mchf(d['disputed'])} disputed (as of 11:00)")
     fig = page("Collateral and margin", sig, 4)
-    live = calls[calls["call_amount"] != 0]
-    on_time = live["issued_by_cutoff"].mean() * 100
+    issued = calls[calls["call_amount"] > 0]
+    on_time = issued["issued_by_cutoff"].astype(bool).mean() * 100
     cards(fig, [("Calls issued / received", f"{(calls['call_amount'] > 0).sum()} / {(calls['call_amount'] < 0).sum()}", False),
                 ("Issued before CSA cut-off", f"{on_time:.0f}%", on_time < 100),
                 ("Open disputes", f"{len(disp)} · {mchf(disp['amount'].sum())}", False),
@@ -121,23 +121,25 @@ def collateral_page(t, hist):
                 ("Margin calls on time, Jul–Nov", f"{m.margin_on_time(hist['FactMarginCalls']):.1f}%", False)])
     gs = fig.add_gridspec(2, 2, left=0.11, right=0.985, top=0.66, bottom=0.06, hspace=0.3, wspace=0.18, width_ratios=[1.35, 1], height_ratios=[1.1, 1])
     ax = fig.add_subplot(gs[0, :])
-    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "action", "call_amount", "undisputed", "disputed"]].copy()
-    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "call_amount", "undisputed", "disputed"]:
+    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "threshold", "mta", "rounding", "action", "call_amount", "undisputed", "disputed"]].copy()
+    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "threshold", "mta", "rounding", "call_amount", "undisputed", "disputed"]:
         v[ccol] = v[ccol].map(lambda x: f"{x:,.0f}")
-    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Collateral held", "Shortfall", "Action", "Call", "Undisputed", "Disputed"]
-    ax.set_title("Today's margin run, CHF (CSA cut-off 13:00, MTA and rounding per CSA)")
-    table(ax, v, col_w=[0.09, 0.1, 0.1, 0.1, 0.09, 0.22, 0.09, 0.09, 0.09], fs=8)
+    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Collateral held", "Shortfall", "Threshold", "MTA", "Rounding", "Action", "Call", "Undisputed", "Disputed"]
+    ax.set_title("Margin run as of 11:00, CHF (+ = collateral to Altrhein; deliveries rounded up, returns down; Dealer B call on its own MTM)")
+    table(ax, v, col_w=[0.07, 0.085, 0.085, 0.085, 0.075, 0.065, 0.065, 0.065, 0.12, 0.075, 0.075, 0.075], fs=7.6)
     ax = fig.add_subplot(gs[1, 0])
     dd_ = disp.sort_values("age_bd")
     ax.barh(dd_["cpty"] + " (" + dd_["opened"].map(lambda d: d.strftime("%d %b")) + ")", dd_["amount"] / 1e6, color=[RED if e else BLUE for e in dd_["escalate"]])
     for y, (a, age) in enumerate(zip(dd_["amount"], dd_["age_bd"])):
-        ax.text(a / 1e6 + 0.1, y, f"{age} bd", va="center", fontsize=8)
-    ax.set_title("Open disputes by value, CHF m (label: age in business days, red = escalated)")
+        ax.text(a / 1e6 + 0.01, y, f"{age} bd", va="center", fontsize=8)
+    ax.set_title("Open disputes as of 11:00, CHF m (label: age in business days, red = escalated)")
     ax = fig.add_subplot(gs[1, 1])
-    h = hold.assign(side=hold["collateral_value"].map(lambda x: "Held" if x > 0 else "Posted"))
-    g = h.groupby(["side", "asset"])["collateral_value"].sum().abs().unstack(fill_value=0) / 1e6
-    g.plot(kind="barh", stacked=True, ax=ax, color=[NAVY, LIGHT], width=0.55, legend=False)
-    ax.legend(frameon=False, fontsize=8, loc="lower right"); ax.set_ylabel("")
+    h = hold.assign(side=hold["collateral_value"].map(lambda x: "Held by Altrhein" if x > 0 else "Posted by Altrhein"))
+    g = h.groupby(["asset", "side"])["collateral_value"].sum().abs().unstack(fill_value=0) / 1e6
+    g.plot(kind="bar", ax=ax, color=[NAVY, LIGHT], width=0.6, rot=0)
+    for cont in ax.containers:
+        ax.bar_label(cont, fmt="%.1f", fontsize=8)
+    ax.legend(frameon=False, fontsize=8); ax.set_xlabel("")
     ax.set_title("Collateral by type after haircut, CHF m")
     fig.savefig(OUT / "desk_4_collateral.png", facecolor="white"); plt.close(fig)
 
@@ -198,9 +200,15 @@ def head_page(t, hist):
     ex = dd.exceptions().drop(columns="order").rename(columns={"exception": "Exception", "owner": "Owner", "due": "By"})
     table(ax, ex, col_w=[0.62, 0.2, 0.14], fs=8.2)
     ax = fig.add_subplot(gs[0, 1])
-    ax.barh(conf.index, conf.values, color=[RED if x < 80 else BLUE for x in conf.values])
-    ax.axvline(95, color=GREY, ls="--", lw=0.8); ax.set_xlim(0, 105)
-    ax.set_title("Confirmations matched within T+1, Jul–Nov, %")
+    legal = m.confirmed_within_deadline(hist["FactConfirmations"]).reindex(conf.index)
+    yy = range(len(conf))
+    ax.barh([i + 0.2 for i in yy], legal.values, 0.4, color=[RED if x < 100 else NAVY for x in legal.values], label="FinfraV Art. 95 deadline (2 bd)")
+    ax.barh([i - 0.2 for i in yy], conf.values, 0.4, color=LIGHT, label="Internal target (T+1)")
+    ax.set_yticks(list(yy)); ax.set_yticklabels(conf.index); ax.set_xlim(0, 105)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=NAVY, label="FinfraV Art. 95 deadline, 2 bd (red: below 100%)"), Patch(color=LIGHT, label="Internal target, T+1")],
+              frameon=False, fontsize=7.5, loc="lower right")
+    ax.set_title("Confirmations matched in time, Jul–Nov, %")
     ax = fig.add_subplot(gs[1, 1])
     fr = m.fail_rate_by_month(hist["FactSettlements"])
     ax.plot(range(len(fr)), fr.values, color=NAVY, marker="o")

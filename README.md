@@ -59,7 +59,7 @@ Where EMIR differs (relevant for EU group entities): confirmation T+1 for financ
 
 ## History: what the signals caught from July to November
 
-The control pack over five months finds five planted issues, each caught by its signal and checked by a test: a USD 4.2m duplicate receipt on the USD nostro (14–27 Oct), Dealer C's cross-currency swap resets breaking every week until static data was corrected on 6 November, Dealer F confirming 26% of OTC trades within T+1, Dealer B disputing margin calls at each month-end, and Custodian 2 returning lent securities late on recall in October.
+The control pack over five months finds five planted issues, each caught by its signal and checked by a test: a USD 4.2m duplicate receipt on the USD nostro (14–27 Oct), Dealer C's cross-currency swap resets breaking every week until static data was corrected on 6 November, Dealer F confirming only 35% of OTC trades within the FinfraV Art. 95 deadline of two business days (26% within the desk's internal T+1 target), Dealer B disputing margin calls at each month-end, and Custodian 2 returning lent securities late on recall in October.
 
 ![Counterparties, reconciliation and collateral](charts/2_counterparties_collateral.png)
 
@@ -75,7 +75,7 @@ The control pack over five months finds five planted issues, each caught by its 
 | DimControls | FinfraG duties mapped to controls and KPIs |
 | FactTrades, FactConfirmations, FactPortfolioRecon, FactNostroBreaks, FactMarginCalls, FactSettlements, FactCashflows | July–November history |
 
-The tables are a star schema around the counterparty. The Power BI report (`powerbi/Altrhein_Desk.pbip`) is built on them: morning overview, collateral and margin, portfolio reconciliation and the Department Head pack, each page titled by the signal it shows. Open it in Power BI Desktop, set the `DataFolder` parameter to this repository's `data` folder and refresh.
+The tables are a star schema around the counterparty. The Power BI report (`powerbi/Altrhein_Desk.pbip`) is built on them: morning overview, collateral and margin, portfolio reconciliation and the Department Head pack, each page titled by the signal it shows. Open it in Power BI Desktop, set the `DataFolder` parameter to this repository's `data` folder and refresh. Screenshots of the four pages are in [powerbi/README.md](powerbi/README.md).
 
 ## Run
 

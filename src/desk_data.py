@@ -44,7 +44,7 @@ CSAS = {
     "Dealer E": CSA("Dealer E", mta=500_000, rounding=50_000, mtm_tolerance=150_000),
     "Dealer F": CSA("Dealer F", mta=250_000, rounding=10_000),
     "Dealer G": CSA("Dealer G", mta=250_000, rounding=10_000),
-    "Dealer H": CSA("Dealer H", mta=500_000, rounding=100_000, mtm_tolerance=150_000),
+    "Dealer H": CSA("Dealer H", mta=250_000, rounding=10_000, mtm_tolerance=150_000),
 }
 OUTSTANDING = {"Dealer A": 512, "Dealer B": 140, "Dealer C": 88, "Dealer D": 14,
                "Dealer E": 61, "Dealer F": 44, "Dealer G": 37, "Dealer H": 26}
@@ -134,6 +134,9 @@ def _break_ages(rec: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
             opened.append(pd.NaT)
         elif r["trade_id"] == EXAMPLE_IRS.trade_id:
             opened.append(pd.Timestamp(DESK_DAY))
+        elif r["cpty"] == "Dealer B":   # surfaced in today's rec of the dealer's month-end valuation
+            rng.integers(0, 9)          # draw anyway so the other breaks keep their ages
+            opened.append(pd.Timestamp(DESK_DAY))
         else:
             opened.append(pd.Timestamp(add_business_days(DESK_DAY, -int(rng.integers(0, 9)))))
     rec["opened"] = opened
@@ -156,14 +159,23 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
             holdings = [Holding("CHF cash", None, cash),
                         Holding("Swiss Confederation bond", "5y+", round((prev - cash) / 0.96, -3))]
         held = collateral_value(holdings)
-        vm = variation_margin(mtm, held, csa)
-        split = dispute_split(vm["amount"], their_mtm, held, csa) if vm["amount"] > 0 else \
-            {"called": vm["amount"], "undisputed": vm["amount"], "disputed": 0.0}
+        ours = variation_margin(mtm, held, csa)
+        theirs_vm = variation_margin(their_mtm, held, csa)
+        if ours["amount"] > 0:                      # Altrhein issues: call computed on Altrhein's MTM
+            call, action, basis = ours["amount"], ours["action"], "Altrhein MTM"
+            split = dispute_split(call, their_mtm, held, csa)
+        elif theirs_vm["amount"] < 0:               # dealer issues: call computed on the dealer's MTM
+            call, action, basis = theirs_vm["amount"], theirs_vm["action"], "Dealer MTM"
+            split = dispute_split(call, mtm, held, csa)
+        else:
+            call, action, basis = ours["amount"], ours["action"], ""
+            split = {"undisputed": call, "disputed": 0.0}
         rows.append({"cpty": cpty, "date": DESK_DAY, "mtm_altrhein": mtm, "mtm_dealer": their_mtm,
-                     "collateral_held": held, "credit_support_amount": vm["credit_support_amount"],
-                     "shortfall": vm["shortfall"], "action": vm["action"], "call_amount": vm["amount"],
+                     "collateral_held": held, "credit_support_amount": ours["credit_support_amount"],
+                     "shortfall": ours["shortfall"], "threshold": csa.threshold_cpty, "mta": csa.mta,
+                     "rounding": csa.rounding, "action": action, "call_basis": basis, "call_amount": call,
                      "undisputed": split["undisputed"], "disputed": split["disputed"],
-                     "issued_by_cutoff": cpty != "Dealer E", "mta": csa.mta, "rounding": csa.rounding})
+                     "issued_by_cutoff": (cpty != "Dealer E") if call > 0 else None})
         for h in holdings:
             hold_rows.append({"cpty": cpty, "asset": h.asset, "bucket": h.bucket or "", "market_value": h.market_value,
                               "haircut": h.haircut, "collateral_value": h.collateral_value})
@@ -175,13 +187,14 @@ def dispute_log(calls: pd.DataFrame) -> pd.DataFrame:
         {"dispute_id": "DSP-1187", "cpty": "Dealer G", "opened": add_business_days(DESK_DAY, -7), "amount": 640_000, "driver": "Missing trade (booked to wrong counterparty)"},
         {"dispute_id": "DSP-1191", "cpty": "Dealer E", "opened": add_business_days(DESK_DAY, -6), "amount": 410_000, "driver": "CCS MTM reset valued off different FX fixing"},
         {"dispute_id": "DSP-1194", "cpty": "Dealer H", "opened": add_business_days(DESK_DAY, -5), "amount": 180_000, "driver": "Valuation: EUR curve date"},
-        {"dispute_id": "DSP-1199", "cpty": "Dealer B", "opened": add_business_days(DESK_DAY, -1), "amount": 8_870_000, "driver": "Month-end valuation, CCS"},
     ]
     n = 1200
-    for _, c in calls[calls["disputed"] > 0].iterrows():
+    drivers = {EXAMPLE_CPTY: "D-IRS-07: coupon settling today still in Altrhein MTM (resolved 15:00, see worked example)",
+               "Dealer B": "Dealer B call on month-end MTM: CCS B-0007 and B-0016 outside tolerance; Altrhein pays its own figure"}
+    for _, c in calls[calls["disputed"] != 0].iterrows():
         n += 1
-        drv = "D-IRS-07: coupon settling today still in Altrhein MTM" if c["cpty"] == EXAMPLE_CPTY else "Month-end valuation, CCS"
-        rows.append({"dispute_id": f"DSP-{n}", "cpty": c["cpty"], "opened": DESK_DAY, "amount": c["disputed"], "driver": drv})
+        rows.append({"dispute_id": f"DSP-{n}", "cpty": c["cpty"], "opened": DESK_DAY, "amount": abs(c["disputed"]),
+                     "driver": drivers.get(c["cpty"], "Valuation difference")})
     d = pd.DataFrame(rows)
     d["age_bd"] = [business_days_between(o, DESK_DAY) for o in d["opened"]]
     d["escalate"] = d["age_bd"] >= 5
@@ -235,15 +248,17 @@ def control_status(t: dict[str, pd.DataFrame], hist: dict[str, pd.DataFrame]) ->
     import metrics as m
     conf = m.confirmed_within_t1(hist["FactConfirmations"])
     rec, disp, calls = t["FactRecTrades"], t["FactDisputes"], t["FactMarginToday"]
-    live = calls[calls["call_amount"] != 0]
-    late = ", ".join(live.loc[~live["issued_by_cutoff"], "cpty"])
+    legal = m.confirmed_within_deadline(hist["FactConfirmations"])
+    issued = calls[calls["call_amount"] > 0]
+    on_time = issued["issued_by_cutoff"].astype(bool)
+    late = ", ".join(issued.loc[~on_time, "cpty"])
     rows = [
-        ("Timely confirmation", "FinfraG 108a · FinfraV 95", f"Dealer F {conf['Dealer F']:.0f}% within T+1; 1 unconfirmed event tomorrow", "Action"),
+        ("Timely confirmation", "FinfraG 108a · FinfraV 95", f"Dealer F: {legal['Dealer F']:.0f}% within legal deadline, {conf['Dealer F']:.0f}% within T+1 target", "Action"),
         ("Portfolio reconciliation", "FinfraG 108b · FinfraV 96", f"All 8 dealers daily (legal minimum met); {int((rec['status'] != 'Matched').sum())} open breaks", "On track"),
         ("Dispute resolution", "FinfraG 108c · FinfraV 97", f"{int(disp['escalate'].sum())} disputes at 5+ business days escalated", "Action"),
         ("Portfolio compression", "FinfraG 108d", "Dealer A at 512 trades: assessment due this half-year", "Action"),
         ("Daily valuation", "FinfraG 109", "MTM feed in at 09:52", "On track"),
-        ("Variation margin", "FinfraG 110 · FinfraV 101a", f"{int(live['issued_by_cutoff'].sum())} of {len(live)} calls before cut-off; {late} late", "Action"),
+        ("Variation margin", "FinfraG 110 · FinfraV 101a", f"{int(on_time.sum())} of {len(issued)} calls issued before cut-off; {late} late", "Action"),
         ("Initial margin", "FinfraV 100", "Below CHF 8bn: not applicable", "On track"),
         ("Trade reporting", "FinfraG 104", "All T+1 reports accepted", "On track"),
     ]
