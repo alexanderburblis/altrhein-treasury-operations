@@ -4,11 +4,11 @@ Dealer D,Receive CHF cash,300000.0,Cash,2 Four-eyes release,Booking checked and 
 Dealer D,Receive CHF cash,300000.0,Cash,3 SSI check,Dealer D paying SSI matches static data,10:46,Done
 Dealer D,Receive CHF cash,300000.0,Cash,4 Settlement,Incoming CHF via SIC,10:57,Done
 Dealer D,Receive CHF cash,300000.0,Cash,5 Statement match,Matched on camt.054 credit for the SNB SIC account,10:58,Matched
-Dealer H,Return of posted bonds,480000.0,Securities,1 Booked,Return of CHF 0.5m nominal 5y+ Confederation bonds booked,10:47,Done
-Dealer H,Return of posted bonds,480000.0,Securities,2 Four-eyes release,Receive-free instruction released by a second person,10:51,Done
-Dealer H,Return of posted bonds,480000.0,Securities,3 SSI check,Dealer H SIX SIS delivering account matches static data,10:51,Done
-Dealer H,Return of posted bonds,480000.0,Securities,4 Settlement,Receive free of payment via SIX SIS (MT540),10:53,Instructed
-Dealer H,Return of posted bonds,480000.0,Securities,5 Statement match,Match on custody statement (MT544),,Pending
+Dealer H,Return of posted bonds,300000.0,Securities,1 Booked,"Return of 5y+ Confederation bonds worth CHF 312,500 (CHF 300,000 after haircut) booked",10:47,Done
+Dealer H,Return of posted bonds,300000.0,Securities,2 Four-eyes release,Receive-free instruction released by a second person,10:51,Done
+Dealer H,Return of posted bonds,300000.0,Securities,3 SSI check,Dealer H SIX SIS delivering account matches static data,10:51,Done
+Dealer H,Return of posted bonds,300000.0,Securities,4 Settlement,Receive free of payment via SIX SIS (MT540),10:53,Instructed
+Dealer H,Return of posted bonds,300000.0,Securities,5 Statement match,Match on custody statement (MT544),,Pending
 Dealer B,Deliver CHF cash,420000.0,Cash,1 Booked,Delivery of undisputed amount booked,10:35,Done
 Dealer B,Deliver CHF cash,420000.0,Cash,2 Four-eyes release,Payment released by a second person,10:38,Done
 Dealer B,Deliver CHF cash,420000.0,Cash,3 SSI check,Dealer B receiving SSI matches static data,10:38,Done

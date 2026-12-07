@@ -1,7 +1,7 @@
 exception,cause,owner,due,order
 Fund USD 40.0m for C-0007 final exchange,Funding,Treasury desk,Today 15:00,1
-"Dealer G dispute, 7 bd: move G-9001 from Dealer H to Dealer G",Missing trade,Ops + front office,Today,2
+"Dealer G dispute, 7 bd: front office to confirm or reject G-9001",Missing trade,Front office + Ops,Today,2
 "Dealer E dispute, 6 bd: agree the CSA haircut on 5y+ Confederation bonds (4%)",Collateral valuation: haircut,Department Head,Today,3
-"Dealer H dispute, 5 bd: bonds from the 24 Nov return call still not delivered",Settlement,Collateral operations,Today,4
+"Settlement fail: 24 Nov return CHF 180k not delivered by Dealer H's custodian (SIX SIS) – chase, claim",Settlement,Collateral operations,Today,4
 "Dealer F: unconfirmed trades past deadline, raise at relationship level",Confirmation,Department Head,This week,5
 Dealer A: book the half-yearly compression assessment,Compression,Treasury operations,December,6

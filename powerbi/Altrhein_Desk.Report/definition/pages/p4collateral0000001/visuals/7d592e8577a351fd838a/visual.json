@@ -84,6 +84,21 @@
                       "Entity": "FactMarginToday"
                     }
                   },
+                  "Property": "in_transit"
+                }
+              },
+              "queryRef": "FactMarginToday.in_transit",
+              "nativeQueryRef": "in_transit",
+              "displayName": "In transit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
                   "Property": "shortfall"
                 }
               },
@@ -318,7 +333,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Margin run, CHF (+ = collateral to Altrhein \u00b7 deliveries rounded up, returns down \u00b7 Dealer B and E calls disputed)'"
+                  "Value": "'Margin run, CHF (+ = collateral to Altrhein \u00b7 in transit netted \u00b7 deliveries rounded up, returns down \u00b7 Dealer B and E calls disputed)'"
                 }
               }
             }

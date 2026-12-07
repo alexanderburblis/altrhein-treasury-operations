@@ -1,7 +1,7 @@
 duty,source,today,status,order
 Timely confirmation,FinfraG 108a · FinfraV 95,"Dealer F: 35% within legal deadline, 26% within T+1 target",Action,1
 Portfolio reconciliation,FinfraG 108b · FinfraV 96,All 8 dealers daily (legal minimum met); three-way: 16 open breaks,On track,2
-Dispute resolution,FinfraG 108c · FinfraV 97,3 disputes at 5+ business days escalated,Action,3
+Dispute resolution,FinfraG 108c · FinfraV 97,2 disputes at 5+ business days escalated,Action,3
 Portfolio compression,FinfraG 108d,Dealer A at 512 trades: assessment due this half-year,Action,4
 Daily valuation,FinfraG 109,MTM feed in at 09:52,On track,5
 Variation margin,FinfraG 110 · FinfraV 101a,2 of 3 calls issued before cut-off; Dealer E late,Action,6
