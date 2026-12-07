@@ -99,6 +99,51 @@
                       "Entity": "FactMarginToday"
                     }
                   },
+                  "Property": "threshold"
+                }
+              },
+              "queryRef": "FactMarginToday.threshold",
+              "nativeQueryRef": "threshold",
+              "displayName": "Threshold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "mta"
+                }
+              },
+              "queryRef": "FactMarginToday.mta",
+              "nativeQueryRef": "mta",
+              "displayName": "MTA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "rounding"
+                }
+              },
+              "queryRef": "FactMarginToday.rounding",
+              "nativeQueryRef": "rounding",
+              "displayName": "Rounding"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
                   "Property": "action"
                 }
               },
@@ -173,6 +218,34 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -187,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Today's margin run, CHF (CSA cut-off 13:00, MTA and rounding per CSA)'"
+                  "Value": "'Margin run as of 11:00, CHF (+ = collateral to Altrhein \u00b7 deliveries rounded up, returns down \u00b7 Dealer B call on its own MTM)'"
                 }
               }
             }

@@ -10,7 +10,7 @@
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "clusteredColumnChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -117,7 +117,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open disputes by counterparty, CHF (escalated from 5 business days)'"
+                  "Value": "'Open disputes as of 11:00, CHF (escalated from 5 business days)'"
                 }
               }
             }

@@ -76,7 +76,7 @@ table FactDisputes
 		formatString: #,0
 		lineageTag: 11858328-a599-5234-b505-9e12d06334b5
 
-	measure 'Title Collateral' = [Disputes 5bd Plus] & " disputes open 5+ business days, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated (FinfraV Art. 97) · Dealer D call CHF 580k: CHF 300k received, CHF 280k disputed"
+	measure 'Title Collateral' = [Disputes 5bd Plus] & " disputes open 5+ business days, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated (FinfraV Art. 97) · Dealer D call CHF 580k: CHF 300k received, CHF 280k disputed (as of 11:00)"
 		lineageTag: ecde475c-2362-55c1-956b-94d17b88380a
 
 	partition FactDisputes = m

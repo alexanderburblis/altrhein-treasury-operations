@@ -52,6 +52,10 @@ table FactConfirmations
 
 		annotation SummarizationSetBy = Automatic
 
+	measure 'Confirmed Within Deadline %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactConfirmations ), FactConfirmations[days_to_match] <= 2, NOT ISBLANK ( FactConfirmations[matched_date] ) ), CALCULATE ( COUNTROWS ( FactConfirmations ), NOT ISBLANK ( FactConfirmations[matched_date] ) ) )
+		formatString: 0%
+		lineageTag: 798c966c-f910-52fa-a5e3-87f180b54030
+
 	measure 'Confirmed Within T+1 %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactConfirmations ), FactConfirmations[days_to_match] <= 1, NOT ISBLANK ( FactConfirmations[matched_date] ) ), CALCULATE ( COUNTROWS ( FactConfirmations ), NOT ISBLANK ( FactConfirmations[matched_date] ) ) )
 		formatString: 0%
 		lineageTag: 0e2105e3-f351-5f6b-bb00-dbfb4066fe6f

@@ -517,7 +517,7 @@ B-0003,Dealer B,Matched,,282304.0,282556.0,-252.0,,
 B-0004,Dealer B,Matched,,-45243.0,-47194.0,1951.0,,
 B-0005,Dealer B,Matched,,65835.0,68843.0,-3008.0,,
 B-0006,Dealer B,Matched,,-485139.0,-481617.0,-3522.0,,
-B-0007,Dealer B,MTM outside tolerance,mtm,153556.0,-258886.0,412442.0,2026-11-25,4.0
+B-0007,Dealer B,MTM outside tolerance,mtm,153556.0,-258886.0,412442.0,2026-12-01,0.0
 B-0008,Dealer B,Matched,,-321425.0,-325044.0,3619.0,,
 B-0009,Dealer B,Matched,,35474.0,40409.0,-4935.0,,
 B-0010,Dealer B,Matched,,-37298.0,-40956.0,3658.0,,
@@ -526,7 +526,7 @@ B-0012,Dealer B,Matched,,-223200.0,-224585.0,1385.0,,
 B-0013,Dealer B,Matched,,45343.0,48713.0,-3370.0,,
 B-0014,Dealer B,Matched,,194146.0,189854.0,4292.0,,
 B-0015,Dealer B,Matched,,-105078.0,-106638.0,1560.0,,
-B-0016,Dealer B,MTM outside tolerance,mtm,185958.0,-99854.0,285812.0,2026-11-27,2.0
+B-0016,Dealer B,MTM outside tolerance,mtm,185958.0,-99854.0,285812.0,2026-12-01,0.0
 B-0017,Dealer B,Matched,,-143952.0,-141610.0,-2342.0,,
 B-0018,Dealer B,Matched,,-47662.0,-50486.0,2824.0,,
 B-0019,Dealer B,Matched,,232862.0,228598.0,4264.0,,

@@ -10,7 +10,7 @@
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "clusteredColumnChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -43,11 +43,27 @@
                       "Entity": "FactConfirmations"
                     }
                   },
+                  "Property": "Confirmed Within Deadline %"
+                }
+              },
+              "queryRef": "FactConfirmations.Confirmed Within Deadline %",
+              "nativeQueryRef": "Confirmed Within Deadline %",
+              "displayName": "FinfraV Art. 95 deadline (2 bd)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConfirmations"
+                    }
+                  },
                   "Property": "Confirmed Within T+1 %"
                 }
               },
               "queryRef": "FactConfirmations.Confirmed Within T+1 %",
-              "nativeQueryRef": "Confirmed Within T+1 %"
+              "nativeQueryRef": "Confirmed Within T+1 %",
+              "displayName": "Internal target (T+1)"
             }
           ]
         }
@@ -62,7 +78,7 @@
                     "Entity": "FactConfirmations"
                   }
                 },
-                "Property": "Confirmed Within T+1 %"
+                "Property": "Confirmed Within Deadline %"
               }
             },
             "direction": "Ascending"
@@ -84,23 +100,6 @@
             }
           }
         }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#2E75B6'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -117,7 +116,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Confirmations matched within T+1, Jul\u2013Nov'"
+                  "Value": "'Confirmations matched in time, Jul\u2013Nov'"
                 }
               }
             }

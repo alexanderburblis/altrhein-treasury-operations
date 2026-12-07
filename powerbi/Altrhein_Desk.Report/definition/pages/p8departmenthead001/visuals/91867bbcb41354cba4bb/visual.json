@@ -3,9 +3,9 @@
   "name": "91867bbcb41354cba4bb",
   "position": {
     "x": 16,
-    "y": 512,
+    "y": 498,
     "z": 8000,
-    "height": 200,
+    "height": 214,
     "width": 800,
     "tabOrder": 8000
   },
@@ -82,6 +82,34 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

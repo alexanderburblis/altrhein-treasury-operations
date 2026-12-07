@@ -76,7 +76,7 @@ table FactSettlements
 
 		annotation SummarizationSetBy = Automatic
 
-	measure 'Settlement Fail %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactSettlements ), FactSettlements[failed] = TRUE () ), COUNTROWS ( FactSettlements ) )
+	measure 'Settlement Fail %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactSettlements ), FactSettlements[failed] = TRUE () ) + 0, COUNTROWS ( FactSettlements ) )
 		formatString: 0.0%
 		lineageTag: b740e3cd-c0b7-5418-b773-ae589574705b
 

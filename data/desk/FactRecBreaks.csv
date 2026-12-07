@@ -2,8 +2,8 @@ trade_id,cpty,status,field,mtm_ours,mtm_theirs,mtm_diff,opened,age_bd
 A-0001,Dealer A,Field break,maturity,17586.0,17040.0,546.0,2026-11-30,1.0
 A-0002,Dealer A,Field break,maturity,94162.0,95756.0,-1594.0,2026-11-26,3.0
 A-0003,Dealer A,Missing at counterparty,,-2014.0,,,2026-11-25,4.0
-B-0007,Dealer B,MTM outside tolerance,mtm,153556.0,-258886.0,412442.0,2026-11-25,4.0
-B-0016,Dealer B,MTM outside tolerance,mtm,185958.0,-99854.0,285812.0,2026-11-27,2.0
+B-0007,Dealer B,MTM outside tolerance,mtm,153556.0,-258886.0,412442.0,2026-12-01,0.0
+B-0016,Dealer B,MTM outside tolerance,mtm,185958.0,-99854.0,285812.0,2026-12-01,0.0
 D-IRS-07,Dealer D,MTM outside tolerance,mtm,397579.0,140765.39,256813.61,2026-12-01,0.0
 F-0001,Dealer F,Missing at counterparty,,-76428.0,,,2026-11-19,8.0
 F-0002,Dealer F,Missing at counterparty,,126543.0,,,2026-11-20,7.0

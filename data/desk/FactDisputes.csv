@@ -2,5 +2,5 @@ dispute_id,cpty,opened,amount,driver,age_bd,escalate
 DSP-1187,Dealer G,2026-11-20,640000.0,Missing trade (booked to wrong counterparty),7,True
 DSP-1191,Dealer E,2026-11-23,410000.0,CCS MTM reset valued off different FX fixing,6,True
 DSP-1194,Dealer H,2026-11-24,180000.0,Valuation: EUR curve date,5,True
-DSP-1199,Dealer B,2026-11-30,8870000.0,"Month-end valuation, CCS",1,False
-DSP-1201,Dealer D,2026-12-01,280000.0,D-IRS-07: coupon settling today still in Altrhein MTM,0,False
+DSP-1201,Dealer B,2026-12-01,690000.0,Dealer B call on month-end MTM: CCS B-0007 and B-0016 outside tolerance; Altrhein pays its own figure,0,False
+DSP-1202,Dealer D,2026-12-01,280000.0,"D-IRS-07: coupon settling today still in Altrhein MTM (resolved 15:00, see worked example)",0,False
