@@ -190,7 +190,7 @@ class Page:
         self.visuals.append(v); self.z += 1000
 
     def header(self, heading, title_measure_table, title_measure, compact=False):
-        y2, h2, fsz = (36, 48, "18pt") if compact else (50, 50, "20pt")
+        y2, h2, fsz = (32, 58, "18pt") if compact else (50, 50, "20pt")
         cw = 600 if compact else 1248
         self.add("textbox", 16, 2 if compact else 8, 1248, 36 if compact else 44, None, objects={"general": [{"properties": {"paragraphs": [
             {"textRuns": [{"value": heading, "textStyle": {"fontWeight": "bold", "fontSize": fsz, "color": NAVY}}]}]}}]})
@@ -204,12 +204,16 @@ class Page:
         for i, (t, m, label) in enumerate(items):
             self.add("cardVisual", int(x0 + i * (w + gap)), y, int(w), h, {"Data": {"projections": [proj(t, m, True, label)]}})
 
-    def chart(self, kind, x, y, w, h, cat, ys, heading, series=None, color=None, sort=None):
+    def chart(self, kind, x, y, w, h, cat, ys, heading, series=None, color=None, sort=None, axis_end=None, extra=None):
         q = {"Category": {"projections": [dict(proj(*cat), active=True)]},
              "Y": {"projections": [proj(*yy) for yy in ys]}}
         if series:
             q["Series"] = {"projections": [proj(*series)]}
         obj = {"labels": [{"properties": {"show": lit("true")}}]}
+        if extra:
+            obj.update(extra)
+        if axis_end:
+            obj["valueAxis"] = [{"properties": {"end": lit(f"{axis_end}D")}}]
         if color:
             obj["dataPoint"] = [{"properties": {"fill": {"solid": {"color": lit(f"'{color}'")}}}}]
         self.add(kind, x, y, w, h, q, objects=obj, container=title(heading), sort=sort)
@@ -242,8 +246,10 @@ def pages() -> list[Page]:
     p1.cards([("FactCash", "Statements Received", "Statements in by 07:30"), ("FactLifecycle", "Events Not Ready", "Events not ready"),
               ("FactMarginToday", "Calls Issued", "Margin calls issued"), ("FactMarginToday", "Calls Received", "Margin calls received"),
               ("FactCash", "CHF at SNB EOD m", "CHF at SNB, end of day")])
-    p1.chart("clusteredColumnChart", 16, Y0, 420, 258, ("FactCash", "ccy"), [("FactCash", "Forecast EOD m FX", True), ("FactCash", "Actual EOD m FX", True)],
-             "Foreign-currency nostros: end of day vs forecast, m")
+    p1.chart("clusteredBarChart", 16, Y0, 420, 258, ("FactCash", "ccy"), [("FactCash", "Forecast EOD m FX", True), ("FactCash", "Actual EOD m FX", True)],
+             "Foreign-currency nostros: end of day vs forecast, m", axis_end=160,
+             extra={"labels": [{"properties": {"show": lit("true"), "labelPosition": lit("'OutsideEnd'"), "optimizeLabelDisplay": lit("false")}}],
+                    "categoryAxis": [{"properties": {"innerPadding": lit("15L")}}]})
     p1.chart("clusteredColumnChart", 16, Y0 + 270, 420, 258, ("FactSettlements", "cpty"), [("FactSettlements", "Settlement Fail %", True)],
              "Repo / SLB settlement fail rate by counterparty, Jul–Nov", color=BLUE, sort=("FactSettlements", "Settlement Fail %", True, "Descending"))
     p1.table(448, Y0, 816, 528, [("FactLifecycle", "value_date", "Value date"), ("FactLifecycle", "trade_id", "Trade"), ("FactLifecycle", "cpty", "Counterparty"),
@@ -251,12 +257,12 @@ def pages() -> list[Page]:
                                  ("FactLifecycle", "status", "Status")],
              "Lifecycle events today and tomorrow: confirmed and funded?", sort=("FactLifecycle", "value_date", False, "Ascending"))
 
-    p4 = Page("p4collateral0000001", "4 Collateral and margin", height=760)
+    p4 = Page("p4collateral0000001", "4 Collateral and margin", height=780)
     p4.header("Collateral and margin · as of 11:00", "FactDisputes", "Title Collateral", compact=True)
     p4.cards([("FactMarginToday", "Calls Issued", "Calls issued"), ("FactMarginToday", "Calls Before Cutoff %", "Cut-off met"),
               ("FactDisputes", "Open Disputes", "Disputes"), ("FactDisputes", "Disputes 5bd Plus", "Aged 5+ bd"),
-              ("FactMarginCalls", "Margin Calls On Time %", "Hist. on time")], y=36, h=48, x0=624, width=640, gap=6)
-    p4.table(16, 90, 1248, 256, [("FactMarginToday", "cpty", "Counterparty"), ("FactMarginToday", "mtm_altrhein", "MTM Altrhein"),
+              ("FactMarginCalls", "Margin Calls On Time %", "Hist. on time")], y=32, h=58, x0=624, width=640, gap=6)
+    p4.table(16, 94, 1248, 276, [("FactMarginToday", "cpty", "Counterparty"), ("FactMarginToday", "mtm_altrhein", "MTM Altrhein"),
                                  ("FactMarginToday", "mtm_dealer", "MTM dealer"), ("FactMarginToday", "collateral_held", "Collateral held"),
                                  ("FactMarginToday", "in_transit", "In transit"), ("FactMarginToday", "shortfall", "Shortfall"), ("FactMarginToday", "threshold", "Threshold"),
                                  ("FactMarginToday", "mta", "MTA"), ("FactMarginToday", "rounding", "Rounding"),
@@ -266,16 +272,16 @@ def pages() -> list[Page]:
                                  ("FactMarginToday", "dispute_cause", "Cause")],
              "Margin run, CHF (+ = collateral to Altrhein · in transit netted · deliveries rounded up, returns down · Dealer B and E calls disputed)",
              sort=("FactMarginToday", "cpty", False, "Ascending"))
-    p4.table(16, 354, 624, 398, [("FactDisputes", "cpty", "Counterparty"), ("FactDisputes", "cause", "Cause"), ("FactDisputes", "amount", "CHF"),
+    p4.table(16, 378, 624, 394, [("FactDisputes", "cpty", "Counterparty"), ("FactDisputes", "cause", "Cause"), ("FactDisputes", "amount", "CHF"),
                                  ("FactDisputes", "age_bd", "Age (bd)"), ("FactDisputes", "derivation", "How the amount is derived")],
              "Open disputes and their causes (escalated from 5 business days)", sort=("FactDisputes", "age_bd", False, "Descending"), font=8, wrap=True,
-             widths={"cpty": 62, "cause": 118, "amount": 58, "age_bd": 42, "derivation": 300})
-    p4.table(648, 354, 616, 150, [("FactCollateralChain", "cpty", "Counterparty"), ("FactCollateralChain", "amount_chf", "CHF"),
+             widths={"cpty": 86, "cause": 112, "amount": 56, "age_bd": 52, "derivation": 278})
+    p4.table(648, 378, 616, 150, [("FactCollateralChain", "cpty", "Counterparty"), ("FactCollateralChain", "amount_chf", "CHF"),
                                   ("FactCollateralChain", "route", "Route"), ("FactCollateralChain", "booked", "Booked"),
                                   ("FactCollateralChain", "four_eyes", "Four-eyes"), ("FactCollateralChain", "ssi_check", "SSI"),
                                   ("FactCollateralChain", "statement_match", "Statement")],
              "Collateral movements: booking to statement", sort=("FactCollateralChain", "cpty", False, "Ascending"), font=8)
-    p4.table(648, 510, 616, 242, [("FactCollateralBalances", "cpty", "Counterparty"), ("FactCollateralBalances", "ccy", "Ccy"),
+    p4.table(648, 534, 616, 238, [("FactCollateralBalances", "cpty", "Counterparty"), ("FactCollateralBalances", "ccy", "Ccy"),
                                   ("FactCollateralBalances", "cash_chf", "Cash"), ("FactCollateralBalances", "bonds_chf", "Bonds"),
                                   ("FactCollateralBalances", "total_chf", "Total"), ("FactCollateralBalances", "interest_chf", "Nov interest"),
                                   ("FactCollateralBalances", "statement", "Interest statement")],
@@ -294,7 +300,8 @@ def pages() -> list[Page]:
     p5.table(448, Y0, 816, 528, [("FactRiskRec", "leg", "Leg"), ("FactRiskRec", "trade_id", "Trade"), ("FactRiskRec", "cpty", "Dealer"),
                                  ("FactRiskRec", "break_type", "Break"), ("FactRiskRec", "detail", "Detail"), ("FactRiskRec", "value_chf", "CHF"),
                                  ("FactRiskRec", "age_bd", "Age (bd)")],
-             "Open breaks by leg, value and age", sort=("FactRiskRec", "leg", False, "Ascending"), font=8)
+             "Open breaks by leg, value and age", sort=("FactRiskRec", "leg", False, "Ascending"), font=8, wrap=True,
+             widths={"leg": 136, "trade_id": 58, "cpty": 58, "break_type": 128, "detail": 236, "value_chf": 60, "age_bd": 56})
 
     p8 = Page("p8departmenthead001", "8 Department Head pack")
     p8.header("Department Head pack", "FactControlStatus", "Title Head")

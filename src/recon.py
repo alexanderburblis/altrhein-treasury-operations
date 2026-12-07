@@ -42,6 +42,8 @@ def finfrag_frequency(outstanding: int) -> str:
 
 
 def compression_required(outstanding_uncleared: int) -> bool:
-    """Art. 108 let. d FinfraG: 500 or more non-centrally cleared OTC trades with a counterparty,
-    compression to be considered at least twice a year."""
+    """Altrhein policy for Art. 108 let. d FinfraG / Art. 98 FinfraV: compression is assessed half-yearly for
+    counterparties with 500 or more non-centrally cleared OTC trades (the EMIR test, used here as the bank's
+    trigger). FinfraV Art. 98 itself sets no trade count: where compression is not done, the reason is
+    documented at least every six months."""
     return outstanding_uncleared >= 500

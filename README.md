@@ -53,7 +53,7 @@ All steps and the other examples (IRS coupon with SARON compounded in arrears, M
 | Timely confirmation | FinfraG Art. 108 a; FinfraV Art. 95 | 2 business days; 3 if concluded after 16:00; one more for complex trades or small counterparties | Matching runs, aged against the deadline |
 | Portfolio reconciliation | FinfraG Art. 108 b; FinfraV Art. 96 | Daily from 500 outstanding trades, weekly from 51, quarterly up to 50 | Frequency per dealer from the outstanding count; Altrhein policy: daily for all CSA dealers |
 | Dispute resolution | FinfraG Art. 108 c; FinfraV Art. 97 | Record duration, counterparty and amount; special process after 5 business days | Dispute log; automatic escalation on day 5 |
-| Portfolio compression | FinfraG Art. 108 d | From 500 non-cleared trades, at least twice a year | Half-yearly check; Dealer A is at 512 |
+| Portfolio compression | FinfraG Art. 108 d, FinfraV Art. 98 | Compress where it meaningfully reduces risk, otherwise document why every six months | Half-yearly assessment from 500 trades (bank policy); Dealer A is at 512 |
 | Valuation | FinfraG Art. 109 | Daily | MTM feed checked against each dealer |
 | Variation margin | FinfraG Art. 110; FinfraV Art. 101a, 100a, 104 | Recalculated every business day, paid on the calculation day; may be waived below CHF 500,000; admissible collateral revalued daily | Calls before cut-off, settlement checked same day |
 | Initial margin | FinfraV Art. 100 | Above CHF 8bn average gross notional | Annual test; not applicable to Altrhein |
