@@ -1,0 +1,71 @@
+value_date,product,ccy,amount_chf_m
+2026-12-01,CCS exchange,USD,-17.3
+2026-12-01,CCS exchange,GBP,32.7
+2026-12-01,FX swap far leg,GBP,87.5
+2026-12-01,IRS coupon,CHF,-5.0
+2026-12-01,IRS coupon,EUR,-2.2
+2026-12-01,IRS coupon,GBP,13.8
+2026-12-01,Repo maturity,USD,39.5
+2026-12-02,CCS exchange,CHF,68.7
+2026-12-02,CCS exchange,GBP,-21.1
+2026-12-02,FX swap far leg,USD,154.2
+2026-12-02,IRS coupon,EUR,7.2
+2026-12-02,IRS coupon,GBP,1.7
+2026-12-02,Repo maturity,GBP,-157.4
+2026-12-03,FX swap far leg,USD,56.7
+2026-12-03,FX swap far leg,EUR,-41.2
+2026-12-03,FX swap far leg,GBP,28.7
+2026-12-03,IRS coupon,CHF,3.3
+2026-12-03,IRS coupon,EUR,-9.3
+2026-12-03,IRS coupon,GBP,-3.9
+2026-12-03,Repo maturity,CHF,-73.0
+2026-12-03,Repo maturity,EUR,-127.1
+2026-12-04,CCS exchange,USD,8.1
+2026-12-04,CCS exchange,EUR,-32.0
+2026-12-04,CCS exchange,GBP,-127.3
+2026-12-04,FX swap far leg,EUR,-72.7
+2026-12-04,FX swap far leg,GBP,-59.6
+2026-12-04,IRS coupon,GBP,1.2
+2026-12-04,Repo maturity,CHF,-145.8
+2026-12-04,Repo maturity,EUR,-131.4
+2026-12-04,Repo maturity,GBP,-117.2
+2026-12-07,FX swap far leg,USD,24.9
+2026-12-07,FX swap far leg,GBP,60.7
+2026-12-07,IRS coupon,GBP,4.3
+2026-12-07,Repo maturity,GBP,-4.8
+2026-12-08,CCS exchange,EUR,-12.0
+2026-12-08,FX swap far leg,CHF,37.5
+2026-12-08,FX swap far leg,EUR,-64.7
+2026-12-08,IRS coupon,GBP,-2.0
+2026-12-08,Repo maturity,EUR,-227.8
+2026-12-09,CCS exchange,EUR,80.2
+2026-12-09,FX swap far leg,EUR,-140.2
+2026-12-09,IRS coupon,USD,7.1
+2026-12-09,Repo maturity,CHF,-229.2
+2026-12-09,Repo maturity,USD,19.1
+2026-12-09,Repo maturity,EUR,116.4
+2026-12-09,Repo maturity,GBP,75.2
+2026-12-10,CCS exchange,CHF,-48.4
+2026-12-10,CCS exchange,USD,-11.7
+2026-12-10,CCS exchange,GBP,-153.6
+2026-12-10,FX swap far leg,CHF,-14.0
+2026-12-10,FX swap far leg,USD,-179.8
+2026-12-10,FX swap far leg,EUR,57.1
+2026-12-10,FX swap far leg,GBP,123.9
+2026-12-10,IRS coupon,CHF,-3.8
+2026-12-10,IRS coupon,EUR,12.7
+2026-12-10,IRS coupon,GBP,-2.3
+2026-12-10,Repo maturity,CHF,-37.7
+2026-12-10,Repo maturity,USD,-57.6
+2026-12-10,Repo maturity,GBP,232.0
+2026-12-11,CCS exchange,USD,-26.5
+2026-12-11,CCS exchange,EUR,51.9
+2026-12-11,FX swap far leg,USD,27.0
+2026-12-11,IRS coupon,GBP,-0.3
+2026-12-11,Repo maturity,EUR,-63.4
+2026-12-11,Repo maturity,GBP,83.8
+2026-12-14,CCS exchange,CHF,55.3
+2026-12-14,CCS exchange,GBP,71.0
+2026-12-14,FX swap far leg,GBP,45.6
+2026-12-14,IRS coupon,CHF,-2.1
+2026-12-14,Repo maturity,USD,19.6

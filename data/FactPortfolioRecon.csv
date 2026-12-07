@@ -1,0 +1,881 @@
+recon_date,cpty,trades_compared,break_type,breaks
+2026-07-03,Dealer A,3,Notional,0
+2026-07-03,Dealer A,3,Rate / reset,0
+2026-07-03,Dealer A,3,Maturity,0
+2026-07-03,Dealer A,3,Missing trade,0
+2026-07-03,Dealer A,3,MTM outside tolerance,0
+2026-07-03,Dealer B,4,Notional,0
+2026-07-03,Dealer B,4,Rate / reset,0
+2026-07-03,Dealer B,4,Maturity,0
+2026-07-03,Dealer B,4,Missing trade,0
+2026-07-03,Dealer B,4,MTM outside tolerance,0
+2026-07-03,Dealer C,1,Notional,0
+2026-07-03,Dealer C,1,Rate / reset,0
+2026-07-03,Dealer C,1,Maturity,0
+2026-07-03,Dealer C,1,Missing trade,0
+2026-07-03,Dealer C,1,MTM outside tolerance,0
+2026-07-03,Dealer D,2,Notional,0
+2026-07-03,Dealer D,2,Rate / reset,0
+2026-07-03,Dealer D,2,Maturity,0
+2026-07-03,Dealer D,2,Missing trade,0
+2026-07-03,Dealer D,2,MTM outside tolerance,0
+2026-07-03,Dealer E,3,Notional,0
+2026-07-03,Dealer E,3,Rate / reset,0
+2026-07-03,Dealer E,3,Maturity,0
+2026-07-03,Dealer E,3,Missing trade,0
+2026-07-03,Dealer E,3,MTM outside tolerance,0
+2026-07-03,Dealer F,2,Notional,0
+2026-07-03,Dealer F,2,Rate / reset,1
+2026-07-03,Dealer F,2,Maturity,0
+2026-07-03,Dealer F,2,Missing trade,1
+2026-07-03,Dealer F,2,MTM outside tolerance,0
+2026-07-03,Dealer G,3,Notional,0
+2026-07-03,Dealer G,3,Rate / reset,0
+2026-07-03,Dealer G,3,Maturity,0
+2026-07-03,Dealer G,3,Missing trade,0
+2026-07-03,Dealer G,3,MTM outside tolerance,0
+2026-07-03,Dealer H,1,Notional,0
+2026-07-03,Dealer H,1,Rate / reset,0
+2026-07-03,Dealer H,1,Maturity,0
+2026-07-03,Dealer H,1,Missing trade,0
+2026-07-03,Dealer H,1,MTM outside tolerance,1
+2026-07-10,Dealer A,3,Notional,0
+2026-07-10,Dealer A,3,Rate / reset,0
+2026-07-10,Dealer A,3,Maturity,0
+2026-07-10,Dealer A,3,Missing trade,0
+2026-07-10,Dealer A,3,MTM outside tolerance,0
+2026-07-10,Dealer B,4,Notional,0
+2026-07-10,Dealer B,4,Rate / reset,0
+2026-07-10,Dealer B,4,Maturity,0
+2026-07-10,Dealer B,4,Missing trade,0
+2026-07-10,Dealer B,4,MTM outside tolerance,0
+2026-07-10,Dealer C,6,Notional,0
+2026-07-10,Dealer C,6,Rate / reset,0
+2026-07-10,Dealer C,6,Maturity,0
+2026-07-10,Dealer C,6,Missing trade,0
+2026-07-10,Dealer C,6,MTM outside tolerance,0
+2026-07-10,Dealer D,5,Notional,0
+2026-07-10,Dealer D,5,Rate / reset,0
+2026-07-10,Dealer D,5,Maturity,0
+2026-07-10,Dealer D,5,Missing trade,0
+2026-07-10,Dealer D,5,MTM outside tolerance,0
+2026-07-10,Dealer E,7,Notional,0
+2026-07-10,Dealer E,7,Rate / reset,0
+2026-07-10,Dealer E,7,Maturity,1
+2026-07-10,Dealer E,7,Missing trade,0
+2026-07-10,Dealer E,7,MTM outside tolerance,0
+2026-07-10,Dealer F,7,Notional,1
+2026-07-10,Dealer F,7,Rate / reset,0
+2026-07-10,Dealer F,7,Maturity,0
+2026-07-10,Dealer F,7,Missing trade,0
+2026-07-10,Dealer F,7,MTM outside tolerance,0
+2026-07-10,Dealer G,5,Notional,1
+2026-07-10,Dealer G,5,Rate / reset,0
+2026-07-10,Dealer G,5,Maturity,0
+2026-07-10,Dealer G,5,Missing trade,0
+2026-07-10,Dealer G,5,MTM outside tolerance,0
+2026-07-10,Dealer H,3,Notional,0
+2026-07-10,Dealer H,3,Rate / reset,0
+2026-07-10,Dealer H,3,Maturity,0
+2026-07-10,Dealer H,3,Missing trade,0
+2026-07-10,Dealer H,3,MTM outside tolerance,0
+2026-07-17,Dealer A,9,Notional,0
+2026-07-17,Dealer A,9,Rate / reset,0
+2026-07-17,Dealer A,9,Maturity,0
+2026-07-17,Dealer A,9,Missing trade,0
+2026-07-17,Dealer A,9,MTM outside tolerance,0
+2026-07-17,Dealer B,8,Notional,0
+2026-07-17,Dealer B,8,Rate / reset,0
+2026-07-17,Dealer B,8,Maturity,0
+2026-07-17,Dealer B,8,Missing trade,0
+2026-07-17,Dealer B,8,MTM outside tolerance,0
+2026-07-17,Dealer C,11,Notional,0
+2026-07-17,Dealer C,11,Rate / reset,0
+2026-07-17,Dealer C,11,Maturity,0
+2026-07-17,Dealer C,11,Missing trade,0
+2026-07-17,Dealer C,11,MTM outside tolerance,0
+2026-07-17,Dealer D,10,Notional,0
+2026-07-17,Dealer D,10,Rate / reset,0
+2026-07-17,Dealer D,10,Maturity,1
+2026-07-17,Dealer D,10,Missing trade,0
+2026-07-17,Dealer D,10,MTM outside tolerance,1
+2026-07-17,Dealer E,10,Notional,0
+2026-07-17,Dealer E,10,Rate / reset,0
+2026-07-17,Dealer E,10,Maturity,0
+2026-07-17,Dealer E,10,Missing trade,0
+2026-07-17,Dealer E,10,MTM outside tolerance,0
+2026-07-17,Dealer F,8,Notional,0
+2026-07-17,Dealer F,8,Rate / reset,0
+2026-07-17,Dealer F,8,Maturity,0
+2026-07-17,Dealer F,8,Missing trade,0
+2026-07-17,Dealer F,8,MTM outside tolerance,1
+2026-07-17,Dealer G,6,Notional,0
+2026-07-17,Dealer G,6,Rate / reset,0
+2026-07-17,Dealer G,6,Maturity,0
+2026-07-17,Dealer G,6,Missing trade,0
+2026-07-17,Dealer G,6,MTM outside tolerance,0
+2026-07-17,Dealer H,6,Notional,0
+2026-07-17,Dealer H,6,Rate / reset,0
+2026-07-17,Dealer H,6,Maturity,0
+2026-07-17,Dealer H,6,Missing trade,0
+2026-07-17,Dealer H,6,MTM outside tolerance,0
+2026-07-24,Dealer A,13,Notional,1
+2026-07-24,Dealer A,13,Rate / reset,0
+2026-07-24,Dealer A,13,Maturity,1
+2026-07-24,Dealer A,13,Missing trade,0
+2026-07-24,Dealer A,13,MTM outside tolerance,0
+2026-07-24,Dealer B,11,Notional,0
+2026-07-24,Dealer B,11,Rate / reset,0
+2026-07-24,Dealer B,11,Maturity,0
+2026-07-24,Dealer B,11,Missing trade,0
+2026-07-24,Dealer B,11,MTM outside tolerance,0
+2026-07-24,Dealer C,15,Notional,0
+2026-07-24,Dealer C,15,Rate / reset,1
+2026-07-24,Dealer C,15,Maturity,0
+2026-07-24,Dealer C,15,Missing trade,0
+2026-07-24,Dealer C,15,MTM outside tolerance,1
+2026-07-24,Dealer D,13,Notional,0
+2026-07-24,Dealer D,13,Rate / reset,0
+2026-07-24,Dealer D,13,Maturity,0
+2026-07-24,Dealer D,13,Missing trade,0
+2026-07-24,Dealer D,13,MTM outside tolerance,0
+2026-07-24,Dealer E,10,Notional,0
+2026-07-24,Dealer E,10,Rate / reset,1
+2026-07-24,Dealer E,10,Maturity,0
+2026-07-24,Dealer E,10,Missing trade,0
+2026-07-24,Dealer E,10,MTM outside tolerance,0
+2026-07-24,Dealer F,16,Notional,0
+2026-07-24,Dealer F,16,Rate / reset,0
+2026-07-24,Dealer F,16,Maturity,0
+2026-07-24,Dealer F,16,Missing trade,1
+2026-07-24,Dealer F,16,MTM outside tolerance,1
+2026-07-24,Dealer G,13,Notional,0
+2026-07-24,Dealer G,13,Rate / reset,0
+2026-07-24,Dealer G,13,Maturity,0
+2026-07-24,Dealer G,13,Missing trade,0
+2026-07-24,Dealer G,13,MTM outside tolerance,1
+2026-07-24,Dealer H,8,Notional,1
+2026-07-24,Dealer H,8,Rate / reset,1
+2026-07-24,Dealer H,8,Maturity,0
+2026-07-24,Dealer H,8,Missing trade,0
+2026-07-24,Dealer H,8,MTM outside tolerance,0
+2026-07-31,Dealer A,16,Notional,0
+2026-07-31,Dealer A,16,Rate / reset,1
+2026-07-31,Dealer A,16,Maturity,0
+2026-07-31,Dealer A,16,Missing trade,0
+2026-07-31,Dealer A,16,MTM outside tolerance,1
+2026-07-31,Dealer B,17,Notional,0
+2026-07-31,Dealer B,17,Rate / reset,0
+2026-07-31,Dealer B,17,Maturity,1
+2026-07-31,Dealer B,17,Missing trade,0
+2026-07-31,Dealer B,17,MTM outside tolerance,0
+2026-07-31,Dealer C,17,Notional,0
+2026-07-31,Dealer C,17,Rate / reset,1
+2026-07-31,Dealer C,17,Maturity,0
+2026-07-31,Dealer C,17,Missing trade,0
+2026-07-31,Dealer C,17,MTM outside tolerance,0
+2026-07-31,Dealer D,16,Notional,0
+2026-07-31,Dealer D,16,Rate / reset,0
+2026-07-31,Dealer D,16,Maturity,0
+2026-07-31,Dealer D,16,Missing trade,0
+2026-07-31,Dealer D,16,MTM outside tolerance,1
+2026-07-31,Dealer E,14,Notional,1
+2026-07-31,Dealer E,14,Rate / reset,1
+2026-07-31,Dealer E,14,Maturity,0
+2026-07-31,Dealer E,14,Missing trade,0
+2026-07-31,Dealer E,14,MTM outside tolerance,0
+2026-07-31,Dealer F,21,Notional,0
+2026-07-31,Dealer F,21,Rate / reset,1
+2026-07-31,Dealer F,21,Maturity,0
+2026-07-31,Dealer F,21,Missing trade,0
+2026-07-31,Dealer F,21,MTM outside tolerance,0
+2026-07-31,Dealer G,17,Notional,0
+2026-07-31,Dealer G,17,Rate / reset,0
+2026-07-31,Dealer G,17,Maturity,0
+2026-07-31,Dealer G,17,Missing trade,0
+2026-07-31,Dealer G,17,MTM outside tolerance,0
+2026-07-31,Dealer H,10,Notional,0
+2026-07-31,Dealer H,10,Rate / reset,0
+2026-07-31,Dealer H,10,Maturity,0
+2026-07-31,Dealer H,10,Missing trade,0
+2026-07-31,Dealer H,10,MTM outside tolerance,1
+2026-08-07,Dealer A,20,Notional,0
+2026-08-07,Dealer A,20,Rate / reset,1
+2026-08-07,Dealer A,20,Maturity,0
+2026-08-07,Dealer A,20,Missing trade,0
+2026-08-07,Dealer A,20,MTM outside tolerance,0
+2026-08-07,Dealer B,20,Notional,0
+2026-08-07,Dealer B,20,Rate / reset,1
+2026-08-07,Dealer B,20,Maturity,0
+2026-08-07,Dealer B,20,Missing trade,0
+2026-08-07,Dealer B,20,MTM outside tolerance,0
+2026-08-07,Dealer C,21,Notional,0
+2026-08-07,Dealer C,21,Rate / reset,0
+2026-08-07,Dealer C,21,Maturity,0
+2026-08-07,Dealer C,21,Missing trade,0
+2026-08-07,Dealer C,21,MTM outside tolerance,1
+2026-08-07,Dealer D,21,Notional,0
+2026-08-07,Dealer D,21,Rate / reset,0
+2026-08-07,Dealer D,21,Maturity,0
+2026-08-07,Dealer D,21,Missing trade,0
+2026-08-07,Dealer D,21,MTM outside tolerance,1
+2026-08-07,Dealer E,15,Notional,0
+2026-08-07,Dealer E,15,Rate / reset,0
+2026-08-07,Dealer E,15,Maturity,0
+2026-08-07,Dealer E,15,Missing trade,0
+2026-08-07,Dealer E,15,MTM outside tolerance,0
+2026-08-07,Dealer F,22,Notional,0
+2026-08-07,Dealer F,22,Rate / reset,0
+2026-08-07,Dealer F,22,Maturity,0
+2026-08-07,Dealer F,22,Missing trade,0
+2026-08-07,Dealer F,22,MTM outside tolerance,0
+2026-08-07,Dealer G,21,Notional,1
+2026-08-07,Dealer G,21,Rate / reset,0
+2026-08-07,Dealer G,21,Maturity,0
+2026-08-07,Dealer G,21,Missing trade,2
+2026-08-07,Dealer G,21,MTM outside tolerance,1
+2026-08-07,Dealer H,11,Notional,0
+2026-08-07,Dealer H,11,Rate / reset,0
+2026-08-07,Dealer H,11,Maturity,0
+2026-08-07,Dealer H,11,Missing trade,0
+2026-08-07,Dealer H,11,MTM outside tolerance,0
+2026-08-14,Dealer A,28,Notional,0
+2026-08-14,Dealer A,28,Rate / reset,0
+2026-08-14,Dealer A,28,Maturity,0
+2026-08-14,Dealer A,28,Missing trade,0
+2026-08-14,Dealer A,28,MTM outside tolerance,0
+2026-08-14,Dealer B,24,Notional,1
+2026-08-14,Dealer B,24,Rate / reset,0
+2026-08-14,Dealer B,24,Maturity,0
+2026-08-14,Dealer B,24,Missing trade,0
+2026-08-14,Dealer B,24,MTM outside tolerance,0
+2026-08-14,Dealer C,24,Notional,0
+2026-08-14,Dealer C,24,Rate / reset,0
+2026-08-14,Dealer C,24,Maturity,0
+2026-08-14,Dealer C,24,Missing trade,0
+2026-08-14,Dealer C,24,MTM outside tolerance,0
+2026-08-14,Dealer D,26,Notional,1
+2026-08-14,Dealer D,26,Rate / reset,1
+2026-08-14,Dealer D,26,Maturity,0
+2026-08-14,Dealer D,26,Missing trade,0
+2026-08-14,Dealer D,26,MTM outside tolerance,0
+2026-08-14,Dealer E,17,Notional,1
+2026-08-14,Dealer E,17,Rate / reset,0
+2026-08-14,Dealer E,17,Maturity,0
+2026-08-14,Dealer E,17,Missing trade,0
+2026-08-14,Dealer E,17,MTM outside tolerance,0
+2026-08-14,Dealer F,27,Notional,0
+2026-08-14,Dealer F,27,Rate / reset,0
+2026-08-14,Dealer F,27,Maturity,0
+2026-08-14,Dealer F,27,Missing trade,0
+2026-08-14,Dealer F,27,MTM outside tolerance,0
+2026-08-14,Dealer G,23,Notional,0
+2026-08-14,Dealer G,23,Rate / reset,0
+2026-08-14,Dealer G,23,Maturity,0
+2026-08-14,Dealer G,23,Missing trade,0
+2026-08-14,Dealer G,23,MTM outside tolerance,0
+2026-08-14,Dealer H,13,Notional,0
+2026-08-14,Dealer H,13,Rate / reset,0
+2026-08-14,Dealer H,13,Maturity,0
+2026-08-14,Dealer H,13,Missing trade,0
+2026-08-14,Dealer H,13,MTM outside tolerance,0
+2026-08-21,Dealer A,30,Notional,0
+2026-08-21,Dealer A,30,Rate / reset,0
+2026-08-21,Dealer A,30,Maturity,0
+2026-08-21,Dealer A,30,Missing trade,0
+2026-08-21,Dealer A,30,MTM outside tolerance,1
+2026-08-21,Dealer B,27,Notional,0
+2026-08-21,Dealer B,27,Rate / reset,0
+2026-08-21,Dealer B,27,Maturity,1
+2026-08-21,Dealer B,27,Missing trade,0
+2026-08-21,Dealer B,27,MTM outside tolerance,0
+2026-08-21,Dealer C,26,Notional,0
+2026-08-21,Dealer C,26,Rate / reset,1
+2026-08-21,Dealer C,26,Maturity,0
+2026-08-21,Dealer C,26,Missing trade,0
+2026-08-21,Dealer C,26,MTM outside tolerance,0
+2026-08-21,Dealer D,28,Notional,0
+2026-08-21,Dealer D,28,Rate / reset,0
+2026-08-21,Dealer D,28,Maturity,0
+2026-08-21,Dealer D,28,Missing trade,0
+2026-08-21,Dealer D,28,MTM outside tolerance,0
+2026-08-21,Dealer E,22,Notional,0
+2026-08-21,Dealer E,22,Rate / reset,0
+2026-08-21,Dealer E,22,Maturity,0
+2026-08-21,Dealer E,22,Missing trade,0
+2026-08-21,Dealer E,22,MTM outside tolerance,0
+2026-08-21,Dealer F,28,Notional,0
+2026-08-21,Dealer F,28,Rate / reset,1
+2026-08-21,Dealer F,28,Maturity,0
+2026-08-21,Dealer F,28,Missing trade,0
+2026-08-21,Dealer F,28,MTM outside tolerance,0
+2026-08-21,Dealer G,24,Notional,0
+2026-08-21,Dealer G,24,Rate / reset,0
+2026-08-21,Dealer G,24,Maturity,0
+2026-08-21,Dealer G,24,Missing trade,0
+2026-08-21,Dealer G,24,MTM outside tolerance,0
+2026-08-21,Dealer H,22,Notional,1
+2026-08-21,Dealer H,22,Rate / reset,0
+2026-08-21,Dealer H,22,Maturity,0
+2026-08-21,Dealer H,22,Missing trade,0
+2026-08-21,Dealer H,22,MTM outside tolerance,0
+2026-08-28,Dealer A,33,Notional,0
+2026-08-28,Dealer A,33,Rate / reset,0
+2026-08-28,Dealer A,33,Maturity,0
+2026-08-28,Dealer A,33,Missing trade,0
+2026-08-28,Dealer A,33,MTM outside tolerance,0
+2026-08-28,Dealer B,28,Notional,0
+2026-08-28,Dealer B,28,Rate / reset,0
+2026-08-28,Dealer B,28,Maturity,0
+2026-08-28,Dealer B,28,Missing trade,0
+2026-08-28,Dealer B,28,MTM outside tolerance,0
+2026-08-28,Dealer C,27,Notional,1
+2026-08-28,Dealer C,27,Rate / reset,0
+2026-08-28,Dealer C,27,Maturity,0
+2026-08-28,Dealer C,27,Missing trade,1
+2026-08-28,Dealer C,27,MTM outside tolerance,0
+2026-08-28,Dealer D,31,Notional,1
+2026-08-28,Dealer D,31,Rate / reset,0
+2026-08-28,Dealer D,31,Maturity,0
+2026-08-28,Dealer D,31,Missing trade,0
+2026-08-28,Dealer D,31,MTM outside tolerance,1
+2026-08-28,Dealer E,26,Notional,0
+2026-08-28,Dealer E,26,Rate / reset,0
+2026-08-28,Dealer E,26,Maturity,0
+2026-08-28,Dealer E,26,Missing trade,0
+2026-08-28,Dealer E,26,MTM outside tolerance,0
+2026-08-28,Dealer F,30,Notional,0
+2026-08-28,Dealer F,30,Rate / reset,0
+2026-08-28,Dealer F,30,Maturity,0
+2026-08-28,Dealer F,30,Missing trade,2
+2026-08-28,Dealer F,30,MTM outside tolerance,0
+2026-08-28,Dealer G,28,Notional,0
+2026-08-28,Dealer G,28,Rate / reset,1
+2026-08-28,Dealer G,28,Maturity,0
+2026-08-28,Dealer G,28,Missing trade,0
+2026-08-28,Dealer G,28,MTM outside tolerance,1
+2026-08-28,Dealer H,27,Notional,1
+2026-08-28,Dealer H,27,Rate / reset,0
+2026-08-28,Dealer H,27,Maturity,0
+2026-08-28,Dealer H,27,Missing trade,0
+2026-08-28,Dealer H,27,MTM outside tolerance,0
+2026-09-04,Dealer A,35,Notional,1
+2026-09-04,Dealer A,35,Rate / reset,0
+2026-09-04,Dealer A,35,Maturity,0
+2026-09-04,Dealer A,35,Missing trade,0
+2026-09-04,Dealer A,35,MTM outside tolerance,0
+2026-09-04,Dealer B,34,Notional,0
+2026-09-04,Dealer B,34,Rate / reset,0
+2026-09-04,Dealer B,34,Maturity,0
+2026-09-04,Dealer B,34,Missing trade,0
+2026-09-04,Dealer B,34,MTM outside tolerance,0
+2026-09-04,Dealer C,34,Notional,0
+2026-09-04,Dealer C,34,Rate / reset,0
+2026-09-04,Dealer C,34,Maturity,0
+2026-09-04,Dealer C,34,Missing trade,0
+2026-09-04,Dealer C,34,MTM outside tolerance,0
+2026-09-04,Dealer D,35,Notional,0
+2026-09-04,Dealer D,35,Rate / reset,0
+2026-09-04,Dealer D,35,Maturity,0
+2026-09-04,Dealer D,35,Missing trade,0
+2026-09-04,Dealer D,35,MTM outside tolerance,2
+2026-09-04,Dealer E,25,Notional,0
+2026-09-04,Dealer E,25,Rate / reset,0
+2026-09-04,Dealer E,25,Maturity,0
+2026-09-04,Dealer E,25,Missing trade,0
+2026-09-04,Dealer E,25,MTM outside tolerance,1
+2026-09-04,Dealer F,31,Notional,0
+2026-09-04,Dealer F,31,Rate / reset,0
+2026-09-04,Dealer F,31,Maturity,0
+2026-09-04,Dealer F,31,Missing trade,0
+2026-09-04,Dealer F,31,MTM outside tolerance,1
+2026-09-04,Dealer G,29,Notional,0
+2026-09-04,Dealer G,29,Rate / reset,0
+2026-09-04,Dealer G,29,Maturity,0
+2026-09-04,Dealer G,29,Missing trade,0
+2026-09-04,Dealer G,29,MTM outside tolerance,0
+2026-09-04,Dealer H,30,Notional,0
+2026-09-04,Dealer H,30,Rate / reset,0
+2026-09-04,Dealer H,30,Maturity,0
+2026-09-04,Dealer H,30,Missing trade,1
+2026-09-04,Dealer H,30,MTM outside tolerance,0
+2026-09-11,Dealer A,38,Notional,0
+2026-09-11,Dealer A,38,Rate / reset,0
+2026-09-11,Dealer A,38,Maturity,0
+2026-09-11,Dealer A,38,Missing trade,0
+2026-09-11,Dealer A,38,MTM outside tolerance,1
+2026-09-11,Dealer B,37,Notional,0
+2026-09-11,Dealer B,37,Rate / reset,0
+2026-09-11,Dealer B,37,Maturity,0
+2026-09-11,Dealer B,37,Missing trade,0
+2026-09-11,Dealer B,37,MTM outside tolerance,0
+2026-09-11,Dealer C,35,Notional,0
+2026-09-11,Dealer C,35,Rate / reset,0
+2026-09-11,Dealer C,35,Maturity,0
+2026-09-11,Dealer C,35,Missing trade,0
+2026-09-11,Dealer C,35,MTM outside tolerance,0
+2026-09-11,Dealer D,36,Notional,0
+2026-09-11,Dealer D,36,Rate / reset,0
+2026-09-11,Dealer D,36,Maturity,0
+2026-09-11,Dealer D,36,Missing trade,0
+2026-09-11,Dealer D,36,MTM outside tolerance,0
+2026-09-11,Dealer E,28,Notional,1
+2026-09-11,Dealer E,28,Rate / reset,0
+2026-09-11,Dealer E,28,Maturity,0
+2026-09-11,Dealer E,28,Missing trade,0
+2026-09-11,Dealer E,28,MTM outside tolerance,0
+2026-09-11,Dealer F,38,Notional,0
+2026-09-11,Dealer F,38,Rate / reset,1
+2026-09-11,Dealer F,38,Maturity,0
+2026-09-11,Dealer F,38,Missing trade,0
+2026-09-11,Dealer F,38,MTM outside tolerance,0
+2026-09-11,Dealer G,32,Notional,0
+2026-09-11,Dealer G,32,Rate / reset,0
+2026-09-11,Dealer G,32,Maturity,0
+2026-09-11,Dealer G,32,Missing trade,1
+2026-09-11,Dealer G,32,MTM outside tolerance,0
+2026-09-11,Dealer H,31,Notional,0
+2026-09-11,Dealer H,31,Rate / reset,0
+2026-09-11,Dealer H,31,Maturity,0
+2026-09-11,Dealer H,31,Missing trade,1
+2026-09-11,Dealer H,31,MTM outside tolerance,0
+2026-09-18,Dealer A,36,Notional,0
+2026-09-18,Dealer A,36,Rate / reset,0
+2026-09-18,Dealer A,36,Maturity,0
+2026-09-18,Dealer A,36,Missing trade,0
+2026-09-18,Dealer A,36,MTM outside tolerance,0
+2026-09-18,Dealer B,39,Notional,1
+2026-09-18,Dealer B,39,Rate / reset,0
+2026-09-18,Dealer B,39,Maturity,0
+2026-09-18,Dealer B,39,Missing trade,0
+2026-09-18,Dealer B,39,MTM outside tolerance,0
+2026-09-18,Dealer C,33,Notional,0
+2026-09-18,Dealer C,33,Rate / reset,5
+2026-09-18,Dealer C,33,Maturity,0
+2026-09-18,Dealer C,33,Missing trade,0
+2026-09-18,Dealer C,33,MTM outside tolerance,0
+2026-09-18,Dealer D,41,Notional,0
+2026-09-18,Dealer D,41,Rate / reset,0
+2026-09-18,Dealer D,41,Maturity,0
+2026-09-18,Dealer D,41,Missing trade,0
+2026-09-18,Dealer D,41,MTM outside tolerance,0
+2026-09-18,Dealer E,33,Notional,0
+2026-09-18,Dealer E,33,Rate / reset,1
+2026-09-18,Dealer E,33,Maturity,0
+2026-09-18,Dealer E,33,Missing trade,0
+2026-09-18,Dealer E,33,MTM outside tolerance,0
+2026-09-18,Dealer F,39,Notional,0
+2026-09-18,Dealer F,39,Rate / reset,0
+2026-09-18,Dealer F,39,Maturity,0
+2026-09-18,Dealer F,39,Missing trade,0
+2026-09-18,Dealer F,39,MTM outside tolerance,0
+2026-09-18,Dealer G,32,Notional,0
+2026-09-18,Dealer G,32,Rate / reset,0
+2026-09-18,Dealer G,32,Maturity,0
+2026-09-18,Dealer G,32,Missing trade,0
+2026-09-18,Dealer G,32,MTM outside tolerance,0
+2026-09-18,Dealer H,35,Notional,0
+2026-09-18,Dealer H,35,Rate / reset,0
+2026-09-18,Dealer H,35,Maturity,0
+2026-09-18,Dealer H,35,Missing trade,0
+2026-09-18,Dealer H,35,MTM outside tolerance,1
+2026-09-25,Dealer A,44,Notional,0
+2026-09-25,Dealer A,44,Rate / reset,1
+2026-09-25,Dealer A,44,Maturity,1
+2026-09-25,Dealer A,44,Missing trade,0
+2026-09-25,Dealer A,44,MTM outside tolerance,0
+2026-09-25,Dealer B,42,Notional,0
+2026-09-25,Dealer B,42,Rate / reset,1
+2026-09-25,Dealer B,42,Maturity,0
+2026-09-25,Dealer B,42,Missing trade,0
+2026-09-25,Dealer B,42,MTM outside tolerance,0
+2026-09-25,Dealer C,32,Notional,0
+2026-09-25,Dealer C,32,Rate / reset,5
+2026-09-25,Dealer C,32,Maturity,0
+2026-09-25,Dealer C,32,Missing trade,0
+2026-09-25,Dealer C,32,MTM outside tolerance,1
+2026-09-25,Dealer D,43,Notional,0
+2026-09-25,Dealer D,43,Rate / reset,0
+2026-09-25,Dealer D,43,Maturity,0
+2026-09-25,Dealer D,43,Missing trade,0
+2026-09-25,Dealer D,43,MTM outside tolerance,0
+2026-09-25,Dealer E,34,Notional,0
+2026-09-25,Dealer E,34,Rate / reset,0
+2026-09-25,Dealer E,34,Maturity,0
+2026-09-25,Dealer E,34,Missing trade,0
+2026-09-25,Dealer E,34,MTM outside tolerance,1
+2026-09-25,Dealer F,41,Notional,0
+2026-09-25,Dealer F,41,Rate / reset,1
+2026-09-25,Dealer F,41,Maturity,0
+2026-09-25,Dealer F,41,Missing trade,0
+2026-09-25,Dealer F,41,MTM outside tolerance,0
+2026-09-25,Dealer G,35,Notional,0
+2026-09-25,Dealer G,35,Rate / reset,0
+2026-09-25,Dealer G,35,Maturity,0
+2026-09-25,Dealer G,35,Missing trade,0
+2026-09-25,Dealer G,35,MTM outside tolerance,0
+2026-09-25,Dealer H,38,Notional,0
+2026-09-25,Dealer H,38,Rate / reset,0
+2026-09-25,Dealer H,38,Maturity,0
+2026-09-25,Dealer H,38,Missing trade,0
+2026-09-25,Dealer H,38,MTM outside tolerance,0
+2026-10-02,Dealer A,49,Notional,1
+2026-10-02,Dealer A,49,Rate / reset,0
+2026-10-02,Dealer A,49,Maturity,0
+2026-10-02,Dealer A,49,Missing trade,0
+2026-10-02,Dealer A,49,MTM outside tolerance,0
+2026-10-02,Dealer B,43,Notional,0
+2026-10-02,Dealer B,43,Rate / reset,1
+2026-10-02,Dealer B,43,Maturity,0
+2026-10-02,Dealer B,43,Missing trade,0
+2026-10-02,Dealer B,43,MTM outside tolerance,0
+2026-10-02,Dealer C,34,Notional,0
+2026-10-02,Dealer C,34,Rate / reset,5
+2026-10-02,Dealer C,34,Maturity,0
+2026-10-02,Dealer C,34,Missing trade,0
+2026-10-02,Dealer C,34,MTM outside tolerance,0
+2026-10-02,Dealer D,46,Notional,1
+2026-10-02,Dealer D,46,Rate / reset,0
+2026-10-02,Dealer D,46,Maturity,0
+2026-10-02,Dealer D,46,Missing trade,0
+2026-10-02,Dealer D,46,MTM outside tolerance,0
+2026-10-02,Dealer E,40,Notional,0
+2026-10-02,Dealer E,40,Rate / reset,0
+2026-10-02,Dealer E,40,Maturity,0
+2026-10-02,Dealer E,40,Missing trade,0
+2026-10-02,Dealer E,40,MTM outside tolerance,0
+2026-10-02,Dealer F,40,Notional,0
+2026-10-02,Dealer F,40,Rate / reset,0
+2026-10-02,Dealer F,40,Maturity,1
+2026-10-02,Dealer F,40,Missing trade,0
+2026-10-02,Dealer F,40,MTM outside tolerance,1
+2026-10-02,Dealer G,38,Notional,0
+2026-10-02,Dealer G,38,Rate / reset,1
+2026-10-02,Dealer G,38,Maturity,0
+2026-10-02,Dealer G,38,Missing trade,0
+2026-10-02,Dealer G,38,MTM outside tolerance,0
+2026-10-02,Dealer H,41,Notional,0
+2026-10-02,Dealer H,41,Rate / reset,0
+2026-10-02,Dealer H,41,Maturity,0
+2026-10-02,Dealer H,41,Missing trade,0
+2026-10-02,Dealer H,41,MTM outside tolerance,1
+2026-10-09,Dealer A,50,Notional,0
+2026-10-09,Dealer A,50,Rate / reset,1
+2026-10-09,Dealer A,50,Maturity,0
+2026-10-09,Dealer A,50,Missing trade,0
+2026-10-09,Dealer A,50,MTM outside tolerance,0
+2026-10-09,Dealer B,43,Notional,0
+2026-10-09,Dealer B,43,Rate / reset,0
+2026-10-09,Dealer B,43,Maturity,1
+2026-10-09,Dealer B,43,Missing trade,0
+2026-10-09,Dealer B,43,MTM outside tolerance,0
+2026-10-09,Dealer C,35,Notional,0
+2026-10-09,Dealer C,35,Rate / reset,5
+2026-10-09,Dealer C,35,Maturity,0
+2026-10-09,Dealer C,35,Missing trade,0
+2026-10-09,Dealer C,35,MTM outside tolerance,0
+2026-10-09,Dealer D,46,Notional,0
+2026-10-09,Dealer D,46,Rate / reset,1
+2026-10-09,Dealer D,46,Maturity,0
+2026-10-09,Dealer D,46,Missing trade,0
+2026-10-09,Dealer D,46,MTM outside tolerance,0
+2026-10-09,Dealer E,40,Notional,0
+2026-10-09,Dealer E,40,Rate / reset,1
+2026-10-09,Dealer E,40,Maturity,0
+2026-10-09,Dealer E,40,Missing trade,0
+2026-10-09,Dealer E,40,MTM outside tolerance,1
+2026-10-09,Dealer F,45,Notional,0
+2026-10-09,Dealer F,45,Rate / reset,0
+2026-10-09,Dealer F,45,Maturity,0
+2026-10-09,Dealer F,45,Missing trade,0
+2026-10-09,Dealer F,45,MTM outside tolerance,0
+2026-10-09,Dealer G,41,Notional,0
+2026-10-09,Dealer G,41,Rate / reset,0
+2026-10-09,Dealer G,41,Maturity,0
+2026-10-09,Dealer G,41,Missing trade,1
+2026-10-09,Dealer G,41,MTM outside tolerance,0
+2026-10-09,Dealer H,43,Notional,1
+2026-10-09,Dealer H,43,Rate / reset,0
+2026-10-09,Dealer H,43,Maturity,0
+2026-10-09,Dealer H,43,Missing trade,0
+2026-10-09,Dealer H,43,MTM outside tolerance,1
+2026-10-16,Dealer A,52,Notional,0
+2026-10-16,Dealer A,52,Rate / reset,0
+2026-10-16,Dealer A,52,Maturity,1
+2026-10-16,Dealer A,52,Missing trade,0
+2026-10-16,Dealer A,52,MTM outside tolerance,0
+2026-10-16,Dealer B,45,Notional,1
+2026-10-16,Dealer B,45,Rate / reset,0
+2026-10-16,Dealer B,45,Maturity,0
+2026-10-16,Dealer B,45,Missing trade,0
+2026-10-16,Dealer B,45,MTM outside tolerance,1
+2026-10-16,Dealer C,36,Notional,0
+2026-10-16,Dealer C,36,Rate / reset,4
+2026-10-16,Dealer C,36,Maturity,0
+2026-10-16,Dealer C,36,Missing trade,0
+2026-10-16,Dealer C,36,MTM outside tolerance,2
+2026-10-16,Dealer D,53,Notional,0
+2026-10-16,Dealer D,53,Rate / reset,0
+2026-10-16,Dealer D,53,Maturity,0
+2026-10-16,Dealer D,53,Missing trade,0
+2026-10-16,Dealer D,53,MTM outside tolerance,0
+2026-10-16,Dealer E,47,Notional,0
+2026-10-16,Dealer E,47,Rate / reset,0
+2026-10-16,Dealer E,47,Maturity,0
+2026-10-16,Dealer E,47,Missing trade,0
+2026-10-16,Dealer E,47,MTM outside tolerance,0
+2026-10-16,Dealer F,45,Notional,0
+2026-10-16,Dealer F,45,Rate / reset,0
+2026-10-16,Dealer F,45,Maturity,0
+2026-10-16,Dealer F,45,Missing trade,0
+2026-10-16,Dealer F,45,MTM outside tolerance,0
+2026-10-16,Dealer G,43,Notional,1
+2026-10-16,Dealer G,43,Rate / reset,0
+2026-10-16,Dealer G,43,Maturity,0
+2026-10-16,Dealer G,43,Missing trade,0
+2026-10-16,Dealer G,43,MTM outside tolerance,1
+2026-10-16,Dealer H,46,Notional,0
+2026-10-16,Dealer H,46,Rate / reset,0
+2026-10-16,Dealer H,46,Maturity,0
+2026-10-16,Dealer H,46,Missing trade,0
+2026-10-16,Dealer H,46,MTM outside tolerance,1
+2026-10-23,Dealer A,56,Notional,0
+2026-10-23,Dealer A,56,Rate / reset,0
+2026-10-23,Dealer A,56,Maturity,0
+2026-10-23,Dealer A,56,Missing trade,0
+2026-10-23,Dealer A,56,MTM outside tolerance,0
+2026-10-23,Dealer B,50,Notional,0
+2026-10-23,Dealer B,50,Rate / reset,0
+2026-10-23,Dealer B,50,Maturity,0
+2026-10-23,Dealer B,50,Missing trade,0
+2026-10-23,Dealer B,50,MTM outside tolerance,0
+2026-10-23,Dealer C,37,Notional,0
+2026-10-23,Dealer C,37,Rate / reset,5
+2026-10-23,Dealer C,37,Maturity,0
+2026-10-23,Dealer C,37,Missing trade,0
+2026-10-23,Dealer C,37,MTM outside tolerance,0
+2026-10-23,Dealer D,51,Notional,0
+2026-10-23,Dealer D,51,Rate / reset,1
+2026-10-23,Dealer D,51,Maturity,0
+2026-10-23,Dealer D,51,Missing trade,0
+2026-10-23,Dealer D,51,MTM outside tolerance,1
+2026-10-23,Dealer E,48,Notional,1
+2026-10-23,Dealer E,48,Rate / reset,0
+2026-10-23,Dealer E,48,Maturity,0
+2026-10-23,Dealer E,48,Missing trade,0
+2026-10-23,Dealer E,48,MTM outside tolerance,0
+2026-10-23,Dealer F,45,Notional,0
+2026-10-23,Dealer F,45,Rate / reset,0
+2026-10-23,Dealer F,45,Maturity,0
+2026-10-23,Dealer F,45,Missing trade,0
+2026-10-23,Dealer F,45,MTM outside tolerance,0
+2026-10-23,Dealer G,43,Notional,0
+2026-10-23,Dealer G,43,Rate / reset,0
+2026-10-23,Dealer G,43,Maturity,0
+2026-10-23,Dealer G,43,Missing trade,0
+2026-10-23,Dealer G,43,MTM outside tolerance,0
+2026-10-23,Dealer H,48,Notional,1
+2026-10-23,Dealer H,48,Rate / reset,0
+2026-10-23,Dealer H,48,Maturity,0
+2026-10-23,Dealer H,48,Missing trade,0
+2026-10-23,Dealer H,48,MTM outside tolerance,0
+2026-10-30,Dealer A,60,Notional,0
+2026-10-30,Dealer A,60,Rate / reset,0
+2026-10-30,Dealer A,60,Maturity,0
+2026-10-30,Dealer A,60,Missing trade,0
+2026-10-30,Dealer A,60,MTM outside tolerance,0
+2026-10-30,Dealer B,49,Notional,0
+2026-10-30,Dealer B,49,Rate / reset,0
+2026-10-30,Dealer B,49,Maturity,1
+2026-10-30,Dealer B,49,Missing trade,1
+2026-10-30,Dealer B,49,MTM outside tolerance,0
+2026-10-30,Dealer C,42,Notional,0
+2026-10-30,Dealer C,42,Rate / reset,5
+2026-10-30,Dealer C,42,Maturity,0
+2026-10-30,Dealer C,42,Missing trade,0
+2026-10-30,Dealer C,42,MTM outside tolerance,0
+2026-10-30,Dealer D,50,Notional,0
+2026-10-30,Dealer D,50,Rate / reset,0
+2026-10-30,Dealer D,50,Maturity,0
+2026-10-30,Dealer D,50,Missing trade,0
+2026-10-30,Dealer D,50,MTM outside tolerance,1
+2026-10-30,Dealer E,49,Notional,0
+2026-10-30,Dealer E,49,Rate / reset,0
+2026-10-30,Dealer E,49,Maturity,0
+2026-10-30,Dealer E,49,Missing trade,0
+2026-10-30,Dealer E,49,MTM outside tolerance,1
+2026-10-30,Dealer F,50,Notional,0
+2026-10-30,Dealer F,50,Rate / reset,0
+2026-10-30,Dealer F,50,Maturity,1
+2026-10-30,Dealer F,50,Missing trade,0
+2026-10-30,Dealer F,50,MTM outside tolerance,0
+2026-10-30,Dealer G,48,Notional,0
+2026-10-30,Dealer G,48,Rate / reset,0
+2026-10-30,Dealer G,48,Maturity,0
+2026-10-30,Dealer G,48,Missing trade,0
+2026-10-30,Dealer G,48,MTM outside tolerance,0
+2026-10-30,Dealer H,50,Notional,0
+2026-10-30,Dealer H,50,Rate / reset,1
+2026-10-30,Dealer H,50,Maturity,0
+2026-10-30,Dealer H,50,Missing trade,0
+2026-10-30,Dealer H,50,MTM outside tolerance,0
+2026-11-06,Dealer A,63,Notional,0
+2026-11-06,Dealer A,63,Rate / reset,1
+2026-11-06,Dealer A,63,Maturity,0
+2026-11-06,Dealer A,63,Missing trade,1
+2026-11-06,Dealer A,63,MTM outside tolerance,0
+2026-11-06,Dealer B,56,Notional,0
+2026-11-06,Dealer B,56,Rate / reset,0
+2026-11-06,Dealer B,56,Maturity,0
+2026-11-06,Dealer B,56,Missing trade,0
+2026-11-06,Dealer B,56,MTM outside tolerance,0
+2026-11-06,Dealer C,45,Notional,0
+2026-11-06,Dealer C,45,Rate / reset,0
+2026-11-06,Dealer C,45,Maturity,0
+2026-11-06,Dealer C,45,Missing trade,0
+2026-11-06,Dealer C,45,MTM outside tolerance,1
+2026-11-06,Dealer D,50,Notional,0
+2026-11-06,Dealer D,50,Rate / reset,0
+2026-11-06,Dealer D,50,Maturity,0
+2026-11-06,Dealer D,50,Missing trade,0
+2026-11-06,Dealer D,50,MTM outside tolerance,3
+2026-11-06,Dealer E,48,Notional,1
+2026-11-06,Dealer E,48,Rate / reset,0
+2026-11-06,Dealer E,48,Maturity,0
+2026-11-06,Dealer E,48,Missing trade,0
+2026-11-06,Dealer E,48,MTM outside tolerance,0
+2026-11-06,Dealer F,54,Notional,0
+2026-11-06,Dealer F,54,Rate / reset,0
+2026-11-06,Dealer F,54,Maturity,0
+2026-11-06,Dealer F,54,Missing trade,0
+2026-11-06,Dealer F,54,MTM outside tolerance,0
+2026-11-06,Dealer G,50,Notional,0
+2026-11-06,Dealer G,50,Rate / reset,0
+2026-11-06,Dealer G,50,Maturity,0
+2026-11-06,Dealer G,50,Missing trade,0
+2026-11-06,Dealer G,50,MTM outside tolerance,0
+2026-11-06,Dealer H,57,Notional,0
+2026-11-06,Dealer H,57,Rate / reset,0
+2026-11-06,Dealer H,57,Maturity,0
+2026-11-06,Dealer H,57,Missing trade,0
+2026-11-06,Dealer H,57,MTM outside tolerance,1
+2026-11-13,Dealer A,64,Notional,0
+2026-11-13,Dealer A,64,Rate / reset,0
+2026-11-13,Dealer A,64,Maturity,1
+2026-11-13,Dealer A,64,Missing trade,0
+2026-11-13,Dealer A,64,MTM outside tolerance,0
+2026-11-13,Dealer B,58,Notional,0
+2026-11-13,Dealer B,58,Rate / reset,1
+2026-11-13,Dealer B,58,Maturity,0
+2026-11-13,Dealer B,58,Missing trade,0
+2026-11-13,Dealer B,58,MTM outside tolerance,0
+2026-11-13,Dealer C,46,Notional,0
+2026-11-13,Dealer C,46,Rate / reset,1
+2026-11-13,Dealer C,46,Maturity,0
+2026-11-13,Dealer C,46,Missing trade,1
+2026-11-13,Dealer C,46,MTM outside tolerance,0
+2026-11-13,Dealer D,52,Notional,0
+2026-11-13,Dealer D,52,Rate / reset,0
+2026-11-13,Dealer D,52,Maturity,0
+2026-11-13,Dealer D,52,Missing trade,0
+2026-11-13,Dealer D,52,MTM outside tolerance,0
+2026-11-13,Dealer E,47,Notional,0
+2026-11-13,Dealer E,47,Rate / reset,0
+2026-11-13,Dealer E,47,Maturity,0
+2026-11-13,Dealer E,47,Missing trade,0
+2026-11-13,Dealer E,47,MTM outside tolerance,0
+2026-11-13,Dealer F,55,Notional,0
+2026-11-13,Dealer F,55,Rate / reset,0
+2026-11-13,Dealer F,55,Maturity,0
+2026-11-13,Dealer F,55,Missing trade,0
+2026-11-13,Dealer F,55,MTM outside tolerance,1
+2026-11-13,Dealer G,53,Notional,0
+2026-11-13,Dealer G,53,Rate / reset,0
+2026-11-13,Dealer G,53,Maturity,0
+2026-11-13,Dealer G,53,Missing trade,0
+2026-11-13,Dealer G,53,MTM outside tolerance,0
+2026-11-13,Dealer H,61,Notional,0
+2026-11-13,Dealer H,61,Rate / reset,0
+2026-11-13,Dealer H,61,Maturity,0
+2026-11-13,Dealer H,61,Missing trade,1
+2026-11-13,Dealer H,61,MTM outside tolerance,0
+2026-11-20,Dealer A,66,Notional,0
+2026-11-20,Dealer A,66,Rate / reset,0
+2026-11-20,Dealer A,66,Maturity,0
+2026-11-20,Dealer A,66,Missing trade,0
+2026-11-20,Dealer A,66,MTM outside tolerance,1
+2026-11-20,Dealer B,59,Notional,0
+2026-11-20,Dealer B,59,Rate / reset,0
+2026-11-20,Dealer B,59,Maturity,0
+2026-11-20,Dealer B,59,Missing trade,0
+2026-11-20,Dealer B,59,MTM outside tolerance,0
+2026-11-20,Dealer C,52,Notional,0
+2026-11-20,Dealer C,52,Rate / reset,0
+2026-11-20,Dealer C,52,Maturity,0
+2026-11-20,Dealer C,52,Missing trade,0
+2026-11-20,Dealer C,52,MTM outside tolerance,1
+2026-11-20,Dealer D,58,Notional,0
+2026-11-20,Dealer D,58,Rate / reset,0
+2026-11-20,Dealer D,58,Maturity,0
+2026-11-20,Dealer D,58,Missing trade,0
+2026-11-20,Dealer D,58,MTM outside tolerance,0
+2026-11-20,Dealer E,48,Notional,0
+2026-11-20,Dealer E,48,Rate / reset,0
+2026-11-20,Dealer E,48,Maturity,0
+2026-11-20,Dealer E,48,Missing trade,1
+2026-11-20,Dealer E,48,MTM outside tolerance,0
+2026-11-20,Dealer F,55,Notional,0
+2026-11-20,Dealer F,55,Rate / reset,1
+2026-11-20,Dealer F,55,Maturity,0
+2026-11-20,Dealer F,55,Missing trade,0
+2026-11-20,Dealer F,55,MTM outside tolerance,0
+2026-11-20,Dealer G,58,Notional,0
+2026-11-20,Dealer G,58,Rate / reset,0
+2026-11-20,Dealer G,58,Maturity,1
+2026-11-20,Dealer G,58,Missing trade,0
+2026-11-20,Dealer G,58,MTM outside tolerance,0
+2026-11-20,Dealer H,61,Notional,0
+2026-11-20,Dealer H,61,Rate / reset,0
+2026-11-20,Dealer H,61,Maturity,0
+2026-11-20,Dealer H,61,Missing trade,0
+2026-11-20,Dealer H,61,MTM outside tolerance,1
+2026-11-27,Dealer A,68,Notional,0
+2026-11-27,Dealer A,68,Rate / reset,0
+2026-11-27,Dealer A,68,Maturity,0
+2026-11-27,Dealer A,68,Missing trade,0
+2026-11-27,Dealer A,68,MTM outside tolerance,2
+2026-11-27,Dealer B,58,Notional,0
+2026-11-27,Dealer B,58,Rate / reset,1
+2026-11-27,Dealer B,58,Maturity,0
+2026-11-27,Dealer B,58,Missing trade,0
+2026-11-27,Dealer B,58,MTM outside tolerance,0
+2026-11-27,Dealer C,61,Notional,0
+2026-11-27,Dealer C,61,Rate / reset,0
+2026-11-27,Dealer C,61,Maturity,0
+2026-11-27,Dealer C,61,Missing trade,0
+2026-11-27,Dealer C,61,MTM outside tolerance,0
+2026-11-27,Dealer D,57,Notional,0
+2026-11-27,Dealer D,57,Rate / reset,2
+2026-11-27,Dealer D,57,Maturity,0
+2026-11-27,Dealer D,57,Missing trade,0
+2026-11-27,Dealer D,57,MTM outside tolerance,1
+2026-11-27,Dealer E,50,Notional,0
+2026-11-27,Dealer E,50,Rate / reset,2
+2026-11-27,Dealer E,50,Maturity,0
+2026-11-27,Dealer E,50,Missing trade,0
+2026-11-27,Dealer E,50,MTM outside tolerance,0
+2026-11-27,Dealer F,61,Notional,0
+2026-11-27,Dealer F,61,Rate / reset,0
+2026-11-27,Dealer F,61,Maturity,0
+2026-11-27,Dealer F,61,Missing trade,0
+2026-11-27,Dealer F,61,MTM outside tolerance,0
+2026-11-27,Dealer G,58,Notional,0
+2026-11-27,Dealer G,58,Rate / reset,0
+2026-11-27,Dealer G,58,Maturity,0
+2026-11-27,Dealer G,58,Missing trade,0
+2026-11-27,Dealer G,58,MTM outside tolerance,0
+2026-11-27,Dealer H,63,Notional,1
+2026-11-27,Dealer H,63,Rate / reset,0
+2026-11-27,Dealer H,63,Maturity,0
+2026-11-27,Dealer H,63,Missing trade,0
+2026-11-27,Dealer H,63,MTM outside tolerance,0
