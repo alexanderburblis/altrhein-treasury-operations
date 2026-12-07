@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "43ffe17d249152d0865f",
   "position": {
-    "x": 331,
+    "x": 268,
     "y": 106,
     "z": 4000,
     "height": 66,
-    "width": 303,
+    "width": 240,
     "tabOrder": 4000
   },
   "visual": {
@@ -21,15 +21,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecTrades"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Matched %"
+                  "Property": "Breaks FO vs Booking"
                 }
               },
-              "queryRef": "FactRecTrades.Matched %",
-              "nativeQueryRef": "Matched %",
-              "displayName": "Matched"
+              "queryRef": "FactRiskRec.Breaks FO vs Booking",
+              "nativeQueryRef": "Breaks FO vs Booking",
+              "displayName": "Front office vs booking"
             }
           ]
         }

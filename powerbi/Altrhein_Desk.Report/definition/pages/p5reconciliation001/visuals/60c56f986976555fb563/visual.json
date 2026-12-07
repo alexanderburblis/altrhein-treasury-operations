@@ -3,10 +3,10 @@
   "name": "60c56f986976555fb563",
   "position": {
     "x": 16,
-    "y": 516,
+    "y": 184,
     "z": 8000,
-    "height": 196,
-    "width": 600,
+    "height": 250,
+    "width": 420,
     "tabOrder": 8000
   },
   "visual": {
@@ -21,14 +21,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "cpty"
+                  "Property": "leg"
                 }
               },
-              "queryRef": "FactRecBreaks.cpty",
-              "nativeQueryRef": "cpty",
+              "queryRef": "FactRiskRec.leg",
+              "nativeQueryRef": "leg",
               "active": true
             }
           ]
@@ -40,14 +40,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Open Breaks"
+                  "Property": "Risk Rec Breaks"
                 }
               },
-              "queryRef": "FactRecBreaks.Open Breaks",
-              "nativeQueryRef": "Open Breaks"
+              "queryRef": "FactRiskRec.Risk Rec Breaks",
+              "nativeQueryRef": "Risk Rec Breaks"
             }
           ]
         },
@@ -58,14 +58,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "status"
+                  "Property": "age_band"
                 }
               },
-              "queryRef": "FactRecBreaks.status",
-              "nativeQueryRef": "status"
+              "queryRef": "FactRiskRec.age_band",
+              "nativeQueryRef": "age_band"
             }
           ]
         }
@@ -74,16 +74,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactRecBreaks"
+                    "Entity": "FactRiskRec"
                   }
                 },
-                "Property": "Open Breaks"
+                "Property": "leg"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": true
@@ -118,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Breaks by dealer and type'"
+                  "Value": "'Breaks by leg and age'"
                 }
               }
             }

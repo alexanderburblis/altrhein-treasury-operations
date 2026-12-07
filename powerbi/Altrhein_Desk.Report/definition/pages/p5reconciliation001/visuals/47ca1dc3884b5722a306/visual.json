@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Portfolio reconciliation",
+                    "value": "OTC risk reconciliation: front office vs booking vs counterparty",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "20pt",

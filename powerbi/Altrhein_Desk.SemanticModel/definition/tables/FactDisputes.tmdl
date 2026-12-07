@@ -26,6 +26,14 @@ table FactDisputes
 
 		annotation SummarizationSetBy = Automatic
 
+	column cause
+		dataType: string
+		lineageTag: ec2da5bc-e6a1-5683-b0ed-868d2244b5e4
+		summarizeBy: none
+		sourceColumn: cause
+
+		annotation SummarizationSetBy = Automatic
+
 	column amount
 		dataType: double
 		formatString: #,0
@@ -35,11 +43,11 @@ table FactDisputes
 
 		annotation SummarizationSetBy = Automatic
 
-	column driver
+	column derivation
 		dataType: string
-		lineageTag: 20d19f7b-e2db-5563-8497-878a14c271e5
+		lineageTag: 662a6cc3-047b-53bd-aeb1-bb773efff08a
 		summarizeBy: none
-		sourceColumn: driver
+		sourceColumn: derivation
 
 		annotation SummarizationSetBy = Automatic
 
@@ -60,6 +68,14 @@ table FactDisputes
 
 		annotation SummarizationSetBy = Automatic
 
+	column driver
+		dataType: string
+		lineageTag: 20d19f7b-e2db-5563-8497-878a14c271e5
+		summarizeBy: none
+		sourceColumn: driver
+
+		annotation SummarizationSetBy = Automatic
+
 	measure 'Open Disputes' = COUNTROWS ( FactDisputes )
 		formatString: 0
 		lineageTag: 6d5261b9-8148-568b-b8cc-741e5fea9271
@@ -76,7 +92,7 @@ table FactDisputes
 		formatString: #,0
 		lineageTag: 11858328-a599-5234-b505-9e12d06334b5
 
-	measure 'Title Collateral' = [Disputes 5bd Plus] & " disputes open 5+ business days, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated (FinfraV Art. 97) · Dealer D call CHF 580k: CHF 300k received, CHF 280k disputed (as of 11:00)"
+	measure 'Title Collateral' = [Disputes 5bd Plus] & " disputes 5+ bd, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated · Dealer E call after its 10:00 cut-off"
 		lineageTag: ecde475c-2362-55c1-956b-94d17b88380a
 
 	partition FactDisputes = m
@@ -85,7 +101,7 @@ table FactDisputes
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactDisputes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"dispute_id", type text}, {"cpty", type text}, {"opened", type date}, {"amount", type number}, {"driver", type text}, {"age_bd", Int64.Type}, {"escalate", type logical}}, "en-US")
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"dispute_id", type text}, {"cpty", type text}, {"opened", type date}, {"cause", type text}, {"amount", type number}, {"derivation", type text}, {"age_bd", Int64.Type}, {"escalate", type logical}, {"driver", type text}}, "en-US")
 				in
 				    #"Changed Type"
 

@@ -25,6 +25,14 @@ table FactCollateral
 
 		annotation SummarizationSetBy = Automatic
 
+	column ccy
+		dataType: string
+		lineageTag: 4d58c3a6-708e-50e5-889f-239e2cb23456
+		summarizeBy: none
+		sourceColumn: ccy
+
+		annotation SummarizationSetBy = Automatic
+
 	column market_value
 		dataType: double
 		formatString: #,0
@@ -52,6 +60,14 @@ table FactCollateral
 
 		annotation SummarizationSetBy = Automatic
 
+	column side
+		dataType: string
+		lineageTag: 560b43b9-fc73-5181-a1ba-b15c341bbe7e
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
 	measure 'Collateral Held' = CALCULATE ( SUM ( FactCollateral[collateral_value] ), FactCollateral[collateral_value] > 0 )
 		formatString: #,0
 		lineageTag: 35e64189-9570-5c0a-baba-d06b01a442bd
@@ -66,7 +82,7 @@ table FactCollateral
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactCollateral.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"asset", type text}, {"bucket", type text}, {"market_value", type number}, {"haircut", type number}, {"collateral_value", type number}}, "en-US")
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"asset", type text}, {"bucket", type text}, {"ccy", type text}, {"market_value", type number}, {"haircut", type number}, {"collateral_value", type number}, {"side", type text}}, "en-US")
 				in
 				    #"Changed Type"
 

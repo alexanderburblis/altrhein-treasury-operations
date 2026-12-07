@@ -1,0 +1,223 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a0879c521ab25536a72a",
+  "position": {
+    "x": 648,
+    "y": 510,
+    "z": 11000,
+    "height": 242,
+    "width": 616,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactCollateralBalances.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Counterparty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "ccy"
+                }
+              },
+              "queryRef": "FactCollateralBalances.ccy",
+              "nativeQueryRef": "ccy",
+              "displayName": "Ccy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "cash_chf"
+                }
+              },
+              "queryRef": "FactCollateralBalances.cash_chf",
+              "nativeQueryRef": "cash_chf",
+              "displayName": "Cash"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "bonds_chf"
+                }
+              },
+              "queryRef": "FactCollateralBalances.bonds_chf",
+              "nativeQueryRef": "bonds_chf",
+              "displayName": "Bonds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "total_chf"
+                }
+              },
+              "queryRef": "FactCollateralBalances.total_chf",
+              "nativeQueryRef": "total_chf",
+              "displayName": "Total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "interest_chf"
+                }
+              },
+              "queryRef": "FactCollateralBalances.interest_chf",
+              "nativeQueryRef": "interest_chf",
+              "displayName": "Nov interest"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralBalances"
+                    }
+                  },
+                  "Property": "statement"
+                }
+              },
+              "queryRef": "FactCollateralBalances.statement",
+              "nativeQueryRef": "statement",
+              "displayName": "Interest statement"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactCollateralBalances"
+                  }
+                },
+                "Property": "cpty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Balances after haircut (+ held, \u2212 posted), Nov interest at SARON flat'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

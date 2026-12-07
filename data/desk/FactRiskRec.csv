@@ -1,0 +1,17 @@
+leg,trade_id,cpty,break_type,detail,value_chf,age_bd,age_band
+1 Front office vs booking,A-0150,Dealer A,Trade missing in booking,"Booked in front-office risk 30 Nov 17:40, not yet in the booking system",76865.0,0,Today
+1 Front office vs booking,C-0019,Dealer C,Notional mismatch,"Front office CHF 25.0m, booked CHF 2.5m",9433.0,1,1-2 bd
+1 Front office vs booking,F-0040,Dealer F,Date mismatch,"Maturity 15 Jun 2028 in front office, 15 Jul 2028 booked",4850.0,2,1-2 bd
+1 Front office vs booking,B-0090,Dealer B,MTM source,"Front office curve snapshot 16:00, booking end-of-day 17:30",31200.0,0,Today
+2 Booking vs counterparty,A-0001,Dealer A,Field break,Field: maturity,546.0,1,1-2 bd
+2 Booking vs counterparty,A-0002,Dealer A,Field break,Field: maturity,1594.0,3,3-5 bd
+2 Booking vs counterparty,A-0003,Dealer A,Missing at counterparty,Trade not in the dealer's file,2014.0,4,3-5 bd
+2 Booking vs counterparty,B-0007,Dealer B,MTM outside tolerance,Field: mtm,412442.0,0,Today
+2 Booking vs counterparty,B-0016,Dealer B,MTM outside tolerance,Field: mtm,285812.0,0,Today
+2 Booking vs counterparty,D-IRS-07,Dealer D,MTM outside tolerance,Field: mtm,256813.61,0,Today
+2 Booking vs counterparty,F-0001,Dealer F,Missing at counterparty,Trade not in the dealer's file,76428.0,8,Over 5 bd
+2 Booking vs counterparty,F-0002,Dealer F,Missing at counterparty,Trade not in the dealer's file,126543.0,7,Over 5 bd
+2 Booking vs counterparty,F-0003,Dealer F,Missing at counterparty,Trade not in the dealer's file,270969.0,0,Today
+2 Booking vs counterparty,G-9001,Dealer G,Missing at Altrhein,Trade in the dealer's file only,209508.0,8,Over 5 bd
+3 Margin MTM vs risk MTM,D-IRS-07,Dealer D,Cash flow on valuation date,"Margin MTM 10:00 still includes today's coupon, risk MTM excludes it",256813.61,0,Today
+3 Margin MTM vs risk MTM,E-0044,Dealer E,FX fixing,"Margin MTM at 10:00 USD/CHF 0.8020, risk MTM at 0.8035 close",37400.0,0,Today

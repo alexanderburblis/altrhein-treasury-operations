@@ -1,0 +1,8 @@
+cpty,ccy,cash_balance,rate,days,interest_chf,statement
+Dealer A,CHF,2345000.0,-0.0003800980033670855,29,71.8,Agreed with dealer
+Dealer B,CHF,-1151000.0,-0.0003800980033670855,29,-35.24,Agreed with dealer
+Dealer C,CHF,952000.0,-0.0003800980033670855,29,29.15,Agreed with dealer
+Dealer D,CHF,1497000.0,-0.0003800980033670855,29,45.84,Agreed with dealer
+Dealer F,CHF,703000.0,-0.0003800980033670855,29,21.53,"Sent 1 Dec, awaiting dealer confirmation"
+Dealer G,CHF,-144000.0,-0.0003800980033670855,29,-4.41,Agreed with dealer
+Dealer H,CHF,-348000.0,-0.0003800980033670855,29,-10.66,Agreed with dealer

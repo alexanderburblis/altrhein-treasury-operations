@@ -1,17 +1,16 @@
-cpty,asset,bucket,market_value,haircut,collateral_value
-Dealer A,CHF cash,,2345000.0,0.0,2345000.0
-Dealer A,Swiss Confederation bond,5y+,3665000.0,0.04,3518400.0
-Dealer B,CHF cash,,-1151000.0,0.0,-1151000.0
-Dealer B,Swiss Confederation bond,5y+,-1798000.0,0.04,-1726080.0
-Dealer C,CHF cash,,952000.0,0.0,952000.0
-Dealer C,Swiss Confederation bond,5y+,1487000.0,0.04,1427520.0
-Dealer D,CHF cash,,1497000.0,0.0,1497000.0
-Dealer D,Swiss Confederation bond,1-5y,2350000.0,0.02,2303000.0
-Dealer E,CHF cash,,423000.0,0.0,423000.0
-Dealer E,Swiss Confederation bond,5y+,660000.0,0.04,633600.0
-Dealer F,CHF cash,,703000.0,0.0,703000.0
-Dealer F,Swiss Confederation bond,5y+,1097000.0,0.04,1053120.0
-Dealer G,CHF cash,,-144000.0,0.0,-144000.0
-Dealer G,Swiss Confederation bond,5y+,-224000.0,0.04,-215040.0
-Dealer H,CHF cash,,-348000.0,0.0,-348000.0
-Dealer H,Swiss Confederation bond,5y+,-543000.0,0.04,-521280.0
+cpty,asset,bucket,ccy,market_value,haircut,collateral_value,side
+Dealer A,CHF cash,,CHF,2345000.0,0.0,2345000.0,Held by Altrhein
+Dealer A,Swiss Confederation bond,5y+,CHF,3665000.0,0.04,3518400.0,Held by Altrhein
+Dealer B,CHF cash,,CHF,-1151000.0,0.0,-1151000.0,Posted by Altrhein
+Dealer B,Swiss Confederation bond,5y+,CHF,-1798000.0,0.04,-1726080.0,Posted by Altrhein
+Dealer C,CHF cash,,CHF,952000.0,0.0,952000.0,Held by Altrhein
+Dealer C,Swiss Confederation bond,5y+,CHF,1487000.0,0.04,1427520.0,Held by Altrhein
+Dealer D,CHF cash,,CHF,1497000.0,0.0,1497000.0,Held by Altrhein
+Dealer D,Swiss Confederation bond,1-5y,CHF,2350000.0,0.02,2303000.0,Held by Altrhein
+Dealer E,Swiss Confederation bond,5y+,CHF,11700000.0,0.04,11232000.0,Held by Altrhein
+Dealer F,CHF cash,,CHF,703000.0,0.0,703000.0,Held by Altrhein
+Dealer F,Swiss Confederation bond,5y+,CHF,1097000.0,0.04,1053120.0,Held by Altrhein
+Dealer G,CHF cash,,CHF,-144000.0,0.0,-144000.0,Posted by Altrhein
+Dealer G,Swiss Confederation bond,5y+,CHF,-224000.0,0.04,-215040.0,Posted by Altrhein
+Dealer H,CHF cash,,CHF,-348000.0,0.0,-348000.0,Posted by Altrhein
+Dealer H,Swiss Confederation bond,5y+,CHF,-543000.0,0.04,-521280.0,Posted by Altrhein

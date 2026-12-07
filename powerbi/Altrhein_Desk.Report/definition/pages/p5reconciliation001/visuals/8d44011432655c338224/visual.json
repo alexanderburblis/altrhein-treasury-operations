@@ -6,7 +6,7 @@
     "y": 106,
     "z": 3000,
     "height": 66,
-    "width": 303,
+    "width": 240,
     "tabOrder": 3000
   },
   "visual": {
@@ -21,15 +21,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecTrades"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Trades Reconciled"
+                  "Property": "Risk Rec Breaks"
                 }
               },
-              "queryRef": "FactRecTrades.Trades Reconciled",
-              "nativeQueryRef": "Trades Reconciled",
-              "displayName": "Trades reconciled"
+              "queryRef": "FactRiskRec.Risk Rec Breaks",
+              "nativeQueryRef": "Risk Rec Breaks",
+              "displayName": "Open breaks, all legs"
             }
           ]
         }

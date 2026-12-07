@@ -1,6 +1,6 @@
-dispute_id,cpty,opened,amount,driver,age_bd,escalate
-DSP-1187,Dealer G,2026-11-20,640000.0,Missing trade (booked to wrong counterparty),7,True
-DSP-1191,Dealer E,2026-11-23,410000.0,CCS MTM reset valued off different FX fixing,6,True
-DSP-1194,Dealer H,2026-11-24,180000.0,Valuation: EUR curve date,5,True
-DSP-1201,Dealer B,2026-12-01,690000.0,Dealer B call on month-end MTM: CCS B-0007 and B-0016 outside tolerance; Altrhein pays its own figure,0,False
-DSP-1202,Dealer D,2026-12-01,280000.0,"D-IRS-07: coupon settling today still in Altrhein MTM (resolved 15:00, see worked example)",0,False
+dispute_id,cpty,opened,cause,amount,derivation,age_bd,escalate,driver
+DSP-1187,Dealer G,2026-11-20,Missing trade,210000.0,"G-9001 (CHF 77m IRS) booked to Dealer H at Altrhein; in Dealer G's portfolio at MTM CHF 209,508, rounded to CHF 10k",7,True,"G-9001 (CHF 77m IRS) booked to Dealer H at Altrhein; in Dealer G's portfolio at MTM CHF 209,508, rounded to CHF 10k"
+DSP-1191,Dealer E,2026-11-23,Collateral valuation: haircut,400000.0,"Dealer E applies 0.5% (0-1y bucket) to CHF 11.7m 5y+ Confederation bonds, CSA says 4%: 11.7m x 3.5% = 409,500, less MTM difference 16,856 = 392,644, calls rounded to CHF 50k: 400,000 short again today",6,True,"Dealer E applies 0.5% (0-1y bucket) to CHF 11.7m 5y+ Confederation bonds, CSA says 4%: 11.7m x 3.5% = 409,500, less MTM difference 16,856 = 392,644, calls rounded to CHF 50k: 400,000 short again today"
+DSP-1194,Dealer H,2026-11-24,Settlement,180000.0,Return call of 24 Nov agreed at CHF 180k; Dealer H's custodian has not delivered the bonds back via SIX SIS,5,True,Return call of 24 Nov agreed at CHF 180k; Dealer H's custodian has not delivered the bonds back via SIX SIS
+DSP-1201,Dealer B,2026-12-01,Valuation: month-end MTM,690000.0,"Dealer B called 1,110,000 on its MTM; CCS B-0007 and B-0016 outside tolerance; Altrhein paid its own figure 420,000",0,False,"Dealer B called 1,110,000 on its MTM; CCS B-0007 and B-0016 outside tolerance; Altrhein paid its own figure 420,000"
+DSP-1202,Dealer D,2026-12-01,Valuation convention,280000.0,"D-IRS-07 coupon CHF 256,814 settling today still in Altrhein's MTM; corrected and closed 15:00 (worked example)",0,False,"D-IRS-07 coupon CHF 256,814 settling today still in Altrhein's MTM; corrected and closed 15:00 (worked example)"

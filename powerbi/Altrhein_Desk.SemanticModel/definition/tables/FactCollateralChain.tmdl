@@ -1,0 +1,104 @@
+table FactCollateralChain
+	lineageTag: 769049c0-4ba5-54d9-be6b-63fd0147d783
+
+	column cpty
+		dataType: string
+		lineageTag: 5a83aac3-07c3-5d55-a3fc-30b5c82db9eb
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement
+		dataType: string
+		lineageTag: 5df4c517-3c5b-5df5-b50e-d606e465efa9
+		summarizeBy: none
+		sourceColumn: movement
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 6add89fa-ce17-5d5f-a763-2f25d2a694d7
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: 175143aa-1511-57c5-b12f-aa11134b255d
+		summarizeBy: sum
+		sourceColumn: amount_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column booked
+		dataType: string
+		lineageTag: abffdcf7-dd3a-5f80-81fc-7097a7340ecc
+		summarizeBy: none
+		sourceColumn: booked
+
+		annotation SummarizationSetBy = Automatic
+
+	column four_eyes
+		dataType: string
+		lineageTag: 669950d4-4f89-59e9-920f-454b61d58a8d
+		summarizeBy: none
+		sourceColumn: four_eyes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ssi_check
+		dataType: string
+		lineageTag: 04eb4cc4-08b2-589f-86ab-4bd03743c638
+		summarizeBy: none
+		sourceColumn: ssi_check
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement
+		dataType: string
+		lineageTag: 3011c395-9d6f-5a18-870f-113cf33d1f58
+		summarizeBy: none
+		sourceColumn: settlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column statement_match
+		dataType: string
+		lineageTag: ea760a6b-0452-569b-8a56-bef082b28a97
+		summarizeBy: none
+		sourceColumn: statement_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column route
+		dataType: string
+		lineageTag: 9ed6e8c4-bb41-5a74-8be6-7384037a4fa0
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: 474a1a14-4f59-5aaf-a8b5-1c32dc3f92f5
+		summarizeBy: sum
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCollateralChain = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactCollateralChain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"movement", type text}, {"type", type text}, {"amount_chf", type number}, {"booked", type text}, {"four_eyes", type text}, {"ssi_check", type text}, {"settlement", type text}, {"statement_match", type text}, {"route", type text}, {"order", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

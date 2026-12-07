@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "752806b08657567dba8a",
   "position": {
-    "x": 520,
-    "y": 106,
+    "x": 882,
+    "y": 36,
     "z": 5000,
-    "height": 66,
-    "width": 240,
+    "height": 48,
+    "width": 123,
     "tabOrder": 5000
   },
   "visual": {
@@ -29,7 +29,7 @@
               },
               "queryRef": "FactDisputes.Open Disputes",
               "nativeQueryRef": "Open Disputes",
-              "displayName": "Open disputes"
+              "displayName": "Disputes"
             }
           ]
         }

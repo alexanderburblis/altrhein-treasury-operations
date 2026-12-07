@@ -1,0 +1,9 @@
+cpty,ccy,direction,cash_chf,bonds_chf,total_chf,interest_chf,statement
+Dealer A,CHF,Held,2345000.0,3518400.0,5863400.0,71.8,Agreed with dealer
+Dealer B,CHF,Posted,-1151000.0,-1726080.0,-2877080.0,-35.24,Agreed with dealer
+Dealer C,CHF,Held,952000.0,1427520.0,2379520.0,29.15,Agreed with dealer
+Dealer D,CHF,Held,1497000.0,2303000.0,3800000.0,45.84,Agreed with dealer
+Dealer E,CHF,Held,0.0,11232000.0,11232000.0,0.0,No cash collateral
+Dealer F,CHF,Held,703000.0,1053120.0,1756120.0,21.53,"Sent 1 Dec, awaiting dealer confirmation"
+Dealer G,CHF,Posted,-144000.0,-215040.0,-359040.0,-4.41,Agreed with dealer
+Dealer H,CHF,Posted,-348000.0,-521280.0,-869280.0,-10.66,Agreed with dealer

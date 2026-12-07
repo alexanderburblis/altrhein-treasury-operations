@@ -21,14 +21,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Title Reconciliation"
+                  "Property": "Title Risk Rec"
                 }
               },
-              "queryRef": "FactRecBreaks.Title Reconciliation",
-              "nativeQueryRef": "Title Reconciliation"
+              "queryRef": "FactRiskRec.Title Risk Rec",
+              "nativeQueryRef": "Title Risk Rec"
             }
           ]
         }

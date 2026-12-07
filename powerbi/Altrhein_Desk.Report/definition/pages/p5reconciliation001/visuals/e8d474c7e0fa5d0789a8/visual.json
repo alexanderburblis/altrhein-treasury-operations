@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e8d474c7e0fa5d0789a8",
   "position": {
-    "x": 628,
-    "y": 184,
+    "x": 16,
+    "y": 444,
     "z": 9000,
-    "height": 528,
-    "width": 636,
+    "height": 268,
+    "width": 420,
     "tabOrder": 9000
   },
   "visual": {
@@ -21,28 +21,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
-                    }
-                  },
-                  "Property": "trade_id"
-                }
-              },
-              "queryRef": "FactRecBreaks.trade_id",
-              "nativeQueryRef": "trade_id",
-              "displayName": "Trade"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRecFrequency"
                     }
                   },
                   "Property": "cpty"
                 }
               },
-              "queryRef": "FactRecBreaks.cpty",
+              "queryRef": "FactRecFrequency.cpty",
               "nativeQueryRef": "cpty",
               "displayName": "Dealer"
             },
@@ -51,60 +36,45 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRecFrequency"
                     }
                   },
-                  "Property": "status"
+                  "Property": "outstanding"
                 }
               },
-              "queryRef": "FactRecBreaks.status",
-              "nativeQueryRef": "status",
-              "displayName": "Status"
+              "queryRef": "FactRecFrequency.outstanding",
+              "nativeQueryRef": "outstanding",
+              "displayName": "Trades"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRecFrequency"
                     }
                   },
-                  "Property": "field"
+                  "Property": "finfrag_minimum"
                 }
               },
-              "queryRef": "FactRecBreaks.field",
-              "nativeQueryRef": "field",
-              "displayName": "Field"
+              "queryRef": "FactRecFrequency.finfrag_minimum",
+              "nativeQueryRef": "finfrag_minimum",
+              "displayName": "FinfraV Art. 96 minimum"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRecFrequency"
                     }
                   },
-                  "Property": "mtm_diff"
+                  "Property": "altrhein_policy"
                 }
               },
-              "queryRef": "FactRecBreaks.mtm_diff",
-              "nativeQueryRef": "mtm_diff",
-              "displayName": "MTM difference"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactRecBreaks"
-                    }
-                  },
-                  "Property": "age_bd"
-                }
-              },
-              "queryRef": "FactRecBreaks.age_bd",
-              "nativeQueryRef": "age_bd",
-              "displayName": "Age (bd)"
+              "queryRef": "FactRecFrequency.altrhein_policy",
+              "nativeQueryRef": "altrhein_policy",
+              "displayName": "Policy"
             }
           ]
         }
@@ -116,13 +86,13 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactRecBreaks"
+                    "Entity": "FactRecFrequency"
                   }
                 },
-                "Property": "age_bd"
+                "Property": "cpty"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": true
@@ -135,7 +105,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -148,7 +118,20 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -170,7 +153,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open breaks, oldest first'"
+                  "Value": "'Counterparty leg frequency: legal minimum vs policy'"
                 }
               }
             }

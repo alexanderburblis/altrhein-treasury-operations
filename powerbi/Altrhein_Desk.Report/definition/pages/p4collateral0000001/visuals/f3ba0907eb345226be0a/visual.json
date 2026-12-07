@@ -3,18 +3,18 @@
   "name": "f3ba0907eb345226be0a",
   "position": {
     "x": 16,
-    "y": 516,
+    "y": 354,
     "z": 9000,
-    "height": 196,
-    "width": 620,
+    "height": 398,
+    "width": 624,
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -29,25 +29,67 @@
               },
               "queryRef": "FactDisputes.cpty",
               "nativeQueryRef": "cpty",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "displayName": "Counterparty"
+            },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "FactDisputes"
                     }
                   },
-                  "Property": "Open Dispute Value"
+                  "Property": "cause"
                 }
               },
-              "queryRef": "FactDisputes.Open Dispute Value",
-              "nativeQueryRef": "Open Dispute Value"
+              "queryRef": "FactDisputes.cause",
+              "nativeQueryRef": "cause",
+              "displayName": "Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDisputes"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "FactDisputes.amount",
+              "nativeQueryRef": "amount",
+              "displayName": "CHF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDisputes"
+                    }
+                  },
+                  "Property": "age_bd"
+                }
+              },
+              "queryRef": "FactDisputes.age_bd",
+              "nativeQueryRef": "age_bd",
+              "displayName": "Age (bd)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDisputes"
+                    }
+                  },
+                  "Property": "derivation"
+                }
+              },
+              "queryRef": "FactDisputes.derivation",
+              "nativeQueryRef": "derivation",
+              "displayName": "How the amount is derived"
             }
           ]
         }
@@ -56,13 +98,13 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
                     "Entity": "FactDisputes"
                   }
                 },
-                "Property": "Open Dispute Value"
+                "Property": "age_bd"
               }
             },
             "direction": "Descending"
@@ -72,10 +114,30 @@
       }
     },
     "objects": {
-      "labels": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -85,20 +147,88 @@
           }
         }
       ],
-      "dataPoint": [
+      "grid": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C0392B'"
-                    }
-                  }
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactDisputes.cpty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactDisputes.cause"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactDisputes.amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "42D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactDisputes.age_bd"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "300D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactDisputes.derivation"
           }
         }
       ]
@@ -117,7 +247,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open disputes as of 11:00, CHF (escalated from 5 business days)'"
+                  "Value": "'Open disputes and their causes (escalated from 5 business days)'"
                 }
               }
             }

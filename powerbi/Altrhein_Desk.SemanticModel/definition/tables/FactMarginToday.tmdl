@@ -133,11 +133,44 @@ table FactMarginToday
 
 		annotation SummarizationSetBy = Automatic
 
+	column collateral_held_dealer_view
+		dataType: double
+		formatString: #,0
+		lineageTag: 948e136d-80d4-5212-928b-d103808e8c35
+		summarizeBy: sum
+		sourceColumn: collateral_held_dealer_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column cutoff
+		dataType: string
+		lineageTag: efdac921-0c22-57ba-9d19-f2ab596cadd2
+		summarizeBy: none
+		sourceColumn: cutoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column issued_at
+		dataType: string
+		lineageTag: 66cdcdd1-69af-58e5-9e1a-327cc0ccf70d
+		summarizeBy: none
+		sourceColumn: issued_at
+
+		annotation SummarizationSetBy = Automatic
+
 	column issued_by_cutoff
 		dataType: boolean
 		lineageTag: 972096f6-2723-5b82-b315-c7c89b551564
 		summarizeBy: none
 		sourceColumn: issued_by_cutoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispute_cause
+		dataType: string
+		lineageTag: d22e930a-0bb1-5016-86dd-40cca92d58f6
+		summarizeBy: none
+		sourceColumn: dispute_cause
 
 		annotation SummarizationSetBy = Automatic
 
@@ -163,7 +196,7 @@ table FactMarginToday
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactMarginToday.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"date", type date}, {"mtm_altrhein", type number}, {"mtm_dealer", type number}, {"collateral_held", type number}, {"credit_support_amount", type number}, {"shortfall", type number}, {"threshold", type number}, {"mta", Int64.Type}, {"rounding", Int64.Type}, {"action", type text}, {"call_basis", type text}, {"call_amount", type number}, {"undisputed", type number}, {"disputed", type number}, {"issued_by_cutoff", type logical}}, "en-US")
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"date", type date}, {"mtm_altrhein", type number}, {"mtm_dealer", type number}, {"collateral_held", type number}, {"credit_support_amount", type number}, {"shortfall", type number}, {"threshold", type number}, {"mta", Int64.Type}, {"rounding", Int64.Type}, {"action", type text}, {"call_basis", type text}, {"call_amount", type number}, {"undisputed", type number}, {"disputed", type number}, {"collateral_held_dealer_view", type number}, {"cutoff", type text}, {"issued_at", type text}, {"issued_by_cutoff", type logical}, {"dispute_cause", type text}}, "en-US")
 				in
 				    #"Changed Type"
 

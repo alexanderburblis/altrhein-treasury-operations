@@ -4,7 +4,7 @@ Every number on this page is produced by `src/worked_examples.py` and checked by
 
 ## 1. Variation margin call, Dealer D, Tuesday 1 December 2026
 
-CSA: threshold 0, minimum transfer amount CHF 250,000, rounding CHF 10,000 (deliveries up, returns down), eligible collateral CHF cash and Swiss Confederation bonds, MTM tolerance CHF 100,000, Altrhein is valuation agent, call cut-off 13:00 CET.
+CSA: threshold 0, minimum transfer amount CHF 250,000, rounding CHF 10,000 (deliveries up, returns down), eligible collateral CHF cash and Swiss Confederation bonds, MTM tolerance CHF 100,000, Altrhein is valuation agent, call cut-off 13:00.
 
 | Collateral held | Market value | Haircut | Collateral value |
 | --- | ---: | ---: | ---: |

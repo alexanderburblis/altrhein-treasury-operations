@@ -3,9 +3,9 @@
   "name": "91867bbcb41354cba4bb",
   "position": {
     "x": 16,
-    "y": 498,
+    "y": 476,
     "z": 8000,
-    "height": 214,
+    "height": 236,
     "width": 800,
     "tabOrder": 8000
   },
@@ -30,6 +30,21 @@
               "queryRef": "FactExceptions.exception",
               "nativeQueryRef": "exception",
               "displayName": "Exception"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactExceptions"
+                    }
+                  },
+                  "Property": "cause"
+                }
+              },
+              "queryRef": "FactExceptions.cause",
+              "nativeQueryRef": "cause",
+              "displayName": "Cause"
             },
             {
               "field": {
@@ -90,7 +105,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -103,7 +118,20 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

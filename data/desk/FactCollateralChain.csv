@@ -1,0 +1,4 @@
+cpty,movement,type,amount_chf,booked,four_eyes,ssi_check,settlement,statement_match,route,order
+Dealer D,Receive CHF cash,Cash,300000.0,10:42 done,10:46 done,10:46 done,10:57 done,10:58 matched,SIC,1
+Dealer H,Return of posted bonds,Securities,480000.0,10:47 done,10:51 done,10:51 done,10:53 instructed,pending,SIX SIS (MT540),2
+Dealer B,Deliver CHF cash,Cash,420000.0,10:35 done,10:38 done,10:38 done,10:41 done,10:44 matched,MT202 via SIC,3

@@ -3,78 +3,180 @@
   "name": "8eaa66a08cef527096d4",
   "position": {
     "x": 648,
-    "y": 516,
+    "y": 354,
     "z": 10000,
-    "height": 196,
+    "height": 150,
     "width": 616,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactCollateral"
+                      "Entity": "FactCollateralChain"
                     }
                   },
-                  "Property": "asset"
+                  "Property": "cpty"
                 }
               },
-              "queryRef": "FactCollateral.asset",
-              "nativeQueryRef": "asset",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactCollateral"
-                    }
-                  },
-                  "Property": "Collateral Held"
-                }
-              },
-              "queryRef": "FactCollateral.Collateral Held",
-              "nativeQueryRef": "Collateral Held"
+              "queryRef": "FactCollateralChain.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Counterparty"
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactCollateral"
+                      "Entity": "FactCollateralChain"
                     }
                   },
-                  "Property": "Collateral Posted"
+                  "Property": "amount_chf"
                 }
               },
-              "queryRef": "FactCollateral.Collateral Posted",
-              "nativeQueryRef": "Collateral Posted"
+              "queryRef": "FactCollateralChain.amount_chf",
+              "nativeQueryRef": "amount_chf",
+              "displayName": "CHF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralChain"
+                    }
+                  },
+                  "Property": "route"
+                }
+              },
+              "queryRef": "FactCollateralChain.route",
+              "nativeQueryRef": "route",
+              "displayName": "Route"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralChain"
+                    }
+                  },
+                  "Property": "booked"
+                }
+              },
+              "queryRef": "FactCollateralChain.booked",
+              "nativeQueryRef": "booked",
+              "displayName": "Booked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralChain"
+                    }
+                  },
+                  "Property": "four_eyes"
+                }
+              },
+              "queryRef": "FactCollateralChain.four_eyes",
+              "nativeQueryRef": "four_eyes",
+              "displayName": "Four-eyes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralChain"
+                    }
+                  },
+                  "Property": "ssi_check"
+                }
+              },
+              "queryRef": "FactCollateralChain.ssi_check",
+              "nativeQueryRef": "ssi_check",
+              "displayName": "SSI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCollateralChain"
+                    }
+                  },
+                  "Property": "statement_match"
+                }
+              },
+              "queryRef": "FactCollateralChain.statement_match",
+              "nativeQueryRef": "statement_match",
+              "displayName": "Statement"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactCollateralChain"
+                  }
+                },
+                "Property": "cpty"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -96,7 +198,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Collateral held and posted after haircut, CHF'"
+                  "Value": "'Collateral movements: booking to statement'"
                 }
               }
             }

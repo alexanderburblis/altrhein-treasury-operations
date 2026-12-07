@@ -9,6 +9,9 @@ model Model
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
 
+ref table FactRiskRec
+ref table FactCollateralChain
+ref table FactCollateralBalances
 ref table DimCSA
 ref table FactMarginToday
 ref table FactCollateral

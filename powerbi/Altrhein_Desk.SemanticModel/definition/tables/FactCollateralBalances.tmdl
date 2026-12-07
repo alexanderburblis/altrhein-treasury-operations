@@ -1,0 +1,82 @@
+table FactCollateralBalances
+	lineageTag: f9ea1521-de1b-5f56-b852-b70834104f8b
+
+	column cpty
+		dataType: string
+		lineageTag: 13ac9c07-d034-52f1-b8d0-639f24f607d6
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ccy
+		dataType: string
+		lineageTag: 9a7a641e-c27a-5fbe-ab4c-1297cc7cffbf
+		summarizeBy: none
+		sourceColumn: ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: string
+		lineageTag: ede3c775-388f-5bc9-a684-dd6b97dbb394
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: dfa6e7d6-285b-56ed-998e-dfd1373e5ccc
+		summarizeBy: sum
+		sourceColumn: cash_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column bonds_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: b065a888-2303-592c-8f5f-f2c009470b18
+		summarizeBy: sum
+		sourceColumn: bonds_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: 853a2850-51c8-5e69-bbae-84c8f0c7c7d3
+		summarizeBy: sum
+		sourceColumn: total_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: e62a56c2-ed79-5dfa-b220-02b1df3d0626
+		summarizeBy: sum
+		sourceColumn: interest_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column statement
+		dataType: string
+		lineageTag: 4aee0e75-5517-57d6-8b62-090a1b917dbb
+		summarizeBy: none
+		sourceColumn: statement
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCollateralBalances = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactCollateralBalances.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"cpty", type text}, {"ccy", type text}, {"direction", type text}, {"cash_chf", type number}, {"bonds_chf", type number}, {"total_chf", type number}, {"interest_chf", type number}, {"statement", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "1f66bddf276d587a88ca",
   "position": {
-    "x": 961,
+    "x": 772,
     "y": 106,
     "z": 6000,
     "height": 66,
-    "width": 303,
+    "width": 240,
     "tabOrder": 6000
   },
   "visual": {
@@ -21,15 +21,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Breaks Over 5bd"
+                  "Property": "Breaks Margin vs Risk"
                 }
               },
-              "queryRef": "FactRecBreaks.Breaks Over 5bd",
-              "nativeQueryRef": "Breaks Over 5bd",
-              "displayName": "Breaks over 5 business days"
+              "queryRef": "FactRiskRec.Breaks Margin vs Risk",
+              "nativeQueryRef": "Breaks Margin vs Risk",
+              "displayName": "Margin MTM vs risk MTM"
             }
           ]
         }

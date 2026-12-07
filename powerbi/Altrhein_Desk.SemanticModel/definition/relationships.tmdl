@@ -1,3 +1,15 @@
+relationship f82a5062-c436-5633-b72e-6b2c253f7fa1
+	fromColumn: FactRiskRec.cpty
+	toColumn: DimCSA.cpty
+
+relationship b35964ad-01f9-56a0-ad85-ae8f906ad2a8
+	fromColumn: FactCollateralChain.cpty
+	toColumn: DimCSA.cpty
+
+relationship e8569148-f2ae-5a4c-8f7a-cc7bfc397c9b
+	fromColumn: FactCollateralBalances.cpty
+	toColumn: DimCSA.cpty
+
 relationship 81913239-f04f-50e3-91e6-fe3e25212cca
 	fromColumn: FactMarginToday.cpty
 	toColumn: DimCSA.cpty

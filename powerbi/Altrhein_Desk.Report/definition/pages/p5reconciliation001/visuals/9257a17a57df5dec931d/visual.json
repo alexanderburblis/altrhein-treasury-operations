@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9257a17a57df5dec931d",
   "position": {
-    "x": 646,
+    "x": 520,
     "y": 106,
     "z": 5000,
     "height": 66,
-    "width": 303,
+    "width": 240,
     "tabOrder": 5000
   },
   "visual": {
@@ -21,15 +21,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Open Breaks"
+                  "Property": "Breaks Booking vs Counterparty"
                 }
               },
-              "queryRef": "FactRecBreaks.Open Breaks",
-              "nativeQueryRef": "Open Breaks",
-              "displayName": "Open breaks"
+              "queryRef": "FactRiskRec.Breaks Booking vs Counterparty",
+              "nativeQueryRef": "Breaks Booking vs Counterparty",
+              "displayName": "Booking vs counterparty"
             }
           ]
         }

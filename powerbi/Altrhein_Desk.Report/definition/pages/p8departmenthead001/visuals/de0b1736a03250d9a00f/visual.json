@@ -21,15 +21,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactRecBreaks"
+                      "Entity": "FactRiskRec"
                     }
                   },
-                  "Property": "Open Breaks"
+                  "Property": "Risk Rec Breaks"
                 }
               },
-              "queryRef": "FactRecBreaks.Open Breaks",
-              "nativeQueryRef": "Open Breaks",
-              "displayName": "Open rec breaks"
+              "queryRef": "FactRiskRec.Risk Rec Breaks",
+              "nativeQueryRef": "Risk Rec Breaks",
+              "displayName": "Open risk rec breaks"
             }
           ]
         }

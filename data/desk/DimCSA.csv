@@ -1,9 +1,9 @@
 cpty,threshold_cpty,threshold_us,mta,rounding,ia_cpty,ia_us,eligible,valuation_agent,notification_cutoff,mtm_tolerance
-Dealer A,0.0,0.0,500000,100000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,250000.0
-Dealer B,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,100000.0
-Dealer C,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,100000.0
-Dealer D,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,100000.0
-Dealer E,0.0,0.0,500000,50000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,150000.0
-Dealer F,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,100000.0
-Dealer G,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,100000.0
-Dealer H,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00 CET,150000.0
+Dealer A,0.0,0.0,500000,100000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,12:00,250000.0
+Dealer B,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00,100000.0
+Dealer C,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00,100000.0
+Dealer D,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00,100000.0
+Dealer E,0.0,0.0,500000,50000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,10:00,150000.0
+Dealer F,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,12:00,100000.0
+Dealer G,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00,100000.0
+Dealer H,0.0,0.0,250000,10000,0.0,0.0,"CHF cash, Swiss Confederation bond",Altrhein,13:00,150000.0

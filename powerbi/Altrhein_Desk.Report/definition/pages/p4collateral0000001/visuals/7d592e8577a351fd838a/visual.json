@@ -3,9 +3,9 @@
   "name": "7d592e8577a351fd838a",
   "position": {
     "x": 16,
-    "y": 184,
+    "y": 90,
     "z": 8000,
-    "height": 320,
+    "height": 256,
     "width": 1248,
     "tabOrder": 8000
   },
@@ -144,6 +144,36 @@
                       "Entity": "FactMarginToday"
                     }
                   },
+                  "Property": "cutoff"
+                }
+              },
+              "queryRef": "FactMarginToday.cutoff",
+              "nativeQueryRef": "cutoff",
+              "displayName": "Cut-off"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "issued_at"
+                }
+              },
+              "queryRef": "FactMarginToday.issued_at",
+              "nativeQueryRef": "issued_at",
+              "displayName": "Issued"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
                   "Property": "action"
                 }
               },
@@ -195,6 +225,21 @@
               "queryRef": "FactMarginToday.disputed",
               "nativeQueryRef": "disputed",
               "displayName": "Disputed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMarginToday"
+                    }
+                  },
+                  "Property": "dispute_cause"
+                }
+              },
+              "queryRef": "FactMarginToday.dispute_cause",
+              "nativeQueryRef": "dispute_cause",
+              "displayName": "Cause"
             }
           ]
         }
@@ -244,6 +289,19 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -260,7 +318,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Margin run as of 11:00, CHF (+ = collateral to Altrhein \u00b7 deliveries rounded up, returns down \u00b7 Dealer B call on its own MTM)'"
+                  "Value": "'Margin run, CHF (+ = collateral to Altrhein \u00b7 deliveries rounded up, returns down \u00b7 Dealer B and E calls disputed)'"
                 }
               }
             }

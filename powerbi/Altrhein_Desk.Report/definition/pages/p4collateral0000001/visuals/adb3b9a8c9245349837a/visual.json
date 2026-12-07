@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "adb3b9a8c9245349837a",
   "position": {
-    "x": 772,
-    "y": 106,
+    "x": 1011,
+    "y": 36,
     "z": 6000,
-    "height": 66,
-    "width": 240,
+    "height": 48,
+    "width": 123,
     "tabOrder": 6000
   },
   "visual": {
@@ -29,7 +29,7 @@
               },
               "queryRef": "FactDisputes.Disputes 5bd Plus",
               "nativeQueryRef": "Disputes 5bd Plus",
-              "displayName": "Disputes 5+ business days"
+              "displayName": "Aged 5+ bd"
             }
           ]
         }

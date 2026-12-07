@@ -1,0 +1,223 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b59d3d25839651a3a58e",
+  "position": {
+    "x": 448,
+    "y": 184,
+    "z": 10000,
+    "height": 528,
+    "width": 816,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "leg"
+                }
+              },
+              "queryRef": "FactRiskRec.leg",
+              "nativeQueryRef": "leg",
+              "displayName": "Leg"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "trade_id"
+                }
+              },
+              "queryRef": "FactRiskRec.trade_id",
+              "nativeQueryRef": "trade_id",
+              "displayName": "Trade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "cpty"
+                }
+              },
+              "queryRef": "FactRiskRec.cpty",
+              "nativeQueryRef": "cpty",
+              "displayName": "Dealer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "break_type"
+                }
+              },
+              "queryRef": "FactRiskRec.break_type",
+              "nativeQueryRef": "break_type",
+              "displayName": "Break"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "detail"
+                }
+              },
+              "queryRef": "FactRiskRec.detail",
+              "nativeQueryRef": "detail",
+              "displayName": "Detail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "value_chf"
+                }
+              },
+              "queryRef": "FactRiskRec.value_chf",
+              "nativeQueryRef": "value_chf",
+              "displayName": "CHF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRiskRec"
+                    }
+                  },
+                  "Property": "age_bd"
+                }
+              },
+              "queryRef": "FactRiskRec.age_bd",
+              "nativeQueryRef": "age_bd",
+              "displayName": "Age (bd)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactRiskRec"
+                  }
+                },
+                "Property": "leg"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open breaks by leg, value and age'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

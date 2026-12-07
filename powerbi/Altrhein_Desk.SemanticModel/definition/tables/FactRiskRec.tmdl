@@ -1,0 +1,107 @@
+table FactRiskRec
+	lineageTag: 6cbad5d2-cd4e-587e-82e9-41127853d00b
+
+	column leg
+		dataType: string
+		lineageTag: 2be23139-a8c3-58b8-b3a7-9f6d813d2068
+		summarizeBy: none
+		sourceColumn: leg
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_id
+		dataType: string
+		lineageTag: 703d0245-c9d8-5d89-8b4e-bd0ef0cfe7ed
+		summarizeBy: none
+		sourceColumn: trade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpty
+		dataType: string
+		lineageTag: c1a29ce9-3ce5-56ef-9cd3-69f42c3d2939
+		summarizeBy: none
+		sourceColumn: cpty
+
+		annotation SummarizationSetBy = Automatic
+
+	column break_type
+		dataType: string
+		lineageTag: ab922adc-8757-5587-9295-7ceea76068a3
+		summarizeBy: none
+		sourceColumn: break_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: 90523028-d33a-512d-858d-bacc05ba9195
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_chf
+		dataType: double
+		formatString: #,0
+		lineageTag: fdfcd271-d007-580a-9899-8ee0af11ad18
+		summarizeBy: sum
+		sourceColumn: value_chf
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_bd
+		dataType: int64
+		formatString: 0
+		lineageTag: dd5abecb-8335-5ce7-bdf2-10a769f196d2
+		summarizeBy: sum
+		sourceColumn: age_bd
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: ff07cb2b-6653-51f5-9455-410be8677754
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Risk Rec Breaks' = COUNTROWS ( FactRiskRec )
+		formatString: 0
+		lineageTag: c9bcaa72-bb80-588a-8c4b-30f70e24d373
+
+	measure 'Breaks FO vs Booking' = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "1 Front office vs booking" )
+		formatString: 0
+		lineageTag: 3a0e6554-c436-54ec-966b-b42eef75671f
+
+	measure 'Breaks Booking vs Counterparty' = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "2 Booking vs counterparty" )
+		formatString: 0
+		lineageTag: 845f23d1-f555-53ec-9c4a-a8ea2afe188a
+
+	measure 'Breaks Margin vs Risk' = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "3 Margin MTM vs risk MTM" )
+		formatString: 0
+		lineageTag: e03f5ac0-9aa4-570e-b1d0-0900908bd676
+
+	measure 'Risk Rec Value' = SUM ( FactRiskRec[value_chf] )
+		formatString: #,0
+		lineageTag: 7a563925-9d4d-509f-bf40-72419900d0a3
+
+	measure 'Risk Breaks Over 5bd' = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[age_bd] > 5 )
+		formatString: 0
+		lineageTag: ffb65f0d-bb69-58d8-b3b4-41c5406957d8
+
+	measure 'Title Risk Rec' = [Risk Rec Breaks] & " breaks, CHF " & FORMAT ( [Risk Rec Value] / 1e6, "0.00" ) & "m: front office vs booking " & [Breaks FO vs Booking] & " · booking vs counterparty " & [Breaks Booking vs Counterparty] & " · margin MTM vs risk MTM " & [Breaks Margin vs Risk] & " · " & [Risk Breaks Over 5bd] & " older than 5 business days"
+		lineageTag: 4cf502cb-737e-5721-b490-a5bd836da598
+
+	partition FactRiskRec = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\desk\FactRiskRec.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"leg", type text}, {"trade_id", type text}, {"cpty", type text}, {"break_type", type text}, {"detail", type text}, {"value_chf", type number}, {"age_bd", Int64.Type}, {"age_band", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
