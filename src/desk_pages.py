@@ -106,11 +106,11 @@ def morning(t, hist):
 
 # Page 4 ---------------------------------------------------------------------
 def collateral_page(t, hist):
-    calls, disp, hold = t["FactMarginToday"], t["FactDisputes"], t["FactCollateral"]
+    calls, disp = t["FactMarginToday"], t["FactDisputes"]
     old = disp[disp["escalate"]]
     d = calls[calls["cpty"] == dd.EXAMPLE_CPTY].iloc[0]
     sig = (f"{len(old)} disputes open 5+ business days, {mchf(old['amount'].sum())}, escalated (FinfraV Art. 97) · "
-           f"Dealer D call {mchf(d['call_amount'])}: {mchf(d['undisputed'])} received, {mchf(d['disputed'])} disputed (as of 11:00)")
+           f"Dealer E call issued after its 10:00 cut-off (as of 11:00)")
     fig = page("Collateral and margin", sig, 4)
     issued = calls[calls["call_amount"] > 0]
     on_time = issued["issued_by_cutoff"].astype(bool).mean() * 100
@@ -119,62 +119,63 @@ def collateral_page(t, hist):
                 ("Open disputes", f"{len(disp)} · {mchf(disp['amount'].sum())}", False),
                 ("Disputes 5+ business days", f"{len(old)} · {mchf(old['amount'].sum())}", len(old) > 0),
                 ("Margin calls on time, Jul–Nov", f"{m.margin_on_time(hist['FactMarginCalls']):.1f}%", False)])
-    gs = fig.add_gridspec(2, 2, left=0.11, right=0.985, top=0.66, bottom=0.06, hspace=0.3, wspace=0.18, width_ratios=[1.35, 1], height_ratios=[1.1, 1])
+    gs = fig.add_gridspec(2, 2, left=0.05, right=0.985, top=0.66, bottom=0.06, hspace=0.3, wspace=0.12, width_ratios=[1.2, 1], height_ratios=[1.1, 1])
     ax = fig.add_subplot(gs[0, :])
-    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "threshold", "mta", "rounding", "action", "call_amount", "undisputed", "disputed"]].copy()
-    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "threshold", "mta", "rounding", "call_amount", "undisputed", "disputed"]:
+    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "mta", "rounding", "cutoff", "issued_at", "action", "call_amount", "undisputed", "disputed", "dispute_cause"]].copy()
+    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "mta", "rounding", "call_amount", "undisputed", "disputed"]:
         v[ccol] = v[ccol].map(lambda x: f"{x:,.0f}")
-    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Collateral held", "Shortfall", "Threshold", "MTA", "Rounding", "Action", "Call", "Undisputed", "Disputed"]
+    v = v.fillna("")
+    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Held", "Shortfall", "MTA", "Rounding", "Cut-off", "Issued", "Action", "Call", "Undisputed", "Disputed", "Cause"]
     ax.set_title("Margin run as of 11:00, CHF (+ = collateral to Altrhein; deliveries rounded up, returns down; Dealer B call on its own MTM)")
-    table(ax, v, col_w=[0.07, 0.085, 0.085, 0.085, 0.075, 0.065, 0.065, 0.065, 0.12, 0.075, 0.075, 0.075], fs=7.6)
+    table(ax, v, col_w=[0.06, 0.07, 0.07, 0.07, 0.065, 0.055, 0.055, 0.042, 0.042, 0.09, 0.065, 0.065, 0.06, 0.12], fs=7.2)
     ax = fig.add_subplot(gs[1, 0])
     dd_ = disp.sort_values("age_bd")
-    ax.barh(dd_["cpty"] + " (" + dd_["opened"].map(lambda d: d.strftime("%d %b")) + ")", dd_["amount"] / 1e6, color=[RED if e else BLUE for e in dd_["escalate"]])
-    for y, (a, age) in enumerate(zip(dd_["amount"], dd_["age_bd"])):
-        ax.text(a / 1e6 + 0.01, y, f"{age} bd", va="center", fontsize=8)
-    ax.set_title("Open disputes as of 11:00, CHF m (label: age in business days, red = escalated)")
+    ax.barh(dd_["cpty"], dd_["amount"] / 1e6, color=[RED if e else BLUE for e in dd_["escalate"]])
+    for y, (a, age, cause) in enumerate(zip(dd_["amount"], dd_["age_bd"], dd_["cause"])):
+        ax.text(a / 1e6 + 0.01, y, f"{a / 1e3:,.0f}k · {age} bd · {cause}", va="center", fontsize=8)
+    ax.set_xlim(0, dd_["amount"].max() / 1e6 * 1.9)
+    ax.set_title("Open disputes by cause, CHF m (label: amount and age, red = escalated)")
     ax = fig.add_subplot(gs[1, 1])
-    h = hold.assign(side=hold["collateral_value"].map(lambda x: "Held by Altrhein" if x > 0 else "Posted by Altrhein"))
-    g = h.groupby(["asset", "side"])["collateral_value"].sum().abs().unstack(fill_value=0) / 1e6
-    g.plot(kind="bar", ax=ax, color=[NAVY, LIGHT], width=0.6, rot=0)
-    for cont in ax.containers:
-        ax.bar_label(cont, fmt="%.1f", fontsize=8)
-    ax.legend(frameon=False, fontsize=8); ax.set_xlabel("")
-    ax.set_title("Collateral by type after haircut, CHF m")
+    ch = t["FactCollateralChain"][["cpty", "amount_chf", "route", "booked", "four_eyes", "ssi_check", "statement_match"]].copy()
+    ch["amount_chf"] = ch["amount_chf"].map(lambda x: f"{x:,.0f}")
+    ch.columns = ["Dealer", "CHF", "Route", "Booked", "Four-eyes", "SSI", "Statement"]
+    ax.axis("off")
+    ax.set_title("Collateral movements: booking, four-eyes, SSI, settlement, statement")
+    table(ax, ch, col_w=[0.11, 0.1, 0.2, 0.14, 0.14, 0.14, 0.17], fs=7.6)
     fig.savefig(OUT / "desk_4_collateral.png", facecolor="white"); plt.close(fig)
 
 
 # Page 5 ---------------------------------------------------------------------
 def recon_page(t):
-    rec, freq = t["FactRecTrades"], t["FactRecFrequency"]
-    br = rec[rec["status"] != "Matched"]
-    sig = (f"{len(br)} breaks across {br['cpty'].nunique()} dealers, {int((br['age_bd'] > 5).sum())} older than 5 business days · "
-           f"D-IRS-07 explains Dealer D's dispute (coupon settling today) · Dealer A at 512 trades: compression check due")
-    fig = page("Portfolio reconciliation", sig, 5)
-    cards(fig, [("Trades reconciled", f"{len(rec):,}", False), ("Matched", f"{(rec['status'] == 'Matched').mean():.1%}", False),
-                ("Open breaks", f"{len(br)}", True), ("Breaks > 5 business days", f"{int((br['age_bd'] > 5).sum())}", (br['age_bd'] > 5).any()),
-                ("Dealers on daily rec (policy)", f"{len(freq)} of {len(freq)}", False)])
-    gs = fig.add_gridspec(2, 2, left=0.05, right=0.985, top=0.66, bottom=0.06, hspace=0.45, wspace=0.3, width_ratios=[1, 1.3])
+    rr, freq = t["FactRiskRec"], t["FactRecFrequency"]
+    legs = rr.groupby("leg").size()
+    old = int((rr["age_bd"] > 5).sum())
+    sig = (f"{len(rr)} breaks, CHF {rr['value_chf'].sum() / 1e6:.2f}m: front office vs booking {legs.iloc[0]} · booking vs counterparty {legs.iloc[1]} · "
+           f"margin MTM vs risk MTM {legs.iloc[2]} · {old} older than 5 business days")
+    fig = page("OTC risk reconciliation: front office vs booking vs counterparty", sig, 5)
+    cards(fig, [("Open breaks, all legs", f"{len(rr)}", True), ("Front office vs booking", f"{legs.iloc[0]}", False),
+                ("Booking vs counterparty", f"{legs.iloc[1]}", False), ("Margin MTM vs risk MTM", f"{legs.iloc[2]}", False),
+                ("Over 5 business days", f"{old}", old > 0)])
+    gs = fig.add_gridspec(2, 2, left=0.08, right=0.985, top=0.66, bottom=0.06, hspace=0.45, wspace=0.1, width_ratios=[1, 2.1])
     ax = fig.add_subplot(gs[0, 0])
-    s = br.groupby(["cpty", "status"]).size().unstack(fill_value=0)
-    s.plot(kind="barh", stacked=True, ax=ax, color=[RED, AMBER, BLUE, NAVY, GREY][: s.shape[1]], width=0.6)
-    ax.legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(1.0, 1.0)); ax.set_ylabel("")
-    ax.set_title("Breaks by dealer and type")
+    s_ = rr.groupby(["leg", "age_band"]).size().unstack(fill_value=0)
+    s_ = s_[[c for c in ["Today", "1-2 bd", "3-5 bd", "Over 5 bd"] if c in s_.columns]]
+    s_.index = ["FO vs booking", "Booking vs\ncounterparty", "Margin MTM\nvs risk MTM"][: len(s_)]
+    s_.plot(kind="barh", stacked=True, ax=ax, color=[NAVY, BLUE, AMBER, RED][: s_.shape[1]], width=0.6)
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right"); ax.set_ylabel(""); ax.invert_yaxis()
+    ax.set_title("Breaks by leg and age")
     ax = fig.add_subplot(gs[1, 0])
-    f = freq[["cpty", "outstanding", "finfrag_minimum", "altrhein_policy", "compression_check"]].copy()
-    f["compression_check"] = f["compression_check"].map({True: "Due", False: "-"})
-    f.columns = ["Dealer", "Outstanding", "FinfraV Art. 96 minimum", "Altrhein policy", "Compression"]
-    ax.set_title("Reconciliation frequency: legal minimum vs policy")
-    table(ax, f, col_w=[0.15, 0.15, 0.27, 0.25, 0.16], fs=8)
+    f = freq[["cpty", "outstanding", "finfrag_minimum", "altrhein_policy"]].copy()
+    f.columns = ["Dealer", "Trades", "FinfraV Art. 96 minimum", "Policy"]
+    ax.set_title("Counterparty leg: frequency, legal minimum vs policy")
+    table(ax, f, col_w=[0.18, 0.14, 0.36, 0.3], fs=8)
     ax = fig.add_subplot(gs[:, 1])
-    v = br.sort_values(["age_bd"], ascending=False)[["trade_id", "cpty", "status", "field", "mtm_diff", "age_bd"]].copy()
-    v["mtm_diff"] = v["mtm_diff"].map(lambda x: "" if pd.isna(x) else f"{x:,.0f}")
-    v["age_bd"] = v["age_bd"].map(lambda x: f"{int(x)}")
-    v["next"] = v.apply(lambda r: "Fixed today: valuation convention" if r["trade_id"] == "D-IRS-07" else
-                        ("Escalate to dealer static data" if int(r["age_bd"]) > 5 else "Chase dealer"), axis=1)
-    v.columns = ["Trade", "Dealer", "Status", "Field", "MTM diff", "Age bd", "Next step"]
-    ax.set_title("Open breaks, oldest first")
-    table(ax, v, col_w=[0.1, 0.1, 0.22, 0.08, 0.1, 0.07, 0.3], fs=8)
+    v = rr[["leg", "trade_id", "cpty", "break_type", "detail", "value_chf", "age_bd"]].copy()
+    v["leg"] = v["leg"].str.split(" ", n=1).str[1]
+    v["value_chf"] = v["value_chf"].map(lambda x: f"{x:,.0f}")
+    v.columns = ["Leg", "Trade", "Dealer", "Break", "Detail", "CHF", "Age bd"]
+    ax.set_title("Open breaks by leg, value and age")
+    table(ax, v, col_w=[0.17, 0.07, 0.07, 0.17, 0.39, 0.08, 0.05], fs=7.2)
     fig.savefig(OUT / "desk_5_reconciliation.png", facecolor="white"); plt.close(fig)
 
 
@@ -188,7 +189,7 @@ def head_page(t, hist):
     sig = f"{n_action} of 8 FinfraG risk-mitigation controls need action today · Dealer F confirmations and 3 aged disputes are the recurring items"
     fig = page("Department Head pack", sig, 8)
     cards(fig, [("Controls on track", f"{8 - n_action} of 8", False), ("Open disputes", f"{len(disp)} · {mchf(disp['amount'].sum())}", False),
-                ("Open rec breaks", f"{int((rec['status'] != 'Matched').sum())}", False),
+                ("Open risk rec breaks", f"{len(t['FactRiskRec'])}", False),
                 ("Lifecycle events not ready", f"{int((lc['status'] != 'Ready').sum())}", True),
                 ("Margin calls on time, Jul–Nov", f"{m.margin_on_time(hist['FactMarginCalls']):.1f}%", False)])
     gs = fig.add_gridspec(2, 2, left=0.03, right=0.985, top=0.66, bottom=0.06, hspace=0.42, wspace=0.14, width_ratios=[1.55, 1], height_ratios=[1.25, 1])
@@ -197,17 +198,18 @@ def head_page(t, hist):
     table(ax, pd.DataFrame(status, columns=["Duty", "Source", "Today", "Status"]), col_w=[0.2, 0.2, 0.48, 0.1], flag_col="Status", fs=8.2)
     ax = fig.add_subplot(gs[1, 0])
     ax.set_title("Exceptions needing a decision today")
-    ex = dd.exceptions().drop(columns="order").rename(columns={"exception": "Exception", "owner": "Owner", "due": "By"})
-    table(ax, ex, col_w=[0.62, 0.2, 0.14], fs=8.2)
+    ex = dd.exceptions().drop(columns="order").rename(columns={"exception": "Exception", "cause": "Cause", "owner": "Owner", "due": "By"})
+    table(ax, ex, col_w=[0.5, 0.2, 0.17, 0.11], fs=7.8)
     ax = fig.add_subplot(gs[0, 1])
-    legal = m.confirmed_within_deadline(hist["FactConfirmations"]).reindex(conf.index)
-    yy = range(len(conf))
-    ax.barh([i + 0.2 for i in yy], legal.values, 0.4, color=[RED if x < 100 else NAVY for x in legal.values], label="FinfraV Art. 95 deadline (2 bd)")
-    ax.barh([i - 0.2 for i in yy], conf.values, 0.4, color=LIGHT, label="Internal target (T+1)")
-    ax.set_yticks(list(yy)); ax.set_yticklabels(conf.index); ax.set_xlim(0, 105)
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=NAVY, label="FinfraV Art. 95 deadline, 2 bd (red: below 100%)"), Patch(color=LIGHT, label="Internal target, T+1")],
-              frameon=False, fontsize=7.5, loc="lower right")
+    legal = m.confirmed_within_deadline(hist["FactConfirmations"]).sort_values()
+    t1 = conf.reindex(legal.index)
+    xx = range(len(legal))
+    ax.bar(xx, legal.values, 0.6, color=[RED if v < 100 else BLUE for v in legal.values], label="FinfraV Art. 95 deadline, 2 bd")
+    ax.scatter(xx, t1.values, color=NAVY, zorder=3, s=22, label="Internal target, T+1")
+    for i, v in enumerate(legal.values):
+        ax.text(i, v + 2, f"{v:.0f}%", ha="center", fontsize=7.5)
+    ax.set_xticks(list(xx)); ax.set_xticklabels([c.replace("Dealer ", "") for c in legal.index]); ax.set_ylim(0, 112)
+    ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
     ax.set_title("Confirmations matched in time, Jul–Nov, %")
     ax = fig.add_subplot(gs[1, 1])
     fr = m.fail_rate_by_month(hist["FactSettlements"])

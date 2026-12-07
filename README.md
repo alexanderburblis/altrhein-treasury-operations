@@ -14,10 +14,10 @@ How the treasury operations desk of a Basel private bank runs its day: cash and 
 | --- | --- | --- | --- |
 | 07:30 | Nostro statements in (camt.053); cash position by currency | All statements received; opening balances tie to yesterday's close | Statements received by 07:30 |
 | 08:30 | SARON, €STR and SOFR fixings; today's resets and payments | Every flow due today and tomorrow confirmed and funded | Events not ready |
-| 09:30 | Confirmation matching; unmatched trades chased | Deadline per FinfraV Art. 95 | Share confirmed in time |
-| 10:00 | MTM in; margin calls calculated, issued and received; disputes logged | Calls out before the CSA cut-off; undisputed amounts settle the same day | Calls on time; disputes by age |
-| 11:00 | Repo and securities-lending settlements (SIX SIS), recalls, margin maintenance | Collateral after haircut covers cash plus accrued interest | Fails by counterparty |
-| Afternoon | SIC and CLS cut-offs; settlement fails; reconciliation breaks worked | Breaks aged; disputes escalated from day 5 | Breaks > 5 business days |
+| 09:30 | Confirmations via SWIFT MT300 / MT320 / MT360-361 and MarkitWire-style affirmation; unmatched trades chased | Deadline per FinfraV Art. 95 | Share confirmed within the legal deadline and the internal T+1 target |
+| 10:00 | MTM in; margin calls calculated, issued and received; disputes logged with a cause | Calls out before each CSA's notification cut-off; undisputed amounts settle the same day | Calls before cut-off; disputes by age, value and cause |
+| 11:00 | Collateral booked, four-eyes release, SSI checked, MT202 / SIX SIS instruction; repo and securities-lending settlements, recalls, margin maintenance | Every movement matched on the nostro or custody statement | Movements matched; fails by counterparty |
+| Afternoon | SIC and CLS cut-offs; three-way OTC risk reconciliation: front office, booking, counterparty | Breaks aged; disputes escalated from day 5 | Breaks by leg, age and value |
 | 17:00 | End of day: KPIs and exceptions to the Department Head | Every exception has an owner and a date | Controls on track |
 
 ## The worked example: one margin call from MTM to closed dispute
@@ -38,6 +38,13 @@ All steps and the other examples (IRS coupon with SARON compounded in arrears, M
 
 ![Collateral and margin](charts/desk_4_collateral.png)
 
+## Collateral operations and the three-way risk reconciliation
+
+- **Disputes with a cause.** Every open dispute carries a cause and the arithmetic behind its amount: Dealer E applies 0.5% instead of the CSA's 4% haircut to CHF 11.7m of 5y+ Confederation bonds (11.7m × 3.5% = 409,500, less the MTM difference, rounded to CHF 50k: CHF 400,000 short); Dealer G's CHF 210,000 is trade G-9001, booked to the wrong counterparty; Dealer H's CHF 180,000 is a return call not yet settled.
+- **Cut-offs per CSA.** Dealer E's notification cut-off is 10:00, so its 10:40 call is late; Dealer D's is 13:00.
+- **From booking to statement.** Dealer D's CHF 300,000 receipt, Dealer H's CHF 480,000 return and the CHF 420,000 paid to Dealer B are each booked, released under four eyes, checked against standing settlement instructions, settled via SIC (MT202) or SIX SIS and matched on the statement. Interest on cash collateral is accrued at SARON flat and the monthly statement agreed with each dealer.
+- **Three-way OTC risk reconciliation.** Front-office risk vs booking (trade missing, notional and date mismatch, MTM source), booking vs counterparty (the FinfraV Art. 96 portfolio reconciliation) and the MTM used for margin vs the MTM in risk, with breaks by leg, age and value.
+
 ## Controls and the Swiss rules behind them
 
 | Duty | Source | Rule | Desk control |
@@ -53,7 +60,7 @@ All steps and the other examples (IRS coupon with SARON compounded in arrears, M
 
 Where EMIR differs (relevant for EU group entities): confirmation T+1 for financial counterparties, disputes over EUR 15m open 15 business days reported to the regulator, both counterparties report.
 
-![Portfolio reconciliation](charts/desk_5_reconciliation.png)
+![OTC risk reconciliation](charts/desk_5_reconciliation.png)
 
 ![Morning desk overview](charts/desk_1_morning.png)
 
@@ -70,12 +77,14 @@ The control pack over five months finds five planted issues, each caught by its 
 | DimCSA | Threshold, MTA, rounding, independent amounts, eligible collateral, valuation agent, cut-off, MTM tolerance per dealer |
 | FactBook / FactDealerValuation | Outstanding OTC trades with Altrhein's and each dealer's valuation |
 | FactRecTrades / FactRecFrequency | Trade-level reconciliation results and the FinfraV frequency per dealer |
-| FactMarginToday / FactCollateral / FactDisputes | Today's margin run, collateral held and posted after haircut, dispute log |
+| FactRiskRec | Three-way OTC risk reconciliation breaks by leg, value and age |
+| FactMarginToday / FactCollateral / FactDisputes | Today's margin run with CSA terms and cut-offs, collateral held and posted after haircut, dispute log with causes |
+| FactCollateralMovements / FactCollateralChain / FactCollateralInterest / FactCollateralBalances | Collateral settlement chain, interest on cash collateral, balances by counterparty, type and currency |
 | FactLifecycle / FactCash | Events due today and tomorrow, cash by currency and statement status |
 | DimControls | FinfraG duties mapped to controls and KPIs |
 | FactTrades, FactConfirmations, FactPortfolioRecon, FactNostroBreaks, FactMarginCalls, FactSettlements, FactCashflows | July–November history |
 
-The tables are a star schema around the counterparty. The Power BI report (`powerbi/Altrhein_Desk.pbip`) is built on them: morning overview, collateral and margin, portfolio reconciliation and the Department Head pack, each page titled by the signal it shows. Open it in Power BI Desktop, set the `DataFolder` parameter to this repository's `data` folder and refresh. Screenshots of the four pages are in [powerbi/README.md](powerbi/README.md).
+The tables are a star schema around the counterparty. The Power BI report (`powerbi/Altrhein_Desk.pbip`) is built on them: morning overview, collateral and margin, OTC risk reconciliation and the Department Head pack, each page titled by the signal it shows. Open it in Power BI Desktop, set the `DataFolder` parameter to this repository's `data` folder and refresh. Screenshots of the four pages are in [powerbi/README.md](powerbi/README.md).
 
 ## Run
 

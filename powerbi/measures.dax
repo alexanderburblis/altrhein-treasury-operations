@@ -60,3 +60,11 @@ Title Reconciliation =
 Title Morning =
     FORMAT ( [Events Not Ready], "0" ) & " lifecycle events need action · "
         & FORMAT ( [Statements Received], "0" ) & " of " & FORMAT ( COUNTROWS ( FactCash ), "0" ) & " statements in at 07:30"
+
+// ---- Three-way OTC risk reconciliation (FactRiskRec) ----------------------------
+Risk Rec Breaks              = COUNTROWS ( FactRiskRec )
+Breaks FO vs Booking         = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "1 Front office vs booking" )
+Breaks Booking vs Counterparty = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "2 Booking vs counterparty" )
+Breaks Margin vs Risk        = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = "3 Margin MTM vs risk MTM" )
+Risk Rec Value               = SUM ( FactRiskRec[value_chf] )
+Risk Breaks Over 5bd         = CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[age_bd] > 5 )

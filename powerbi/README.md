@@ -9,8 +9,8 @@ Power BI project (PBIP: TMDL semantic model and PBIR report) for the desk on 1 D
 | Page | Desk question | Main visuals |
 | --- | --- | --- |
 | 1 Morning desk overview | Are we funded and ready for today and tomorrow? | Statement check, EOD vs forecast by currency, lifecycle events with confirmed and funded status |
-| 4 Collateral and margin | Did every call go out on time, and what is disputed? | Margin run by counterparty, disputes by age and value, collateral by type |
-| 5 Portfolio reconciliation | Where do we disagree with dealers, and for how long? | Breaks by dealer and type, frequency vs FinfraV Art. 96, open breaks oldest first |
+| 4 Collateral and margin | Did every call go out before its CSA's cut-off, what is disputed and why, and has every movement settled? | Margin run with CSA terms and cut-offs, disputes with cause and derivation, settlement chain, balances and collateral interest |
+| 5 OTC risk reconciliation | Where do front office, booking and the counterparty disagree, and for how long? | Breaks by leg and age, frequency vs FinfraV Art. 96, open breaks by leg, value and age |
 | 8 Department Head pack | Which FinfraG controls need action today? | Control status, exceptions with owner, confirmation and fail-rate trends |
 
 ## The pages in Power BI Desktop
@@ -19,5 +19,5 @@ Captured after a refresh on the data in `data/` (desk day Tuesday 1 December 202
 
 ![Morning desk overview](../charts/powerbi_1_morning.png)
 ![Collateral and margin](../charts/powerbi_4_collateral.png)
-![Portfolio reconciliation](../charts/powerbi_5_reconciliation.png)
+![OTC risk reconciliation](../charts/powerbi_5_reconciliation.png)
 ![Department Head pack](../charts/powerbi_8_department_head.png)

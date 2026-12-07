@@ -22,6 +22,8 @@ SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
 NAVY, RED, BLUE, LIGHT = "#17365D", "#C0392B", "#2E75B6", "#9DC3E6"
 
 TABLES = {  # table: csv path relative to the data folder
+    "FactRiskRec": "desk/FactRiskRec.csv", "FactCollateralChain": "desk/FactCollateralChain.csv",
+    "FactCollateralBalances": "desk/FactCollateralBalances.csv",
     "DimCSA": "desk/DimCSA.csv", "FactMarginToday": "desk/FactMarginToday.csv", "FactCollateral": "desk/FactCollateral.csv",
     "FactDisputes": "desk/FactDisputes.csv", "FactRecTrades": "desk/FactRecTrades.csv", "FactRecBreaks": "desk/FactRecBreaks.csv",
     "FactRecFrequency": "desk/FactRecFrequency.csv", "FactLifecycle": "desk/FactLifecycle.csv", "FactCash": "desk/FactCash.csv",
@@ -29,7 +31,7 @@ TABLES = {  # table: csv path relative to the data folder
     "FactConfirmations": "FactConfirmations.csv", "FactSettlements": "FactSettlements.csv", "FactMarginCalls": "FactMarginCalls.csv",
 }
 DATE_COLS = {"date", "opened", "value_date", "trade_date", "matched_date", "settle_date", "call_date"}
-RELATED = ["FactMarginToday", "FactCollateral", "FactDisputes", "FactRecTrades", "FactRecBreaks", "FactRecFrequency",
+RELATED = ["FactRiskRec", "FactCollateralChain", "FactCollateralBalances", "FactMarginToday", "FactCollateral", "FactDisputes", "FactRecTrades", "FactRecBreaks", "FactRecFrequency",
            "FactLifecycle", "FactConfirmations", "FactMarginCalls"]
 
 MEASURES = {
@@ -46,11 +48,20 @@ MEASURES = {
         ("Open Dispute Value", "SUM ( FactDisputes[amount] )", "#,0"),
         ("Disputes 5bd Plus", "CALCULATE ( COUNTROWS ( FactDisputes ), FactDisputes[age_bd] >= 5 )", "0"),
         ("Disputes 5bd Plus Value", "CALCULATE ( SUM ( FactDisputes[amount] ), FactDisputes[age_bd] >= 5 )", "#,0"),
-        ("Title Collateral", '[Disputes 5bd Plus] & " disputes open 5+ business days, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated (FinfraV Art. 97) · Dealer D call CHF 580k: CHF 300k received, CHF 280k disputed (as of 11:00)"', None),
+        ("Title Collateral", '[Disputes 5bd Plus] & " disputes 5+ bd, CHF " & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated · Dealer E call after its 10:00 cut-off"', None),
     ],
     "FactRecTrades": [
         ("Trades Reconciled", "COUNTROWS ( FactRecTrades )", "#,0"),
         ("Matched %", "DIVIDE ( CALCULATE ( COUNTROWS ( FactRecTrades ), FactRecTrades[status] = \"Matched\" ), COUNTROWS ( FactRecTrades ) )", "0.0%"),
+    ],
+    "FactRiskRec": [
+        ("Risk Rec Breaks", "COUNTROWS ( FactRiskRec )", "0"),
+        ("Breaks FO vs Booking", "CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = \"1 Front office vs booking\" )", "0"),
+        ("Breaks Booking vs Counterparty", "CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = \"2 Booking vs counterparty\" )", "0"),
+        ("Breaks Margin vs Risk", "CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[leg] = \"3 Margin MTM vs risk MTM\" )", "0"),
+        ("Risk Rec Value", "SUM ( FactRiskRec[value_chf] )", "#,0"),
+        ("Risk Breaks Over 5bd", "CALCULATE ( COUNTROWS ( FactRiskRec ), FactRiskRec[age_bd] > 5 )", "0"),
+        ("Title Risk Rec", '[Risk Rec Breaks] & " breaks, CHF " & FORMAT ( [Risk Rec Value] / 1e6, "0.00" ) & "m: front office vs booking " & [Breaks FO vs Booking] & " · booking vs counterparty " & [Breaks Booking vs Counterparty] & " · margin MTM vs risk MTM " & [Breaks Margin vs Risk] & " · " & [Risk Breaks Over 5bd] & " older than 5 business days"', None),
     ],
     "FactRecBreaks": [
         ("Open Breaks", "COUNTROWS ( FactRecBreaks )", "0"),
@@ -157,8 +168,8 @@ def title(text):
 
 
 class Page:
-    def __init__(self, name, display):
-        self.name, self.display, self.visuals, self.z = name, display, [], 1000
+    def __init__(self, name, display, height=720):
+        self.name, self.display, self.visuals, self.z, self.height = name, display, [], 1000, height
 
     def add(self, visual_type, x, y, w, h, query, objects=None, container=None, sort=None):
         vid = uuid.uuid5(NS, f"{self.name}/{len(self.visuals)}").hex[:20]
@@ -178,18 +189,20 @@ class Page:
             v["visual"]["visualContainerObjects"] = container
         self.visuals.append(v); self.z += 1000
 
-    def header(self, heading, title_measure_table, title_measure):
-        self.add("textbox", 16, 8, 1248, 44, None, objects={"general": [{"properties": {"paragraphs": [
-            {"textRuns": [{"value": heading, "textStyle": {"fontWeight": "bold", "fontSize": "20pt", "color": NAVY}}]}]}}]})
-        self.add("card", 16, 50, 1248, 50, {"Values": {"projections": [proj(title_measure_table, title_measure, True)]}},
+    def header(self, heading, title_measure_table, title_measure, compact=False):
+        y2, h2, fsz = (36, 48, "18pt") if compact else (50, 50, "20pt")
+        cw = 600 if compact else 1248
+        self.add("textbox", 16, 2 if compact else 8, 1248, 36 if compact else 44, None, objects={"general": [{"properties": {"paragraphs": [
+            {"textRuns": [{"value": heading, "textStyle": {"fontWeight": "bold", "fontSize": fsz, "color": NAVY}}]}]}}]})
+        self.add("card", 16, y2, cw, h2, {"Values": {"projections": [proj(title_measure_table, title_measure, True)]}},
                  objects={"labels": [{"properties": {"color": {"solid": {"color": lit(f"'{RED}'")}}, "fontSize": lit("12D"),
                                                      "wordWrap": lit("true")}}],
                           "categoryLabels": [{"properties": {"show": lit("false")}}]})
 
-    def cards(self, items, y=106, h=66):
-        w = (1248 - 12 * (len(items) - 1)) / len(items)
+    def cards(self, items, y=106, h=66, x0=16, width=1248, gap=12):
+        w = (width - gap * (len(items) - 1)) / len(items)
         for i, (t, m, label) in enumerate(items):
-            self.add("cardVisual", int(16 + i * (w + 12)), y, int(w), h, {"Data": {"projections": [proj(t, m, True, label)]}})
+            self.add("cardVisual", int(x0 + i * (w + gap)), y, int(w), h, {"Data": {"projections": [proj(t, m, True, label)]}})
 
     def chart(self, kind, x, y, w, h, cat, ys, heading, series=None, color=None, sort=None):
         q = {"Category": {"projections": [dict(proj(*cat), active=True)]},
@@ -201,10 +214,25 @@ class Page:
             obj["dataPoint"] = [{"properties": {"fill": {"solid": {"color": lit(f"'{color}'")}}}}]
         self.add(kind, x, y, w, h, q, objects=obj, container=title(heading), sort=sort)
 
-    def table(self, x, y, w, h, cols, heading, sort=None, font=9):
+    def table(self, x, y, w, h, cols, heading, sort=None, font=9, wrap=False, widths=None):
         q = {"Values": {"projections": [proj(c[0], c[1], False, c[2] if len(c) > 2 else None) for c in cols]}}
         fs = {"properties": {"fontSize": lit(f"{font}D")}}
-        self.add("tableEx", x, y, w, h, q, objects={"columnHeaders": [fs], "values": [fs]}, container=title(heading), sort=sort)
+        vals = {"properties": {"fontSize": lit(f"{font}D"), "wordWrap": lit("true")}} if wrap else fs
+        grid = {"properties": {"rowPadding": lit("2D")}}
+        obj = {"columnHeaders": [fs], "values": [vals], "grid": [grid]}
+        if widths:
+            ent = cols[0][0]
+            obj["columnWidth"] = [{"properties": {"value": lit(f"{px}D")}, "selector": {"metadata": f"{ent}.{c}"}} for c, px in widths.items()]
+        self.add("tableEx", x, y, w, h, q, objects=obj, container=title(heading), sort=sort)
+
+    def combo(self, x, y, w, h, cat, col, line, heading, sort=None):
+        """Columns for one measure, the other as markers only (no connecting line)."""
+        q = {"Category": {"projections": [dict(proj(*cat), active=True)]},
+             "Y": {"projections": [proj(*col)]}, "Y2": {"projections": [proj(*line)]}}
+        obj = {"labels": [{"properties": {"show": lit("true"), "labelPosition": lit("'OutsideEnd'")}}],
+               "lineStyles": [{"properties": {"strokeWidth": lit("0D"), "showMarker": lit("true"), "markerSize": lit("6D")}}],
+               "dataPoint": [{"properties": {"fill": {"solid": {"color": lit(f"'{BLUE}'")}}}}]}
+        self.add("lineClusteredColumnComboChart", x, y, w, h, q, objects=obj, container=title(heading), sort=sort)
 
 
 def pages() -> list[Page]:
@@ -223,50 +251,64 @@ def pages() -> list[Page]:
                                  ("FactLifecycle", "status", "Status")],
              "Lifecycle events today and tomorrow: confirmed and funded?", sort=("FactLifecycle", "value_date", False, "Ascending"))
 
-    p4 = Page("p4collateral0000001", "4 Collateral and margin")
-    p4.header("Collateral and margin", "FactDisputes", "Title Collateral")
-    p4.cards([("FactMarginToday", "Calls Issued", "Calls issued"), ("FactMarginToday", "Calls Before Cutoff %", "Issued before CSA cut-off"),
-              ("FactDisputes", "Open Disputes", "Open disputes"), ("FactDisputes", "Disputes 5bd Plus", "Disputes 5+ business days"),
-              ("FactMarginCalls", "Margin Calls On Time %", "Calls on time Jul–Nov")])
-    p4.table(16, Y0, 1248, 320, [("FactMarginToday", "cpty", "Counterparty"), ("FactMarginToday", "mtm_altrhein", "MTM Altrhein"),
+    p4 = Page("p4collateral0000001", "4 Collateral and margin", height=760)
+    p4.header("Collateral and margin · as of 11:00", "FactDisputes", "Title Collateral", compact=True)
+    p4.cards([("FactMarginToday", "Calls Issued", "Calls issued"), ("FactMarginToday", "Calls Before Cutoff %", "Cut-off met"),
+              ("FactDisputes", "Open Disputes", "Disputes"), ("FactDisputes", "Disputes 5bd Plus", "Aged 5+ bd"),
+              ("FactMarginCalls", "Margin Calls On Time %", "Hist. on time")], y=36, h=48, x0=624, width=640, gap=6)
+    p4.table(16, 90, 1248, 256, [("FactMarginToday", "cpty", "Counterparty"), ("FactMarginToday", "mtm_altrhein", "MTM Altrhein"),
                                  ("FactMarginToday", "mtm_dealer", "MTM dealer"), ("FactMarginToday", "collateral_held", "Collateral held"),
                                  ("FactMarginToday", "shortfall", "Shortfall"), ("FactMarginToday", "threshold", "Threshold"),
-                                 ("FactMarginToday", "mta", "MTA"), ("FactMarginToday", "rounding", "Rounding"), ("FactMarginToday", "action", "Action"),
-                                 ("FactMarginToday", "call_amount", "Call"), ("FactMarginToday", "undisputed", "Undisputed"),
-                                 ("FactMarginToday", "disputed", "Disputed")],
-             "Margin run as of 11:00, CHF (+ = collateral to Altrhein · deliveries rounded up, returns down · Dealer B call on its own MTM)",
+                                 ("FactMarginToday", "mta", "MTA"), ("FactMarginToday", "rounding", "Rounding"),
+                                 ("FactMarginToday", "cutoff", "Cut-off"), ("FactMarginToday", "issued_at", "Issued"),
+                                 ("FactMarginToday", "action", "Action"), ("FactMarginToday", "call_amount", "Call"),
+                                 ("FactMarginToday", "undisputed", "Undisputed"), ("FactMarginToday", "disputed", "Disputed"),
+                                 ("FactMarginToday", "dispute_cause", "Cause")],
+             "Margin run, CHF (+ = collateral to Altrhein · deliveries rounded up, returns down · Dealer B and E calls disputed)",
              sort=("FactMarginToday", "cpty", False, "Ascending"))
-    p4.chart("clusteredColumnChart", 16, Y0 + 332, 620, 196, ("FactDisputes", "cpty"), [("FactDisputes", "Open Dispute Value", True)],
-             "Open disputes as of 11:00, CHF (escalated from 5 business days)", color=RED, sort=("FactDisputes", "Open Dispute Value", True, "Descending"))
-    p4.chart("clusteredColumnChart", 648, Y0 + 332, 616, 196, ("FactCollateral", "asset"), [("FactCollateral", "Collateral Held", True), ("FactCollateral", "Collateral Posted", True)],
-             "Collateral held and posted after haircut, CHF")
+    p4.table(16, 354, 624, 398, [("FactDisputes", "cpty", "Counterparty"), ("FactDisputes", "cause", "Cause"), ("FactDisputes", "amount", "CHF"),
+                                 ("FactDisputes", "age_bd", "Age (bd)"), ("FactDisputes", "derivation", "How the amount is derived")],
+             "Open disputes and their causes (escalated from 5 business days)", sort=("FactDisputes", "age_bd", False, "Descending"), font=8, wrap=True,
+             widths={"cpty": 62, "cause": 118, "amount": 58, "age_bd": 42, "derivation": 300})
+    p4.table(648, 354, 616, 150, [("FactCollateralChain", "cpty", "Counterparty"), ("FactCollateralChain", "amount_chf", "CHF"),
+                                  ("FactCollateralChain", "route", "Route"), ("FactCollateralChain", "booked", "Booked"),
+                                  ("FactCollateralChain", "four_eyes", "Four-eyes"), ("FactCollateralChain", "ssi_check", "SSI"),
+                                  ("FactCollateralChain", "statement_match", "Statement")],
+             "Collateral movements: booking to statement", sort=("FactCollateralChain", "cpty", False, "Ascending"), font=8)
+    p4.table(648, 510, 616, 242, [("FactCollateralBalances", "cpty", "Counterparty"), ("FactCollateralBalances", "ccy", "Ccy"),
+                                  ("FactCollateralBalances", "cash_chf", "Cash"), ("FactCollateralBalances", "bonds_chf", "Bonds"),
+                                  ("FactCollateralBalances", "total_chf", "Total"), ("FactCollateralBalances", "interest_chf", "Nov interest"),
+                                  ("FactCollateralBalances", "statement", "Interest statement")],
+             "Balances after haircut (+ held, − posted), Nov interest at SARON flat", sort=("FactCollateralBalances", "cpty", False, "Ascending"), font=8)
 
-    p5 = Page("p5reconciliation001", "5 Portfolio reconciliation")
-    p5.header("Portfolio reconciliation", "FactRecBreaks", "Title Reconciliation")
-    p5.cards([("FactRecTrades", "Trades Reconciled", "Trades reconciled"), ("FactRecTrades", "Matched %", "Matched"),
-              ("FactRecBreaks", "Open Breaks", "Open breaks"), ("FactRecBreaks", "Breaks Over 5bd", "Breaks over 5 business days")])
-    p5.table(16, Y0, 600, 320, [("FactRecFrequency", "cpty", "Dealer"), ("FactRecFrequency", "outstanding", "Outstanding"),
-                                ("FactRecFrequency", "finfrag_minimum", "FinfraV Art. 96 minimum"), ("FactRecFrequency", "altrhein_policy", "Altrhein policy"),
-                                ("FactRecFrequency", "compression", "Compression")],
-             "Reconciliation frequency: legal minimum vs policy", sort=("FactRecFrequency", "cpty", False, "Ascending"))
-    p5.chart("columnChart", 16, Y0 + 332, 600, 196, ("FactRecBreaks", "cpty"), [("FactRecBreaks", "Open Breaks", True)],
-             "Breaks by dealer and type", series=("FactRecBreaks", "status"), sort=("FactRecBreaks", "Open Breaks", True, "Descending"))
-    p5.table(628, Y0, 636, 528, [("FactRecBreaks", "trade_id", "Trade"), ("FactRecBreaks", "cpty", "Dealer"), ("FactRecBreaks", "status", "Status"),
-                                 ("FactRecBreaks", "field", "Field"), ("FactRecBreaks", "mtm_diff", "MTM difference"), ("FactRecBreaks", "age_bd", "Age (bd)")],
-             "Open breaks, oldest first", sort=("FactRecBreaks", "age_bd", False, "Descending"))
+    p5 = Page("p5reconciliation001", "5 OTC risk reconciliation")
+    p5.header("OTC risk reconciliation: front office vs booking vs counterparty", "FactRiskRec", "Title Risk Rec")
+    p5.cards([("FactRiskRec", "Risk Rec Breaks", "Open breaks, all legs"), ("FactRiskRec", "Breaks FO vs Booking", "Front office vs booking"),
+              ("FactRiskRec", "Breaks Booking vs Counterparty", "Booking vs counterparty"), ("FactRiskRec", "Breaks Margin vs Risk", "Margin MTM vs risk MTM"),
+              ("FactRiskRec", "Risk Breaks Over 5bd", "Over 5 business days")])
+    p5.chart("columnChart", 16, Y0, 420, 250, ("FactRiskRec", "leg"), [("FactRiskRec", "Risk Rec Breaks", True)],
+             "Breaks by leg and age", series=("FactRiskRec", "age_band"), sort=("FactRiskRec", "leg", False, "Ascending"))
+    p5.table(16, Y0 + 260, 420, 268, [("FactRecFrequency", "cpty", "Dealer"), ("FactRecFrequency", "outstanding", "Trades"),
+                                      ("FactRecFrequency", "finfrag_minimum", "FinfraV Art. 96 minimum"), ("FactRecFrequency", "altrhein_policy", "Policy")],
+             "Counterparty leg frequency: legal minimum vs policy", sort=("FactRecFrequency", "cpty", False, "Ascending"), font=8)
+    p5.table(448, Y0, 816, 528, [("FactRiskRec", "leg", "Leg"), ("FactRiskRec", "trade_id", "Trade"), ("FactRiskRec", "cpty", "Dealer"),
+                                 ("FactRiskRec", "break_type", "Break"), ("FactRiskRec", "detail", "Detail"), ("FactRiskRec", "value_chf", "CHF"),
+                                 ("FactRiskRec", "age_bd", "Age (bd)")],
+             "Open breaks by leg, value and age", sort=("FactRiskRec", "leg", False, "Ascending"), font=8)
 
     p8 = Page("p8departmenthead001", "8 Department Head pack")
     p8.header("Department Head pack", "FactControlStatus", "Title Head")
     p8.cards([("FactControlStatus", "Controls On Track", "Controls on track (of 8)"), ("FactDisputes", "Open Disputes", "Open disputes"),
-              ("FactRecBreaks", "Open Breaks", "Open rec breaks"), ("FactLifecycle", "Events Not Ready", "Lifecycle events not ready")])
-    p8.table(16, Y0, 800, 304, [("FactControlStatus", "duty", "Duty"), ("FactControlStatus", "source", "Source"),
+              ("FactRiskRec", "Risk Rec Breaks", "Open risk rec breaks"), ("FactLifecycle", "Events Not Ready", "Lifecycle events not ready")])
+    p8.table(16, Y0, 800, 286, [("FactControlStatus", "duty", "Duty"), ("FactControlStatus", "source", "Source"),
                                 ("FactControlStatus", "today", "Today"), ("FactControlStatus", "status", "Status")],
              "FinfraG risk-mitigation duties: control status", sort=("FactControlStatus", "duty", False, "Ascending"))
-    p8.table(16, Y0 + 314, 800, 214, [("FactExceptions", "exception", "Exception"), ("FactExceptions", "owner", "Owner"), ("FactExceptions", "due", "By")],
-             "Exceptions needing a decision today", sort=("FactExceptions", "exception", False, "Ascending"))
-    p8.chart("clusteredColumnChart", 828, Y0, 436, 316, ("FactConfirmations", "cpty"),
-             [("FactConfirmations", "Confirmed Within Deadline %", True, "FinfraV Art. 95 deadline (2 bd)"), ("FactConfirmations", "Confirmed Within T+1 %", True, "Internal target (T+1)")],
-             "Confirmations matched in time, Jul–Nov", sort=("FactConfirmations", "Confirmed Within Deadline %", True, "Ascending"))
+    p8.table(16, Y0 + 292, 800, 236, [("FactExceptions", "exception", "Exception"), ("FactExceptions", "cause", "Cause"),
+                                      ("FactExceptions", "owner", "Owner"), ("FactExceptions", "due", "By")],
+             "Exceptions needing a decision today", sort=("FactExceptions", "exception", False, "Ascending"), font=8)
+    p8.combo(828, Y0, 436, 316, ("FactConfirmations", "cpty"), ("FactConfirmations", "Confirmed Within Deadline %", True, "FinfraV Art. 95 deadline (2 bd)"),
+             ("FactConfirmations", "Confirmed Within T+1 %", True, "Internal target T+1 (marker)"), "Confirmations matched in time, Jul–Nov",
+             sort=("FactConfirmations", "Confirmed Within Deadline %", True, "Ascending"))
     p8.chart("clusteredColumnChart", 828, Y0 + 328, 436, 200, ("FactSettlements", "month"), [("FactSettlements", "Settlement Fail %", True)],
              "Repo / SLB settlement fail rate by month", color=NAVY, sort=("FactSettlements", "month", False, "Ascending"))
     return [p1, p4, p5, p8]
@@ -318,7 +360,7 @@ def main(data_folder: str):
     for p in ps:
         write(rp / "definition" / "pages" / p.name / "page.json", {"$schema": f"{SCHEMA}/item/report/definition/page/2.1.0/schema.json",
                                                                    "name": p.name, "displayName": p.display, "displayOption": "FitToPage",
-                                                                   "height": 720, "width": 1280})
+                                                                   "height": p.height, "width": 1280})
         for v in p.visuals:
             write(rp / "definition" / "pages" / p.name / "visuals" / v["name"] / "visual.json", v)
 

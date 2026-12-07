@@ -143,10 +143,57 @@ def test_dealer_b_dispute_explained_by_its_ccs_breaks(desk):
 
 
 def test_disputes_tie_to_margin_run(desk):
-    d, c = desk["FactDisputes"], desk["FactMarginToday"]
-    today = d[d["age_bd"] == 0].set_index("cpty")["amount"]
-    assert today.to_dict() == c.loc[c["disputed"] != 0].set_index("cpty")["disputed"].abs().to_dict()
-    assert d.loc[d["escalate"], "amount"].sum() == 1_230_000
+    d, c = desk["FactDisputes"].set_index("cpty"), desk["FactMarginToday"].set_index("cpty")
+    for cpty in c.index[c["disputed"] != 0]:
+        assert d.loc[cpty, "amount"] == abs(c.loc[cpty, "disputed"])
+        assert d.loc[cpty, "cause"] == c.loc[cpty, "dispute_cause"]
+    assert d.loc[d["escalate"], "amount"].sum() == 790_000
+
+
+def test_every_dispute_and_exception_has_a_cause(desk):
+    assert desk["FactDisputes"]["cause"].str.len().gt(0).all()
+    assert desk["FactExceptions"]["cause"].str.len().gt(0).all()
+
+
+def test_dealer_e_dispute_is_the_haircut_gap(desk):
+    c = desk["FactMarginToday"].set_index("cpty").loc["Dealer E"]
+    gap = 11_700_000 * (0.04 - 0.005)
+    assert gap == pytest.approx(409_500)
+    assert c["collateral_held_dealer_view"] - c["collateral_held"] == pytest.approx(gap)
+    ours = math.ceil(c["shortfall"] / 50_000) * 50_000
+    theirs = math.ceil((c["mtm_dealer"] - c["collateral_held_dealer_view"]) / 50_000) * 50_000
+    assert (ours, theirs, ours - theirs) == (c["call_amount"], c["undisputed"], c["disputed"]) == (1_150_000, 750_000, 400_000)
+
+
+def test_dealer_g_dispute_sized_to_missing_trade(desk):
+    g = desk["FactDealerValuation"].query("trade_id == 'G-9001'")["mtm"].iloc[0]
+    assert desk["FactDisputes"].set_index("cpty").loc["Dealer G", "amount"] == round(abs(g), -4)
+
+
+def test_cutoffs_per_csa(desk):
+    c = desk["FactMarginToday"].set_index("cpty")
+    assert c.loc["Dealer E", "cutoff"] == "10:00" and c.loc["Dealer D", "cutoff"] == "13:00"
+    issued = c[c["call_amount"] > 0]
+    assert (issued["issued_by_cutoff"].astype(bool) == (issued["issued_at"] <= issued["cutoff"])).all()
+    assert issued.index[~issued["issued_by_cutoff"].astype(bool)].tolist() == ["Dealer E"]
+
+
+def test_three_way_risk_rec(desk):
+    r = desk["FactRiskRec"]
+    assert r.groupby("leg").size().to_dict() == {"1 Front office vs booking": 4, "2 Booking vs counterparty": 10, "3 Margin MTM vs risk MTM": 2}
+    leg3 = r[r["leg"].str.startswith("3")].set_index("trade_id")
+    assert leg3.loc["D-IRS-07", "value_chf"] == pytest.approx(dd.example_irs_coupon()["net_to_altrhein"])
+
+
+def test_collateral_chain_and_interest(desk):
+    mv = desk["FactCollateralMovements"]
+    d = mv[mv["cpty"] == "Dealer D"]
+    assert d["amount_chf"].iloc[0] == 300_000 and d["status"].iloc[-1] == "Matched"
+    assert mv[mv["cpty"] == "Dealer H"]["amount_chf"].iloc[0] == 480_000
+    i = desk["FactCollateralInterest"].set_index("cpty")
+    r = i.loc["Dealer A"]
+    assert r["interest_chf"] == pytest.approx(-r["cash_balance"] * r["rate"] * r["days"] / 360, abs=0.01)
+    assert desk["FactCollateralBalances"].set_index("cpty").loc["Dealer D", "total_chf"] == 3_800_000
 
 
 # Repo and SLB -------------------------------------------------------------------

@@ -37,15 +37,21 @@ EXAMPLE_IRS = IRS("D-IRS-07", EXAMPLE_CPTY, 12_000_000, "CHF", 0.021, True,
 TRADE_TOLERANCE = 25_000.0
 
 CSAS = {
-    "Dealer A": CSA("Dealer A", mta=500_000, rounding=100_000, mtm_tolerance=250_000),
-    "Dealer B": CSA("Dealer B", mta=250_000, rounding=10_000),
-    "Dealer C": CSA("Dealer C", mta=250_000, rounding=10_000),
-    "Dealer D": CSA("Dealer D", mta=250_000, rounding=10_000),
-    "Dealer E": CSA("Dealer E", mta=500_000, rounding=50_000, mtm_tolerance=150_000),
-    "Dealer F": CSA("Dealer F", mta=250_000, rounding=10_000),
-    "Dealer G": CSA("Dealer G", mta=250_000, rounding=10_000),
-    "Dealer H": CSA("Dealer H", mta=250_000, rounding=10_000, mtm_tolerance=150_000),
+    "Dealer A": CSA("Dealer A", mta=500_000, rounding=100_000, mtm_tolerance=250_000, notification_cutoff="12:00"),
+    "Dealer B": CSA("Dealer B", mta=250_000, rounding=10_000, notification_cutoff="13:00"),
+    "Dealer C": CSA("Dealer C", mta=250_000, rounding=10_000, notification_cutoff="13:00"),
+    "Dealer D": CSA("Dealer D", mta=250_000, rounding=10_000, notification_cutoff="13:00"),
+    "Dealer E": CSA("Dealer E", mta=500_000, rounding=50_000, mtm_tolerance=150_000, notification_cutoff="10:00"),
+    "Dealer F": CSA("Dealer F", mta=250_000, rounding=10_000, notification_cutoff="12:00"),
+    "Dealer G": CSA("Dealer G", mta=250_000, rounding=10_000, notification_cutoff="13:00"),
+    "Dealer H": CSA("Dealer H", mta=250_000, rounding=10_000, mtm_tolerance=150_000, notification_cutoff="13:00"),
 }
+CALL_ISSUED_AT = {"Dealer D": "10:40", "Dealer E": "10:40", "Dealer H": "10:45"}   # after the 09:52 MTM feed
+# Dealer E: Altrhein holds CHF 11.7m of 5y+ Confederation bonds. The CSA haircut is 4%; Dealer E's
+# collateral system maps the bonds to the 0-1y bucket (0.5%) and so values them higher.
+E_HOLDINGS = [Holding("Swiss Confederation bond", "5y+", 11_700_000.0)]
+E_MTM = 12_357_710.0
+DEALER_HAIRCUT_OVERRIDE = {"Dealer E": {("Swiss Confederation bond", "5y+"): 0.005}}
 OUTSTANDING = {"Dealer A": 512, "Dealer B": 140, "Dealer C": 88, "Dealer D": 14,
                "Dealer E": 61, "Dealer F": 44, "Dealer G": 37, "Dealer H": 26}
 
@@ -98,6 +104,12 @@ def _book(rng: np.random.Generator) -> pd.DataFrame:
     book = pd.DataFrame(rows)
     dmask = book["cpty"] == EXAMPLE_CPTY
     book.loc[dmask & (book["trade_id"] == "D-0001"), "mtm"] += EXAMPLE_MTM - book.loc[dmask, "mtm"].sum()
+    # Dealer E: a larger, mostly CCS exposure; the level is set so the margin example below is exact
+    emask = book["cpty"] == "Dealer E"
+    shift = E_MTM - book.loc[emask, "mtm"].sum()
+    book.loc[emask, "mtm"] += round(shift / emask.sum())
+    first_e = book.index[emask][0]
+    book.loc[first_e, "mtm"] += E_MTM - book.loc[emask, "mtm"].sum()
     return book
 
 
@@ -144,6 +156,16 @@ def _break_ages(rec: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
     return rec
 
 
+DISPUTE_CAUSE = {"Dealer B": "Valuation: month-end MTM", "Dealer D": "Valuation convention",
+                 "Dealer E": "Collateral valuation: haircut", "Dealer G": "Missing trade", "Dealer H": "Settlement"}
+
+
+def dealer_collateral_value(cpty: str, holdings: list[Holding]) -> float:
+    """Collateral value as the dealer's system computes it (its own haircut where it differs from the CSA)."""
+    over = DEALER_HAIRCUT_OVERRIDE.get(cpty, {})
+    return sum(h.market_value * (1 - over.get((h.asset, h.bucket), h.haircut)) for h in holdings)
+
+
 def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Generator) -> tuple[pd.DataFrame, pd.DataFrame]:
     rows, hold_rows = [], []
     for cpty, csa in CSAS.items():
@@ -151,6 +173,9 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
         their_mtm = theirs.loc[theirs["cpty"] == cpty, "mtm"].sum()
         if cpty == EXAMPLE_CPTY:
             holdings = EXAMPLE_HOLDINGS
+        elif cpty == "Dealer E":
+            rng.normal(0, 600_000)          # keep the random stream for the other dealers
+            holdings = E_HOLDINGS
         else:  # collateral reflects yesterday's exposure
             prev = mtm - float(rng.normal(0, 600_000))
             if cpty in ("Dealer C", "Dealer G"):
@@ -159,11 +184,12 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
             holdings = [Holding("CHF cash", None, cash),
                         Holding("Swiss Confederation bond", "5y+", round((prev - cash) / 0.96, -3))]
         held = collateral_value(holdings)
+        held_dealer = dealer_collateral_value(cpty, holdings)
         ours = variation_margin(mtm, held, csa)
-        theirs_vm = variation_margin(their_mtm, held, csa)
+        theirs_vm = variation_margin(their_mtm, held_dealer, csa)
         if ours["amount"] > 0:                      # Altrhein issues: call computed on Altrhein's MTM
             call, action, basis = ours["amount"], ours["action"], "Altrhein MTM"
-            split = dispute_split(call, their_mtm, held, csa)
+            split = dispute_split(call, their_mtm, held_dealer, csa)
         elif theirs_vm["amount"] < 0:               # dealer issues: call computed on the dealer's MTM
             call, action, basis = theirs_vm["amount"], theirs_vm["action"], "Dealer MTM"
             split = dispute_split(call, mtm, held, csa)
@@ -175,29 +201,49 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
                      "shortfall": ours["shortfall"], "threshold": csa.threshold_cpty, "mta": csa.mta,
                      "rounding": csa.rounding, "action": action, "call_basis": basis, "call_amount": call,
                      "undisputed": split["undisputed"], "disputed": split["disputed"],
-                     "issued_by_cutoff": (cpty != "Dealer E") if call > 0 else None})
+                     "collateral_held_dealer_view": held_dealer, "cutoff": csa.notification_cutoff,
+                     "issued_at": CALL_ISSUED_AT.get(cpty, "") if call > 0 else "",
+                     "issued_by_cutoff": (CALL_ISSUED_AT[cpty] <= csa.notification_cutoff) if call > 0 else None,
+                     "dispute_cause": DISPUTE_CAUSE.get(cpty, "") if split["disputed"] != 0 else ""})
         for h in holdings:
-            hold_rows.append({"cpty": cpty, "asset": h.asset, "bucket": h.bucket or "", "market_value": h.market_value,
-                              "haircut": h.haircut, "collateral_value": h.collateral_value})
+            hold_rows.append({"cpty": cpty, "asset": h.asset, "bucket": h.bucket or "", "ccy": "CHF",
+                              "market_value": h.market_value, "haircut": h.haircut, "collateral_value": h.collateral_value,
+                              "side": "Held by Altrhein" if h.market_value > 0 else "Posted by Altrhein"})
     return pd.DataFrame(rows), pd.DataFrame(hold_rows)
 
 
-def dispute_log(calls: pd.DataFrame) -> pd.DataFrame:
-    rows = [  # open from earlier days
-        {"dispute_id": "DSP-1187", "cpty": "Dealer G", "opened": add_business_days(DESK_DAY, -7), "amount": 640_000, "driver": "Missing trade (booked to wrong counterparty)"},
-        {"dispute_id": "DSP-1191", "cpty": "Dealer E", "opened": add_business_days(DESK_DAY, -6), "amount": 410_000, "driver": "CCS MTM reset valued off different FX fixing"},
-        {"dispute_id": "DSP-1194", "cpty": "Dealer H", "opened": add_business_days(DESK_DAY, -5), "amount": 180_000, "driver": "Valuation: EUR curve date"},
+def dispute_log(calls: pd.DataFrame, theirs: pd.DataFrame) -> pd.DataFrame:
+    """Open disputes, each with a cause and the arithmetic behind its amount."""
+    c = calls.set_index("cpty")
+    g9001 = theirs.loc[theirs["trade_id"] == "G-9001", "mtm"].iloc[0]
+    e = c.loc["Dealer E"]
+    gap = E_HOLDINGS[0].market_value * (E_HOLDINGS[0].haircut - DEALER_HAIRCUT_OVERRIDE["Dealer E"][("Swiss Confederation bond", "5y+")])
+    e_mtm_diff = e["mtm_dealer"] - e["mtm_altrhein"]
+    b = c.loc["Dealer B"]
+    rows = [
+        {"dispute_id": "DSP-1187", "cpty": "Dealer G", "opened": add_business_days(DESK_DAY, -7), "cause": DISPUTE_CAUSE["Dealer G"],
+         "amount": round(abs(g9001), -4),
+         "derivation": f"G-9001 (CHF 77m IRS) booked to Dealer H at Altrhein; in Dealer G's portfolio at MTM CHF {g9001:,.0f}, rounded to CHF 10k"},
+        {"dispute_id": "DSP-1191", "cpty": "Dealer E", "opened": add_business_days(DESK_DAY, -6), "cause": DISPUTE_CAUSE["Dealer E"],
+         "amount": abs(e["disputed"]),
+         "derivation": (f"Dealer E applies 0.5% (0-1y bucket) to CHF 11.7m 5y+ Confederation bonds, CSA says 4%: "
+                        f"11.7m x 3.5% = {gap:,.0f}, less MTM difference {e_mtm_diff:,.0f} = {gap - e_mtm_diff:,.0f}, "
+                        f"calls rounded to CHF 50k: {abs(e['disputed']):,.0f} short again today")},
+        {"dispute_id": "DSP-1194", "cpty": "Dealer H", "opened": add_business_days(DESK_DAY, -5), "cause": DISPUTE_CAUSE["Dealer H"],
+         "amount": 180_000.0,
+         "derivation": "Return call of 24 Nov agreed at CHF 180k; Dealer H's custodian has not delivered the bonds back via SIX SIS"},
+        {"dispute_id": "DSP-1201", "cpty": "Dealer B", "opened": DESK_DAY, "cause": DISPUTE_CAUSE["Dealer B"],
+         "amount": abs(b["disputed"]),
+         "derivation": (f"Dealer B called {abs(b['call_amount']):,.0f} on its MTM; CCS B-0007 and B-0016 outside tolerance; "
+                        f"Altrhein paid its own figure {abs(b['undisputed']):,.0f}")},
+        {"dispute_id": "DSP-1202", "cpty": EXAMPLE_CPTY, "opened": DESK_DAY, "cause": DISPUTE_CAUSE[EXAMPLE_CPTY],
+         "amount": abs(c.loc[EXAMPLE_CPTY, "disputed"]),
+         "derivation": "D-IRS-07 coupon CHF 256,814 settling today still in Altrhein's MTM; corrected and closed 15:00 (worked example)"},
     ]
-    n = 1200
-    drivers = {EXAMPLE_CPTY: "D-IRS-07: coupon settling today still in Altrhein MTM (resolved 15:00, see worked example)",
-               "Dealer B": "Dealer B call on month-end MTM: CCS B-0007 and B-0016 outside tolerance; Altrhein pays its own figure"}
-    for _, c in calls[calls["disputed"] != 0].iterrows():
-        n += 1
-        rows.append({"dispute_id": f"DSP-{n}", "cpty": c["cpty"], "opened": DESK_DAY, "amount": abs(c["disputed"]),
-                     "driver": drivers.get(c["cpty"], "Valuation difference")})
     d = pd.DataFrame(rows)
     d["age_bd"] = [business_days_between(o, DESK_DAY) for o in d["opened"]]
     d["escalate"] = d["age_bd"] >= 5
+    d["driver"] = d["derivation"]
     return d
 
 
@@ -254,7 +300,7 @@ def control_status(t: dict[str, pd.DataFrame], hist: dict[str, pd.DataFrame]) ->
     late = ", ".join(issued.loc[~on_time, "cpty"])
     rows = [
         ("Timely confirmation", "FinfraG 108a · FinfraV 95", f"Dealer F: {legal['Dealer F']:.0f}% within legal deadline, {conf['Dealer F']:.0f}% within T+1 target", "Action"),
-        ("Portfolio reconciliation", "FinfraG 108b · FinfraV 96", f"All 8 dealers daily (legal minimum met); {int((rec['status'] != 'Matched').sum())} open breaks", "On track"),
+        ("Portfolio reconciliation", "FinfraG 108b · FinfraV 96", f"All 8 dealers daily (legal minimum met); three-way: {len(t['FactRiskRec'])} open breaks", "On track"),
         ("Dispute resolution", "FinfraG 108c · FinfraV 97", f"{int(disp['escalate'].sum())} disputes at 5+ business days escalated", "Action"),
         ("Portfolio compression", "FinfraG 108d", "Dealer A at 512 trades: assessment due this half-year", "Action"),
         ("Daily valuation", "FinfraG 109", "MTM feed in at 09:52", "On track"),
@@ -269,12 +315,109 @@ def control_status(t: dict[str, pd.DataFrame], hist: dict[str, pd.DataFrame]) ->
 
 def exceptions() -> pd.DataFrame:
     return pd.DataFrame([
-        ("Fund USD 40.0m for C-0007 final exchange", "Treasury desk", "Today 15:00"),
-        ("Dealer G dispute, 7 bd: move trade G-9001 to the right counterparty", "Ops + front office", "Today"),
-        ("Dealer E and H disputes, 5-6 bd: escalate to the dealers' collateral heads", "Department Head", "Today"),
-        ("Dealer F: unconfirmed trades past deadline, raise at relationship level", "Department Head", "This week"),
-        ("Dealer A: book the half-yearly compression assessment", "Treasury operations", "December"),
-    ], columns=["exception", "owner", "due"]).assign(order=range(1, 6))
+        ("Fund USD 40.0m for C-0007 final exchange", "Funding", "Treasury desk", "Today 15:00"),
+        ("Dealer G dispute, 7 bd: move G-9001 from Dealer H to Dealer G", "Missing trade", "Ops + front office", "Today"),
+        ("Dealer E dispute, 6 bd: agree the CSA haircut on 5y+ Confederation bonds (4%)", "Collateral valuation: haircut", "Department Head", "Today"),
+        ("Dealer H dispute, 5 bd: bonds from the 24 Nov return call still not delivered", "Settlement", "Collateral operations", "Today"),
+        ("Dealer F: unconfirmed trades past deadline, raise at relationship level", "Confirmation", "Department Head", "This week"),
+        ("Dealer A: book the half-yearly compression assessment", "Compression", "Treasury operations", "December"),
+    ], columns=["exception", "cause", "owner", "due"]).assign(order=range(1, 7))
+
+
+def risk_rec(book: pd.DataFrame, cpty_breaks: pd.DataFrame) -> pd.DataFrame:
+    """Three-way OTC risk reconciliation: front-office risk vs booking, booking vs counterparty, margin MTM vs risk MTM."""
+    b = book.set_index("trade_id")
+    def mtm(t): return abs(float(b.loc[t, "mtm"]))
+    rows = [  # leg 1: front-office risk positions vs back-office booking
+        ("1 Front office vs booking", "A-0150", "Dealer A", "Trade missing in booking", "Booked in front-office risk 30 Nov 17:40, not yet in the booking system", mtm("A-0150"), 0),
+        ("1 Front office vs booking", "C-0019", "Dealer C", "Notional mismatch", "Front office CHF 25.0m, booked CHF 2.5m", round(mtm("C-0019") * 0.9), 1),
+        ("1 Front office vs booking", "F-0040", "Dealer F", "Date mismatch", "Maturity 15 Jun 2028 in front office, 15 Jul 2028 booked", 4_850.0, 2),
+        ("1 Front office vs booking", "B-0090", "Dealer B", "MTM source", "Front office curve snapshot 16:00, booking end-of-day 17:30", 31_200.0, 0),
+    ]
+    for _, r in cpty_breaks.iterrows():   # leg 2: booking vs counterparty (portfolio reconciliation)
+        val = abs(r["mtm_diff"]) if pd.notna(r["mtm_diff"]) else mtm(r["trade_id"]) if r["trade_id"] in b.index else 209_508.0
+        detail = f"Field: {r['field']}" if pd.notna(r["field"]) and str(r["field"]).strip() else ("Trade in the dealer's file only" if r["status"] == "Missing at Altrhein" else "Trade not in the dealer's file")
+        rows.append(("2 Booking vs counterparty", r["trade_id"], r["cpty"], r["status"], detail, val, int(r["age_bd"])))
+    coupon = example_irs_coupon()["net_to_altrhein"]
+    rows += [  # leg 3: MTM used for margin vs MTM in risk
+        ("3 Margin MTM vs risk MTM", "D-IRS-07", "Dealer D", "Cash flow on valuation date", "Margin MTM 10:00 still includes today's coupon, risk MTM excludes it", round(coupon, 2), 0),
+        ("3 Margin MTM vs risk MTM", "E-0044", "Dealer E", "FX fixing", "Margin MTM at 10:00 USD/CHF 0.8020, risk MTM at 0.8035 close", 37_400.0, 0),
+    ]
+    df = pd.DataFrame(rows, columns=["leg", "trade_id", "cpty", "break_type", "detail", "value_chf", "age_bd"])
+    df["age_band"] = pd.cut(df["age_bd"], [-1, 0, 2, 5, 99], labels=["Today", "1-2 bd", "3-5 bd", "Over 5 bd"]).astype(str)
+    return df
+
+
+def collateral_movements(calls: pd.DataFrame) -> pd.DataFrame:
+    """The settlement chain for today's collateral movements, as of 11:00."""
+    c = calls.set_index("cpty")
+    d, h, b = c.loc[EXAMPLE_CPTY, "undisputed"], c.loc["Dealer H", "call_amount"], c.loc["Dealer B", "undisputed"]
+    chain = [
+        ("Dealer D", "Receive CHF cash", d, "Cash", [("1 Booked", "Expected receipt booked in the collateral system", "10:42", "Done"),
+            ("2 Four-eyes release", "Booking checked and released by a second person", "10:46", "Done"),
+            ("3 SSI check", "Dealer D paying SSI matches static data", "10:46", "Done"),
+            ("4 Settlement", "Incoming CHF via SIC", "10:57", "Done"),
+            ("5 Statement match", "Matched on camt.054 credit for the SNB SIC account", "10:58", "Matched")]),
+        ("Dealer H", "Return of posted bonds", h, "Securities", [("1 Booked", "Return of CHF 0.5m nominal 5y+ Confederation bonds booked", "10:47", "Done"),
+            ("2 Four-eyes release", "Receive-free instruction released by a second person", "10:51", "Done"),
+            ("3 SSI check", "Dealer H SIX SIS delivering account matches static data", "10:51", "Done"),
+            ("4 Settlement", "Receive free of payment via SIX SIS (MT540)", "10:53", "Instructed"),
+            ("5 Statement match", "Match on custody statement (MT544)", "", "Pending")]),
+        ("Dealer B", "Deliver CHF cash", b, "Cash", [("1 Booked", "Delivery of undisputed amount booked", "10:35", "Done"),
+            ("2 Four-eyes release", "Payment released by a second person", "10:38", "Done"),
+            ("3 SSI check", "Dealer B receiving SSI matches static data", "10:38", "Done"),
+            ("4 Settlement", "MT202 via SIC", "10:41", "Done"),
+            ("5 Statement match", "Matched on camt.054 debit", "10:44", "Matched")]),
+    ]
+    rows = []
+    for cpty, what, amt, kind, steps in chain:
+        for step, detail, at, status in steps:
+            rows.append({"cpty": cpty, "movement": what, "amount_chf": abs(amt), "type": kind, "step": step,
+                         "detail": detail, "time": at, "status": status})
+    return pd.DataFrame(rows)
+
+
+def collateral_chain(mv: pd.DataFrame) -> pd.DataFrame:
+    """One row per movement, one column per step: time and status."""
+    mv = mv.assign(cell=np.where(mv["time"] != "", mv["time"] + " " + mv["status"].str.lower(), mv["status"].str.lower()))
+    w = mv.pivot_table(index=["cpty", "movement", "type", "amount_chf"], columns="step", values="cell", aggfunc="first").reset_index()
+    w.columns.name = None
+    w = w.rename(columns={"1 Booked": "booked", "2 Four-eyes release": "four_eyes", "3 SSI check": "ssi_check",
+                          "4 Settlement": "settlement", "5 Statement match": "statement_match"})
+    w["route"] = w["cpty"].map({"Dealer D": "SIC", "Dealer H": "SIX SIS (MT540)", "Dealer B": "MT202 via SIC"})
+    w["order"] = w["cpty"].map({"Dealer D": 1, "Dealer H": 2, "Dealer B": 3})
+    return w.sort_values("order")
+
+
+def collateral_interest(holdings: pd.DataFrame) -> pd.DataFrame:
+    """November interest on cash collateral at the CSA rate (SARON flat); the monthly statement is agreed with each dealer."""
+    from instruments import compounded_in_arrears
+    fx = synthetic_fixings("SARON", date(2026, 10, 1), date(2026, 12, 31))
+    rate, _ = compounded_in_arrears(fx, date(2026, 11, 2), date(2026, 12, 1), "CH", shift=0)
+    days = (date(2026, 12, 1) - date(2026, 11, 2)).days
+    cash = holdings[holdings["asset"] == "CHF cash"].groupby("cpty")["market_value"].sum()
+    rows = []
+    for cpty, bal in cash.items():
+        # cash Altrhein holds earns interest for the dealer, so Altrhein pays it; with SARON below zero the sign flips
+        amt = -bal * rate * days / 360
+        rows.append({"cpty": cpty, "ccy": "CHF", "cash_balance": bal, "rate": rate, "days": days, "interest_chf": round(amt, 2),
+                     "statement": "Sent 1 Dec, awaiting dealer confirmation" if cpty == "Dealer F" else "Agreed with dealer"})
+    return pd.DataFrame(rows)
+
+
+def collateral_balances(holdings: pd.DataFrame, interest: pd.DataFrame) -> pd.DataFrame:
+    g = holdings.pivot_table(index=["cpty", "ccy"], columns="asset", values="collateral_value", aggfunc="sum", fill_value=0.0).reset_index()
+    g.columns.name = None
+    g = g.rename(columns={"CHF cash": "cash_chf", "Swiss Confederation bond": "bonds_chf"})
+    for col in ("cash_chf", "bonds_chf"):
+        if col not in g:
+            g[col] = 0.0
+    g["total_chf"] = g["cash_chf"] + g["bonds_chf"]
+    g["direction"] = np.where(g["total_chf"] >= 0, "Held", "Posted")
+    g = g.merge(interest[["cpty", "interest_chf", "statement"]], on="cpty", how="left")
+    g["interest_chf"] = g["interest_chf"].fillna(0.0)
+    g["statement"] = g["statement"].fillna("No cash collateral")
+    return g[["cpty", "ccy", "direction", "cash_chf", "bonds_chf", "total_chf", "interest_chf", "statement"]]
 
 
 def build() -> dict[str, pd.DataFrame]:
@@ -292,10 +435,15 @@ def build() -> dict[str, pd.DataFrame]:
         "DimCSA": pd.DataFrame([vars(c) | {"eligible": ", ".join(c.eligible)} for c in CSAS.values()]),
         "FactBook": book, "FactDealerValuation": theirs, "FactRecTrades": rec,
         "FactRecFrequency": frequency_table(rec), "FactMarginToday": calls, "FactCollateral": holdings,
-        "FactDisputes": dispute_log(calls), "FactLifecycle": lifecycle_events(), "FactCash": cash_position(),
+        "FactDisputes": dispute_log(calls, theirs), "FactLifecycle": lifecycle_events(), "FactCash": cash_position(),
         "DimControls": control_table(), "FactExceptions": exceptions(),
     }
     t["FactRecBreaks"] = rec[rec["status"] != "Matched"].copy()
+    t["FactRiskRec"] = risk_rec(book, t["FactRecBreaks"])
+    t["FactCollateralMovements"] = collateral_movements(calls)
+    t["FactCollateralChain"] = collateral_chain(t["FactCollateralMovements"])
+    t["FactCollateralInterest"] = collateral_interest(holdings)
+    t["FactCollateralBalances"] = collateral_balances(holdings, t["FactCollateralInterest"])
     return t
 
 
