@@ -52,6 +52,10 @@ CALL_ISSUED_AT = {"Dealer D": "10:40", "Dealer E": "10:40", "Dealer H": "10:45"}
 E_HOLDINGS = [Holding("Swiss Confederation bond", "5y+", 11_700_000.0)]
 E_MTM = 12_357_710.0
 DEALER_HAIRCUT_OVERRIDE = {"Dealer E": {("Swiss Confederation bond", "5y+"): 0.005}}
+# Collateral in transit: return calls agreed but not yet delivered. The collateral is still in the
+# holdings, so today's run nets it out (+ = collateral on its way back to Altrhein).
+PENDING_RETURNS = {"Dealer H": 180_000.0}   # 24 Nov return call, not delivered by Dealer H's custodian
+SETTLES_NEXT_DAY = "settles 2 Dec"
 OUTSTANDING = {"Dealer A": 512, "Dealer B": 140, "Dealer C": 88, "Dealer D": 14,
                "Dealer E": 61, "Dealer F": 44, "Dealer G": 37, "Dealer H": 26}
 
@@ -132,7 +136,7 @@ def _dealer_file(book: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
     # Dealer B: MTM outside tolerance on two CCS around month-end
     b = th[(th["cpty"] == "Dealer B") & (th["product"] == "CCS")].index[:2]
     th.loc[b, "mtm"] -= [410_000, 285_000]
-    # Dealer G: a trade the dealer shows but Altrhein does not (booked to the wrong counterparty)
+    # Dealer G: a trade in the dealer's file only, unknown to Altrhein's front office and booking
     extra = th[th["cpty"] == "Dealer H"].iloc[[0]].copy()
     extra["trade_id"], extra["cpty"] = "G-9001", "Dealer G"
     return pd.concat([th, extra], ignore_index=True)
@@ -157,7 +161,7 @@ def _break_ages(rec: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
 
 
 DISPUTE_CAUSE = {"Dealer B": "Valuation: month-end MTM", "Dealer D": "Valuation convention",
-                 "Dealer E": "Collateral valuation: haircut", "Dealer G": "Missing trade", "Dealer H": "Settlement"}
+                 "Dealer E": "Collateral valuation: haircut", "Dealer G": "Missing trade"}
 
 
 def dealer_collateral_value(cpty: str, holdings: list[Holding]) -> float:
@@ -183,8 +187,9 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
             cash = round(prev * 0.4, -3)
             holdings = [Holding("CHF cash", None, cash),
                         Holding("Swiss Confederation bond", "5y+", round((prev - cash) / 0.96, -3))]
-        held = collateral_value(holdings)
-        held_dealer = dealer_collateral_value(cpty, holdings)
+        pending = PENDING_RETURNS.get(cpty, 0.0)
+        held = collateral_value(holdings) + pending
+        held_dealer = dealer_collateral_value(cpty, holdings) + pending
         ours = variation_margin(mtm, held, csa)
         theirs_vm = variation_margin(their_mtm, held_dealer, csa)
         if ours["amount"] > 0:                      # Altrhein issues: call computed on Altrhein's MTM
@@ -196,14 +201,17 @@ def margin_today(book: pd.DataFrame, theirs: pd.DataFrame, rng: np.random.Genera
         else:
             call, action, basis = ours["amount"], ours["action"], ""
             split = {"undisputed": call, "disputed": 0.0}
+        on_time = (CALL_ISSUED_AT[cpty] <= csa.notification_cutoff) if call > 0 else None
+        if on_time is False:   # a call made after the notification time counts as made the next business day
+            action = f"{action}, {SETTLES_NEXT_DAY}"
         rows.append({"cpty": cpty, "date": DESK_DAY, "mtm_altrhein": mtm, "mtm_dealer": their_mtm,
-                     "collateral_held": held, "credit_support_amount": ours["credit_support_amount"],
+                     "collateral_held": held - pending, "in_transit": pending, "credit_support_amount": ours["credit_support_amount"],
                      "shortfall": ours["shortfall"], "threshold": csa.threshold_cpty, "mta": csa.mta,
                      "rounding": csa.rounding, "action": action, "call_basis": basis, "call_amount": call,
                      "undisputed": split["undisputed"], "disputed": split["disputed"],
                      "collateral_held_dealer_view": held_dealer, "cutoff": csa.notification_cutoff,
                      "issued_at": CALL_ISSUED_AT.get(cpty, "") if call > 0 else "",
-                     "issued_by_cutoff": (CALL_ISSUED_AT[cpty] <= csa.notification_cutoff) if call > 0 else None,
+                     "issued_by_cutoff": on_time,
                      "dispute_cause": DISPUTE_CAUSE.get(cpty, "") if split["disputed"] != 0 else ""})
         for h in holdings:
             hold_rows.append({"cpty": cpty, "asset": h.asset, "bucket": h.bucket or "", "ccy": "CHF",
@@ -223,15 +231,12 @@ def dispute_log(calls: pd.DataFrame, theirs: pd.DataFrame) -> pd.DataFrame:
     rows = [
         {"dispute_id": "DSP-1187", "cpty": "Dealer G", "opened": add_business_days(DESK_DAY, -7), "cause": DISPUTE_CAUSE["Dealer G"],
          "amount": round(abs(g9001), -4),
-         "derivation": f"G-9001 (CHF 77m IRS) booked to Dealer H at Altrhein; in Dealer G's portfolio at MTM CHF {g9001:,.0f}, rounded to CHF 10k"},
+         "derivation": f"G-9001 (CHF 77m IRS) in Dealer G's portfolio at MTM CHF {g9001:,.0f}, not recognised by Altrhein front office; rounded to CHF 10k"},
         {"dispute_id": "DSP-1191", "cpty": "Dealer E", "opened": add_business_days(DESK_DAY, -6), "cause": DISPUTE_CAUSE["Dealer E"],
          "amount": abs(e["disputed"]),
          "derivation": (f"Dealer E applies 0.5% (0-1y bucket) to CHF 11.7m 5y+ Confederation bonds, CSA says 4%: "
                         f"11.7m x 3.5% = {gap:,.0f}, less MTM difference {e_mtm_diff:,.0f} = {gap - e_mtm_diff:,.0f}, "
                         f"calls rounded to CHF 50k: {abs(e['disputed']):,.0f} short again today")},
-        {"dispute_id": "DSP-1194", "cpty": "Dealer H", "opened": add_business_days(DESK_DAY, -5), "cause": DISPUTE_CAUSE["Dealer H"],
-         "amount": 180_000.0,
-         "derivation": "Return call of 24 Nov agreed at CHF 180k; Dealer H's custodian has not delivered the bonds back via SIX SIS"},
         {"dispute_id": "DSP-1201", "cpty": "Dealer B", "opened": DESK_DAY, "cause": DISPUTE_CAUSE["Dealer B"],
          "amount": abs(b["disputed"]),
          "derivation": (f"Dealer B called {abs(b['call_amount']):,.0f} on its MTM; CCS B-0007 and B-0016 outside tolerance; "
@@ -316,9 +321,9 @@ def control_status(t: dict[str, pd.DataFrame], hist: dict[str, pd.DataFrame]) ->
 def exceptions() -> pd.DataFrame:
     return pd.DataFrame([
         ("Fund USD 40.0m for C-0007 final exchange", "Funding", "Treasury desk", "Today 15:00"),
-        ("Dealer G dispute, 7 bd: move G-9001 from Dealer H to Dealer G", "Missing trade", "Ops + front office", "Today"),
+        ("Dealer G dispute, 7 bd: front office to confirm or reject G-9001", "Missing trade", "Front office + Ops", "Today"),
         ("Dealer E dispute, 6 bd: agree the CSA haircut on 5y+ Confederation bonds (4%)", "Collateral valuation: haircut", "Department Head", "Today"),
-        ("Dealer H dispute, 5 bd: bonds from the 24 Nov return call still not delivered", "Settlement", "Collateral operations", "Today"),
+        ("Settlement fail: 24 Nov return CHF 180k not delivered by Dealer H's custodian (SIX SIS) – chase, claim", "Settlement", "Collateral operations", "Today"),
         ("Dealer F: unconfirmed trades past deadline, raise at relationship level", "Confirmation", "Department Head", "This week"),
         ("Dealer A: book the half-yearly compression assessment", "Compression", "Treasury operations", "December"),
     ], columns=["exception", "cause", "owner", "due"]).assign(order=range(1, 7))
@@ -358,7 +363,7 @@ def collateral_movements(calls: pd.DataFrame) -> pd.DataFrame:
             ("3 SSI check", "Dealer D paying SSI matches static data", "10:46", "Done"),
             ("4 Settlement", "Incoming CHF via SIC", "10:57", "Done"),
             ("5 Statement match", "Matched on camt.054 credit for the SNB SIC account", "10:58", "Matched")]),
-        ("Dealer H", "Return of posted bonds", h, "Securities", [("1 Booked", "Return of CHF 0.5m nominal 5y+ Confederation bonds booked", "10:47", "Done"),
+        ("Dealer H", "Return of posted bonds", h, "Securities", [("1 Booked", "Return of 5y+ Confederation bonds worth CHF 312,500 (CHF 300,000 after haircut) booked", "10:47", "Done"),
             ("2 Four-eyes release", "Receive-free instruction released by a second person", "10:51", "Done"),
             ("3 SSI check", "Dealer H SIX SIS delivering account matches static data", "10:51", "Done"),
             ("4 Settlement", "Receive free of payment via SIX SIS (MT540)", "10:53", "Instructed"),

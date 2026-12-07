@@ -40,9 +40,10 @@ All steps and the other examples (IRS coupon with SARON compounded in arrears, M
 
 ## Collateral operations and the three-way risk reconciliation
 
-- **Disputes with a cause.** Every open dispute carries a cause and the arithmetic behind its amount: Dealer E applies 0.5% instead of the CSA's 4% haircut to CHF 11.7m of 5y+ Confederation bonds (11.7m × 3.5% = 409,500, less the MTM difference, rounded to CHF 50k: CHF 400,000 short); Dealer G's CHF 210,000 is trade G-9001, booked to the wrong counterparty; Dealer H's CHF 180,000 is a return call not yet settled.
-- **Cut-offs per CSA.** Dealer E's notification cut-off is 10:00, so its 10:40 call is late; Dealer D's is 13:00.
-- **From booking to statement.** Dealer D's CHF 300,000 receipt, Dealer H's CHF 480,000 return and the CHF 420,000 paid to Dealer B are each booked, released under four eyes, checked against standing settlement instructions, settled via SIC (MT202) or SIX SIS and matched on the statement. Interest on cash collateral is accrued at SARON flat and the monthly statement agreed with each dealer.
+- **Disputes with a cause.** Every open dispute carries a cause and the arithmetic behind its amount: Dealer E applies 0.5% instead of the CSA's 4% haircut to CHF 11.7m of 5y+ Confederation bonds (11.7m × 3.5% = 409,500, less the MTM difference, rounded to CHF 50k: CHF 400,000 short); Dealer G's CHF 210,000 is trade G-9001, in the dealer's portfolio but not recognised by Altrhein's front office.
+- **Collateral in transit.** Dealer H's 24 Nov return of CHF 180,000 was agreed but not delivered by its custodian. It is still in the holdings, so today's run nets it: excess 483,435 less 180,000 = 303,435, return call CHF 300,000 (rounded down). The 180,000 is a settlement fail on the exceptions list, not a dispute.
+- **Cut-offs per CSA.** Dealer E's notification cut-off is 10:00, so its 10:40 call counts as made the next business day and its undisputed CHF 750,000 settles on 2 December; Dealer D's cut-off is 13:00.
+- **From booking to statement.** Dealer D's CHF 300,000 receipt, Dealer H's CHF 300,000 return and the CHF 420,000 paid to Dealer B are each booked, released under four eyes, checked against standing settlement instructions, settled via SIC (MT202) or SIX SIS and matched on the statement. Interest on cash collateral is accrued at SARON flat and the monthly statement agreed with each dealer.
 - **Three-way OTC risk reconciliation.** Front-office risk vs booking (trade missing, notional and date mismatch, MTM source), booking vs counterparty (the FinfraV Art. 96 portfolio reconciliation) and the MTM used for margin vs the MTM in risk, with breaks by leg, age and value.
 
 ## Controls and the Swiss rules behind them

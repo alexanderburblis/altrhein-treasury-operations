@@ -258,13 +258,13 @@ def pages() -> list[Page]:
               ("FactMarginCalls", "Margin Calls On Time %", "Hist. on time")], y=36, h=48, x0=624, width=640, gap=6)
     p4.table(16, 90, 1248, 256, [("FactMarginToday", "cpty", "Counterparty"), ("FactMarginToday", "mtm_altrhein", "MTM Altrhein"),
                                  ("FactMarginToday", "mtm_dealer", "MTM dealer"), ("FactMarginToday", "collateral_held", "Collateral held"),
-                                 ("FactMarginToday", "shortfall", "Shortfall"), ("FactMarginToday", "threshold", "Threshold"),
+                                 ("FactMarginToday", "in_transit", "In transit"), ("FactMarginToday", "shortfall", "Shortfall"), ("FactMarginToday", "threshold", "Threshold"),
                                  ("FactMarginToday", "mta", "MTA"), ("FactMarginToday", "rounding", "Rounding"),
                                  ("FactMarginToday", "cutoff", "Cut-off"), ("FactMarginToday", "issued_at", "Issued"),
                                  ("FactMarginToday", "action", "Action"), ("FactMarginToday", "call_amount", "Call"),
                                  ("FactMarginToday", "undisputed", "Undisputed"), ("FactMarginToday", "disputed", "Disputed"),
                                  ("FactMarginToday", "dispute_cause", "Cause")],
-             "Margin run, CHF (+ = collateral to Altrhein · deliveries rounded up, returns down · Dealer B and E calls disputed)",
+             "Margin run, CHF (+ = collateral to Altrhein · in transit netted · deliveries rounded up, returns down · Dealer B and E calls disputed)",
              sort=("FactMarginToday", "cpty", False, "Ascending"))
     p4.table(16, 354, 624, 398, [("FactDisputes", "cpty", "Counterparty"), ("FactDisputes", "cause", "Cause"), ("FactDisputes", "amount", "CHF"),
                                  ("FactDisputes", "age_bd", "Age (bd)"), ("FactDisputes", "derivation", "How the amount is derived")],
@@ -305,7 +305,8 @@ def pages() -> list[Page]:
              "FinfraG risk-mitigation duties: control status", sort=("FactControlStatus", "duty", False, "Ascending"))
     p8.table(16, Y0 + 292, 800, 236, [("FactExceptions", "exception", "Exception"), ("FactExceptions", "cause", "Cause"),
                                       ("FactExceptions", "owner", "Owner"), ("FactExceptions", "due", "By")],
-             "Exceptions needing a decision today", sort=("FactExceptions", "exception", False, "Ascending"), font=8)
+             "Exceptions needing a decision today", sort=("FactExceptions", "exception", False, "Ascending"), font=8,
+             widths={"exception": 420, "cause": 150, "owner": 120, "due": 70})
     p8.combo(828, Y0, 436, 316, ("FactConfirmations", "cpty"), ("FactConfirmations", "Confirmed Within Deadline %", True, "FinfraV Art. 95 deadline (2 bd)"),
              ("FactConfirmations", "Confirmed Within T+1 %", True, "Internal target T+1 (marker)"), "Confirmations matched in time, Jul–Nov",
              sort=("FactConfirmations", "Confirmed Within Deadline %", True, "Ascending"))

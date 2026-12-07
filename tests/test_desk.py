@@ -107,7 +107,7 @@ def test_margin_row_matches_its_csa(desk, cpty):
     csa = dd.CSAS[cpty]
     assert (r["threshold"], r["mta"], r["rounding"]) == (csa.threshold_cpty, csa.mta, csa.rounding)
     mtm = r["mtm_altrhein"] if r["call_basis"] != "Dealer MTM" else r["mtm_dealer"]
-    owed = col.credit_support_amount(mtm, csa) - r["collateral_held"]     # + = to Altrhein
+    owed = col.credit_support_amount(mtm, csa) - (r["collateral_held"] + r["in_transit"])     # + = to Altrhein
     if abs(owed) < csa.mta:
         assert r["action"] == "No call (below MTA)" and r["call_amount"] == 0
         return
@@ -117,7 +117,7 @@ def test_margin_row_matches_its_csa(desk, cpty):
     assert abs(r["call_amount"]) == expected                         # deliveries rounded up, returns down
     assert (r["call_amount"] > 0) == (owed > 0)
     kind = ("Call" if delivery else "Return call") + (" issued" if owed > 0 else " received")
-    assert r["action"] == kind
+    assert r["action"].split(",")[0] == kind
     assert r["undisputed"] + r["disputed"] == pytest.approx(r["call_amount"])
 
 
@@ -147,7 +147,7 @@ def test_disputes_tie_to_margin_run(desk):
     for cpty in c.index[c["disputed"] != 0]:
         assert d.loc[cpty, "amount"] == abs(c.loc[cpty, "disputed"])
         assert d.loc[cpty, "cause"] == c.loc[cpty, "dispute_cause"]
-    assert d.loc[d["escalate"], "amount"].sum() == 790_000
+    assert d.loc[d["escalate"], "amount"].sum() == 610_000
 
 
 def test_every_dispute_and_exception_has_a_cause(desk):
@@ -189,11 +189,27 @@ def test_collateral_chain_and_interest(desk):
     mv = desk["FactCollateralMovements"]
     d = mv[mv["cpty"] == "Dealer D"]
     assert d["amount_chf"].iloc[0] == 300_000 and d["status"].iloc[-1] == "Matched"
-    assert mv[mv["cpty"] == "Dealer H"]["amount_chf"].iloc[0] == 480_000
+    assert mv[mv["cpty"] == "Dealer H"]["amount_chf"].iloc[0] == 300_000
     i = desk["FactCollateralInterest"].set_index("cpty")
     r = i.loc["Dealer A"]
     assert r["interest_chf"] == pytest.approx(-r["cash_balance"] * r["rate"] * r["days"] / 360, abs=0.01)
     assert desk["FactCollateralBalances"].set_index("cpty").loc["Dealer D", "total_chf"] == 3_800_000
+
+
+def test_pending_collateral_is_netted_in_the_margin_run(desk):
+    """Dealer H's 24 Nov return (CHF 180k) is in transit: still in the holdings, netted before today's call."""
+    h = desk["FactMarginToday"].set_index("cpty").loc["Dealer H"]
+    assert h["collateral_held"] == pytest.approx(-869_280) and h["in_transit"] == 180_000
+    assert h["shortfall"] == pytest.approx(483_435 - 180_000)
+    assert (h["action"], h["call_amount"], h["undisputed"]) == ("Return call issued", 300_000, 300_000)
+    assert "Dealer H" not in set(desk["FactDisputes"]["cpty"])
+    fail = desk["FactExceptions"].query("cause == 'Settlement'")["exception"].iloc[0]
+    assert fail.startswith("Settlement fail: 24 Nov return CHF 180k")
+
+
+def test_late_call_settles_next_business_day(desk):
+    e = desk["FactMarginToday"].set_index("cpty").loc["Dealer E"]
+    assert e["action"] == "Call issued, settles 2 Dec" and e["undisputed"] == 750_000
 
 
 # Repo and SLB -------------------------------------------------------------------
@@ -232,7 +248,7 @@ def test_compression_flag_only_for_dealer_a(desk):
 def test_disputes_escalate_from_day_five(desk):
     d = desk["FactDisputes"]
     assert (d["escalate"] == (d["age_bd"] >= 5)).all()
-    assert d["escalate"].sum() == 3
+    assert d["escalate"].sum() == 2
 
 
 def test_lifecycle_flags(desk):

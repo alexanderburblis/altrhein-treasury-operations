@@ -121,13 +121,13 @@ def collateral_page(t, hist):
                 ("Margin calls on time, Jul–Nov", f"{m.margin_on_time(hist['FactMarginCalls']):.1f}%", False)])
     gs = fig.add_gridspec(2, 2, left=0.05, right=0.985, top=0.66, bottom=0.06, hspace=0.3, wspace=0.12, width_ratios=[1.2, 1], height_ratios=[1.1, 1])
     ax = fig.add_subplot(gs[0, :])
-    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "mta", "rounding", "cutoff", "issued_at", "action", "call_amount", "undisputed", "disputed", "dispute_cause"]].copy()
-    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "shortfall", "mta", "rounding", "call_amount", "undisputed", "disputed"]:
+    v = calls[["cpty", "mtm_altrhein", "mtm_dealer", "collateral_held", "in_transit", "shortfall", "mta", "rounding", "cutoff", "issued_at", "action", "call_amount", "undisputed", "disputed", "dispute_cause"]].copy()
+    for ccol in ["mtm_altrhein", "mtm_dealer", "collateral_held", "in_transit", "shortfall", "mta", "rounding", "call_amount", "undisputed", "disputed"]:
         v[ccol] = v[ccol].map(lambda x: f"{x:,.0f}")
     v = v.fillna("")
-    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Held", "Shortfall", "MTA", "Rounding", "Cut-off", "Issued", "Action", "Call", "Undisputed", "Disputed", "Cause"]
+    v.columns = ["Counterparty", "MTM Altrhein", "MTM dealer", "Held", "In transit", "Shortfall", "MTA", "Rounding", "Cut-off", "Issued", "Action", "Call", "Undisputed", "Disputed", "Cause"]
     ax.set_title("Margin run as of 11:00, CHF (+ = collateral to Altrhein; deliveries rounded up, returns down; Dealer B call on its own MTM)")
-    table(ax, v, col_w=[0.06, 0.07, 0.07, 0.07, 0.065, 0.055, 0.055, 0.042, 0.042, 0.09, 0.065, 0.065, 0.06, 0.12], fs=7.2)
+    table(ax, v, col_w=[0.058, 0.066, 0.066, 0.066, 0.05, 0.06, 0.05, 0.05, 0.04, 0.04, 0.115, 0.062, 0.062, 0.056, 0.11], fs=6.9)
     ax = fig.add_subplot(gs[1, 0])
     dd_ = disp.sort_values("age_bd")
     ax.barh(dd_["cpty"], dd_["amount"] / 1e6, color=[RED if e else BLUE for e in dd_["escalate"]])
@@ -186,7 +186,7 @@ def head_page(t, hist):
     cs = dd.control_status(t, hist)
     status = list(cs[["duty", "source", "today", "status"]].itertuples(index=False, name=None))
     n_action = sum(s[3] == "Action" for s in status)
-    sig = f"{n_action} of 8 FinfraG risk-mitigation controls need action today · Dealer F confirmations and 3 aged disputes are the recurring items"
+    sig = f"{n_action} of 8 FinfraG risk-mitigation controls need action today · Dealer F confirmations and {int(disp['escalate'].sum())} aged disputes are the recurring items"
     fig = page("Department Head pack", sig, 8)
     cards(fig, [("Controls on track", f"{8 - n_action} of 8", False), ("Open disputes", f"{len(disp)} · {mchf(disp['amount'].sum())}", False),
                 ("Open risk rec breaks", f"{len(t['FactRiskRec'])}", False),
