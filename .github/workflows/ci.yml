@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          sudo apt-get install -y fonts-liberation
+          pip install -r requirements.txt
+
+      - name: Generate data (fixed seed)
+        run: python src/generate_data.py
+
+      - name: Draw the dashboards
+        run: python src/dashboards.py
+
+      - name: Tests (every finding in the README, data rules)
+        run: pytest -q
+
+      - name: Commit generated data and charts
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data charts
+          git diff --cached --quiet || (git commit -m "Generated data and charts" && git push)
