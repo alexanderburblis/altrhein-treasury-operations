@@ -1,0 +1,54 @@
+// Altrhein Privatbank · Treasury Operations desk report
+// Load data/desk/*.csv (and data/*.csv for history). Relationships: every Fact table to DimCSA[cpty].
+// Each page title is a measure, so the title states the signal, not a label.
+
+// ---- Margin and collateral ---------------------------------------------------------
+Calls Issued        = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] > 0 )
+Calls Received      = CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] < 0 )
+Called Amount       = CALCULATE ( SUM ( FactMarginToday[call_amount] ), FactMarginToday[call_amount] > 0 )
+Disputed Amount     = SUM ( FactMarginToday[disputed] )
+Calls Before Cutoff % =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0, FactMarginToday[issued_by_cutoff] = TRUE () ),
+        CALCULATE ( COUNTROWS ( FactMarginToday ), FactMarginToday[call_amount] <> 0 )
+    )
+Collateral Held     = CALCULATE ( SUM ( FactCollateral[collateral_value] ), FactCollateral[collateral_value] > 0 )
+Collateral Posted   = - CALCULATE ( SUM ( FactCollateral[collateral_value] ), FactCollateral[collateral_value] < 0 )
+
+// ---- Disputes (FinfraV Art. 97) -----------------------------------------------------
+Open Disputes       = COUNTROWS ( FactDisputes )
+Open Dispute Value  = SUM ( FactDisputes[amount] )
+Disputes 5bd Plus   = CALCULATE ( COUNTROWS ( FactDisputes ), FactDisputes[age_bd] >= 5 )
+Disputes 5bd Plus Value = CALCULATE ( SUM ( FactDisputes[amount] ), FactDisputes[age_bd] >= 5 )
+
+// ---- Portfolio reconciliation (FinfraV Art. 96) ------------------------------------
+Trades Reconciled   = COUNTROWS ( FactRecTrades )
+Open Breaks         = CALCULATE ( COUNTROWS ( FactRecTrades ), FactRecTrades[status] <> "Matched" )
+Matched %           = DIVIDE ( [Trades Reconciled] - [Open Breaks], [Trades Reconciled] )
+Breaks Over 5bd     = CALCULATE ( COUNTROWS ( FactRecTrades ), FactRecTrades[status] <> "Matched", FactRecTrades[age_bd] > 5 )
+FinfraV Minimum Frequency =
+    VAR n = SELECTEDVALUE ( FactRecFrequency[outstanding] )
+    RETURN SWITCH ( TRUE (), n >= 500, "Every business day", n >= 51, "Weekly", "Quarterly" )
+
+// ---- Lifecycle and cash ---------------------------------------------------------
+Events Not Ready    = CALCULATE ( COUNTROWS ( FactLifecycle ), FactLifecycle[status] <> "Ready" )
+Statements Received = CALCULATE ( COUNTROWS ( FactCash ), FactCash[received] = TRUE () )
+EOD vs Forecast (m) = SUM ( FactCash[actual_eod_m] ) - SUM ( FactCash[forecast_eod_m] )
+
+// ---- History (data/*.csv) --------------------------------------------------------
+Confirmed Within T+1 % =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( FactConfirmations ), FactConfirmations[days_to_match] <= 1, NOT ISBLANK ( FactConfirmations[matched_date] ) ),
+        CALCULATE ( COUNTROWS ( FactConfirmations ), NOT ISBLANK ( FactConfirmations[matched_date] ) )
+    )
+Settlement Fail %   = DIVIDE ( CALCULATE ( COUNTROWS ( FactSettlements ), FactSettlements[failed] = TRUE () ), COUNTROWS ( FactSettlements ) )
+
+// ---- Signal titles -------------------------------------------------------------------
+Title Collateral =
+    FORMAT ( [Disputes 5bd Plus], "0" ) & " disputes open 5+ business days, CHF "
+        & FORMAT ( [Disputes 5bd Plus Value] / 1e6, "0.00" ) & "m, escalated"
+Title Reconciliation =
+    FORMAT ( [Open Breaks], "0" ) & " breaks, " & FORMAT ( [Breaks Over 5bd], "0" ) & " older than 5 business days"
+Title Morning =
+    FORMAT ( [Events Not Ready], "0" ) & " lifecycle events need action · "
+        & FORMAT ( [Statements Received], "0" ) & " of " & FORMAT ( COUNTROWS ( FactCash ), "0" ) & " statements in at 07:30"

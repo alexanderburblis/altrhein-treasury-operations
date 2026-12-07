@@ -28,8 +28,18 @@ jobs:
       - name: Generate data (fixed seed)
         run: python src/generate_data.py
 
-      - name: Draw the dashboards
-        run: python src/dashboards.py
+      - name: Build the desk day (1 Dec 2026) and worked examples
+        run: |
+          python src/desk_data.py
+          python src/worked_examples.py
+
+      - name: Draw the dashboards and desk pages
+        run: |
+          python src/dashboards.py
+          python src/desk_pages.py
+
+      - name: Generate the Power BI project
+        run: python powerbi/build_pbip.py 'C:\path\to\altrhein-treasury-operations\data'
 
       - name: Tests (every finding in the README, data rules)
         run: pytest -q
@@ -39,5 +49,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data charts
-          git diff --cached --quiet || (git commit -m "Generated data and charts" && git push)
+          git add data charts docs powerbi
+          git diff --cached --quiet || (git commit -m "Generated data, charts and Power BI project" && git push)
